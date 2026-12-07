@@ -21,7 +21,7 @@ FULL = "--full" in sys.argv
 
 # サイトに出さないもの
 SKIP_PARA = re.compile(r"参考にした教科書|^↑")
-SKIP_TOGGLE = re.compile(r"この節の問題|章末問題と使う命題|教科書の問題")
+SKIP_TOGGLE = re.compile(r"この節の問題|章末問題と使う命題|教科書の問題|^\s*TeX\s*$")
 VERSION = 4
 # 市販の問題集から引いた問題はサイトに載せない
 COPIED = re.compile(r"Focus\s*Gold|フォーカスゴールド|ＦＧ")   # 変換のしかたを変えたら上げる（全節を書き出し直す）
