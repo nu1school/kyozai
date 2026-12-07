@@ -20,7 +20,8 @@ FULL = "--full" in sys.argv
 
 # サイトに出さないもの
 SKIP_PARA = re.compile(r"参考にした教科書|^↑")
-SKIP_TOGGLE = re.compile(r"この節の問題")
+SKIP_TOGGLE = re.compile(r"この節の問題|章末問題と使う命題|教科書の問題")
+VERSION = 2   # 変換のしかたを変えたら上げる（全節を書き出し直す）
 
 def nid(x):
     return x.replace("-", "")
@@ -169,6 +170,13 @@ def blocks_html(blocks, ctx, depth=0):
                 items.append("<li>%s%s</li>" % (rich(blocks[i][t]["rich_text"], ctx), sub(blocks[i], ctx, depth)))
                 i += 1
             out.append("<%s>%s</%s>" % (tag, "".join(items), tag))
+            continue
+        if t in ("heading_1", "heading_2", "heading_3") and not b[t].get("is_toggleable") \
+                and SKIP_TOGGLE.search(plain(b[t]["rich_text"])):
+            # 教科書の問題番号の一覧は、次の見出しまでまとめて出さない
+            i += 1
+            while i < len(blocks) and blocks[i]["type"] not in ("heading_1", "heading_2", "heading_3"):
+                i += 1
             continue
         out.append(block_html(b, ctx, depth))
         i += 1
@@ -337,7 +345,7 @@ def main():
                     old = json.load(open(path))
                 except Exception:
                     old = None
-                if old and old.get("edited") == sec["edited"] and not FULL:
+                if old and old.get("edited") == sec["edited"] and old.get("v") == VERSION and not FULL:
                     sec["props"] = old.get("props", [])
                     continue
                 ctx = Ctx(s["title"], by_id, by_key, pages)
@@ -345,7 +353,7 @@ def main():
                 for name, url in ctx.imgs:
                     download(name, url)
                 sec["props"] = ctx.found
-                json.dump({"id": sec["id"], "title": sec["title"], "subj": s["title"], "chapter": c["title"],
+                json.dump({"v": VERSION, "id": sec["id"], "title": sec["title"], "subj": s["title"], "chapter": c["title"],
                            "edited": sec["edited"], "props": ctx.found, "html": body},
                           open(path, "w"), ensure_ascii=False)
                 n_new += 1
