@@ -167,7 +167,7 @@ function viewMap(sel){
   for(let d=0;d<=maxD;d++)cols+=`<div class="mp-col"><h4>${d===0?'土台':d+'段目'}</h4>${inS.filter(p=>depth[p.id]===d).map(p=>node(p,false)).join('')}</div>`;
   $('mpCols').innerHTML=cols;
   map.edges=inS.flatMap(p=>p.par.filter(q=>byId[q]).map(q=>[q,p.id]));
-  $('mpCols').onclick=e=>{const d=e.target.closest('.nd');if(d){map.sel=d.dataset.id;history.replaceState(null,'','#/m/'+d.dataset.id);mapDraw();mapApply()}};
+  $('mpCols').onclick=e=>{const d=e.target.closest('.nd');if(d){map.sel=d.dataset.id;history.replaceState(null,'','#/m/'+d.dataset.id);mapDraw();mapApply();if(innerWidth<=860)$('mpSide').scrollIntoView({behavior:'smooth',block:'start'})}};
   $('mpSide').onclick=e=>{const a=e.target.closest('[data-go]');if(!a)return;const p=byId[a.dataset.go];if(scopeOf(p)!==map.scope){location.hash='#/m/'+p.id;return}map.sel=p.id;history.replaceState(null,'','#/m/'+p.id);mapDraw();mapApply();const el=document.querySelector(`#mpCols .nd[data-id="${p.id}"]`);if(el)el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})};
   requestAnimationFrame(()=>{mapDraw();mapApply();if(map.sel){const el=document.querySelector(`#mpCols .nd[data-id="${map.sel}"]`);if(el)el.scrollIntoView({block:'center',inline:'center'})}});
 }
@@ -211,6 +211,22 @@ function mapSide(){
    <div class="kind">この命題を使うもの</div><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>
    ${(marks[p.id]==='x'||marks[p.id]==='t')&&weak.length?`<p class="hint">まだ○でない前提が ${weak.length} 件あります（マップ上で黄色）。前提から見直すとつまずきが取れやすくなります。</p>`:''}`;
   if(p.scene)typeset(el.querySelector('.scene'));
+  showEx(p.id);
+}
+const pcache={};
+async function showEx(id){
+  const el=$('mpSide');if(!el)return;
+  let box=el.querySelector('.mp-ex');
+  if(!box){el.querySelector('.mk').insertAdjacentHTML('afterend','<div class="mp-ex"><p class="hint">読み込み中…</p></div>');box=el.querySelector('.mp-ex')}
+  let d=pcache[id];
+  if(!d){try{d=pcache[id]=await getJSON('data/p/'+id+'.json')}catch(e){d=null}}
+  if(map.sel!==id||!box.isConnected)return;
+  const tmp=document.createElement('div');tmp.innerHTML=d&&d.html||'';
+  const st=tmp.querySelector('.prop'),ex=[...tmp.querySelectorAll('.ex')];
+  if(st){const b=st.querySelector('.ph');if(b)b.remove()}
+  ex.forEach(e=>e.querySelectorAll('details>summary').forEach(sm=>{sm.textContent='解答を見る'}));
+  box.innerHTML=(st?`<div class="mp-st">${st.innerHTML}</div>`:'')+(ex.length?ex.map(e=>e.outerHTML).join(''):(st?'':'<p class="hint">この命題の例題はまだありません。</p>'));
+  typeset(box);
 }
 let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(map.on)mapDraw()},150)});
 

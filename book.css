@@ -113,6 +113,13 @@
 .mp-side .hint{font-size:14px;color:var(--ink2);line-height:1.65}
 .mp-side .scene{font-size:14.5px;line-height:1.7;background:#f1ece1;border-radius:6px;padding:8px 10px;margin:6px 0 10px}
 .mp-side .mk{margin:8px 0}
+.mp-ex{font-family:var(--mincho);font-size:15.5px;line-height:1.8;margin:4px 0 12px}
+.mp-ex p{margin:0 0 8px}
+.mp-st{background:#f1ece1;border-radius:8px;padding:10px 12px 4px;margin-bottom:10px}
+.mp-ex .ex{margin:10px 0;padding:10px 12px 2px}
+.mp-ex summary{cursor:pointer;font-family:var(--sans);font-weight:700;color:var(--teigi);min-height:40px;display:flex;align-items:center}
+.mp-ex img{max-width:100%;height:auto}
+.mp-ex .katex-display{overflow-x:auto;overflow-y:hidden}
 
 @media (max-width:860px){
   .bk-read{grid-template-columns:minmax(0,1fr)}
