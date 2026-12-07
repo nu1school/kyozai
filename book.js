@@ -9,9 +9,41 @@ let toc=null,ref=[],props=[],byId={},secs={},order=[],ready=null;
 let marks={};try{marks=JSON.parse(localStorage.getItem(MKEY)||'{}')}catch(e){}
 const saveMarks=()=>{try{localStorage.setItem(MKEY,JSON.stringify(marks))}catch(e){}};
 
+// ---- 合言葉（問題集の問題を開く鍵） ----
+let cmeta=null,ckey=null;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function initKey(){
+  try{cmeta=await getJSON('data/crypt.json')}catch(e){cmeta=null;return}
+  try{const raw=localStorage.getItem('kyozai-key');if(raw)ckey=await crypto.subtle.importKey('raw',b64(raw),'AES-GCM',false,['decrypt'])}catch(e){ckey=null}
+}
+async function decrypt(s,k){const r=b64(s);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},k||ckey,r.slice(12)))}
+async function body(d){
+  if(d&&d.enc&&ckey){try{return await decrypt(d.enc)}catch(e){}}
+  return d&&d.html||'';
+}
+const lockBar=d=>d&&d.enc&&!ckey?`<div class="lock">問題集の問題は，合言葉を入れると表示されます。<button type="button" class="unlock">合言葉を入れる</button></div>`:'';
+function askPass(){
+  if(document.getElementById('passDlg'))return;
+  document.body.insertAdjacentHTML('beforeend',`<div id="passDlg" class="pass"><form><p>授業で伝えた合言葉を入れてください。</p><input type="password" autocomplete="off" aria-label="合言葉"><p class="err"></p><div><button type="button" class="no">やめる</button><button class="yes">開く</button></div></form></div>`);
+  const dlg=document.getElementById('passDlg'),f=dlg.querySelector('form'),inp=f.querySelector('input');inp.focus();
+  dlg.querySelector('.no').onclick=()=>dlg.remove();
+  f.onsubmit=async e=>{e.preventDefault();
+    try{
+      const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(inp.value),'PBKDF2',false,['deriveKey']);
+      const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(cmeta.salt),iterations:cmeta.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);
+      await decrypt(cmeta.check,k);
+      const raw=new Uint8Array(await crypto.subtle.exportKey('raw',k));
+      try{localStorage.setItem('kyozai-key',btoa(String.fromCharCode(...raw)))}catch(e){}
+      ckey=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+      dlg.remove();cur='';for(const x in pcache)delete pcache[x];route(location.hash);
+    }catch(err){f.querySelector('.err').textContent='合言葉がちがいます。'}
+  };
+}
+document.addEventListener('click',e=>{if(e.target.closest('#book .unlock'))askPass()});
+
 async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);return r.json()}
 function load(){
-  if(!ready)ready=Promise.all([getJSON('data/book/toc.json'),getJSON('data/props.json'),getJSON('data/book/ref.json').catch(()=>[])]).then(([t,p,r])=>{
+  if(!ready)ready=Promise.all([initKey().then(()=>getJSON('data/book/toc.json')),getJSON('data/props.json'),getJSON('data/book/ref.json').catch(()=>[])]).then(([t,p,r])=>{
     ref=r.map(s=>({id:s.id,title:'入試定石 '+s.title,ref:true,chapters:[{id:s.id,title:'入試定石の参考書 '+s.title,sections:s.chapters}]}));
     toc=t;props=p;byId={};p.forEach(x=>{byId[x.id]=x;x.kids=[]});
     p.forEach(x=>x.par.forEach(q=>{if(byId[q])byId[q].kids.push(x.id)}));
@@ -84,7 +116,8 @@ async function viewSection(id,focus){
     try{d=await getJSON('data/book/s/'+id+'.json')}catch(e){document.querySelector('#book .sheet').innerHTML='<p>読み込めませんでした。通信できる場所で開き直してください。</p>';return}
     const i=order.indexOf(id),same=x=>x&&!!secs[x].subj.ref===!!info.subj.ref,pv=same(order[i-1])?order[i-1]:null,nx=same(order[i+1])?order[i+1]:null;
     const sheet=document.querySelector('#book .sheet');
-    sheet.innerHTML=`<div class="crumb"><a href="#/t">教科書</a> › ${info.subj.ref?esc(info.chap.title):`${esc(info.subj.title)} › <a href="#/t/${info.chap.id}">${esc(info.chap.title)}</a>`}</div><h1>${esc(d.title)}</h1>${d.html}
+    const html=await body(d);
+    sheet.innerHTML=lockBar(d)+`<div class="crumb"><a href="#/t">教科書</a> › ${info.subj.ref?esc(info.chap.title):`${esc(info.subj.title)} › <a href="#/t/${info.chap.id}">${esc(info.chap.title)}</a>`}</div><h1>${esc(d.title)}</h1>${html}
       <div class="bk-nav">${pv?`<a href="#/t/${pv}">← ${esc(secs[pv].title)}</a>`:'<span></span>'}${nx?`<a href="#/t/${nx}">${esc(secs[nx].title)} →</a>`:'<span></span>'}</div>`;
     decorate(sheet,false);
     typeset(sheet);
@@ -109,8 +142,9 @@ async function viewProp(id){
   let d;try{d=await getJSON('data/p/'+id+'.json')}catch(e){d={html:''}}
   const li=q=>byId[q]?`<li><a href="#/q/${q}">${byId[q].subj!==p.subj?esc(short(byId[q].subj))+' ':''}${esc(label(byId[q]).b)} ${esc(label(byId[q]).t)}</a>${marks[q]?' '+SYM[marks[q]]:''}</li>`:'';
   const sheet=document.querySelector('#book .sheet');
-  sheet.innerHTML=`<div class="crumb"><a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${p.adv?'・発展':''}</div>
-    ${d.html||`<div class="prop" data-p="${p.id}"><p class="ph"><b>${esc(l.b)}　${esc(l.t)}</b></p></div>`}
+  const html=await body(d);
+  sheet.innerHTML=lockBar(d)+`<div class="crumb"><a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${p.adv?'・発展':''}</div>
+    ${html||`<div class="prop" data-p="${p.id}"><p class="ph"><b>${esc(l.b)}　${esc(l.t)}</b></p></div>`}
     ${p.scene?`<h3>使う場面</h3><p>${esc(p.scene)}</p>`:''}
     <div class="bk-links">${p.at?`<a href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a href="#/r/${p.id}">参考書で読む</a>`:''}<a href="#/m/${p.id}">マップで見る</a></div>
     <h3>この命題が使っているもの</h3><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
@@ -221,11 +255,13 @@ async function showEx(id){
   let d=pcache[id];
   if(!d){try{d=pcache[id]=await getJSON('data/p/'+id+'.json')}catch(e){d=null}}
   if(map.sel!==id||!box.isConnected)return;
-  const tmp=document.createElement('div');tmp.innerHTML=d&&d.html||'';
+  const html=await body(d);
+  if(map.sel!==id||!box.isConnected)return;
+  const tmp=document.createElement('div');tmp.innerHTML=html;
   const st=tmp.querySelector('.prop'),ex=[...tmp.querySelectorAll('.ex')];
   if(st){const b=st.querySelector('.ph');if(b)b.remove()}
   ex.forEach(e=>e.querySelectorAll('details>summary').forEach(sm=>{sm.textContent='解答を見る'}));
-  box.innerHTML=(st?`<div class="mp-st">${st.innerHTML}</div>`:'')+(ex.length?ex.map(e=>e.outerHTML).join(''):(st?'':'<p class="hint">この命題の例題はまだありません。</p>'));
+  box.innerHTML=lockBar(d)+(st?`<div class="mp-st">${st.innerHTML}</div>`:'')+(ex.length?ex.map(e=>e.outerHTML).join(''):(st?'':'<p class="hint">この命題の例題はまだありません。</p>'));
   typeset(box);
 }
 let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(map.on)mapDraw()},150)});

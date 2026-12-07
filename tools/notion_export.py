@@ -22,9 +22,66 @@ FULL = "--full" in sys.argv
 # サイトに出さないもの
 SKIP_PARA = re.compile(r"参考にした教科書|^↑")
 SKIP_TOGGLE = re.compile(r"この節の問題|章末問題と使う命題|教科書の問題|^\s*TeX\s*$")
-VERSION = 4
-# 市販の問題集から引いた問題はサイトに載せない
-COPIED = re.compile(r"Focus\s*Gold|フォーカスゴールド|ＦＧ")   # 変換のしかたを変えたら上げる（全節を書き出し直す）
+VERSION = "5p" if os.environ.get("CLASS_PASSWORD") else 5
+# 市販の問題集から引いた問題：誰でも見られる版からは外し、合言葉つきの版にだけ入れる
+COPIED = re.compile(r"Focus\s*Gold|フォーカスゴールド|ＦＧ")
+FG_OPEN, FG_CLOSE = "<!--FG-->", "<!--/FG-->"
+PASSWORD = os.environ.get("CLASS_PASSWORD", "")
+
+def fg(html_):
+    """問題集由来の部分に印を付ける（入れ子にしない）"""
+    return FG_OPEN + html_.replace(FG_OPEN, "").replace(FG_CLOSE, "") + FG_CLOSE
+
+def split_fg(html_):
+    """(誰でも見られる版, 合言葉つきの版) を返す"""
+    pub = re.sub(re.escape(FG_OPEN) + r".*?" + re.escape(FG_CLOSE), "", html_, flags=re.S)
+    full = html_.replace(FG_OPEN, "").replace(FG_CLOSE, "")
+    full = re.sub(r"[（(][^（）()]*?(Focus\s*Gold|フォーカスゴールド|ＦＧ)[^（）()]*[）)]", "", full)
+    full = re.sub(r"(Focus\s*Gold|フォーカスゴールド|ＦＧ)(\s*数学[^\s　<，、）)]*)?", "問題集", full)
+    return pub, full
+
+_key = [None]
+def key():
+    """合言葉から鍵を作る。合言葉が変わっていたら塩を作り直し、全部を暗号化し直す"""
+    if _key[0] is not None:
+        return _key[0]
+    import base64, hashlib
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    path = os.path.join(OUT, "crypt.json")
+    try:
+        meta = json.load(open(path))
+        k = hashlib.pbkdf2_hmac("sha256", PASSWORD.encode(), base64.b64decode(meta["salt"]), meta["iter"], 32)
+        raw = base64.b64decode(meta["check"])
+        AESGCM(k).decrypt(raw[:12], raw[12:], None)
+    except Exception:
+        global FULL
+        FULL = True
+        meta = {"salt": base64.b64encode(os.urandom(16)).decode(), "iter": 200000}
+        k = hashlib.pbkdf2_hmac("sha256", PASSWORD.encode(), base64.b64decode(meta["salt"]), meta["iter"], 32)
+        iv = os.urandom(12)
+        meta["check"] = base64.b64encode(iv + AESGCM(k).encrypt(iv, b"ok", None)).decode()
+        json.dump(meta, open(path, "w"))
+        print("合言葉の鍵を作り直しました（全ページを暗号化し直します）")
+    _key[0] = k
+    return k
+
+def encrypt(text):
+    if not PASSWORD:
+        return None
+    import base64
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    iv = os.urandom(12)
+    return base64.b64encode(iv + AESGCM(key()).encrypt(iv, text.encode(), None)).decode()
+
+def pack(obj, html_):
+    """本文を公開版と合言葉版に分けて obj に入れる"""
+    pub, full = split_fg(html_)
+    obj["html"] = pub
+    if full != pub:
+        e = encrypt(full)
+        if e:
+            obj["enc"] = e
+    return obj
 
 def nid(x):
     return x.replace("-", "")
@@ -202,10 +259,11 @@ def block_html(b, ctx, depth):
     d = b.get(t, {})
     if t == "paragraph":
         txt = plain(d["rich_text"])
-        if SKIP_PARA.search(txt.strip()) or COPIED.search(txt):
+        if SKIP_PARA.search(txt.strip()):
             return ""
         s = tidy(rich(d["rich_text"], ctx))
-        return ("<p>%s</p>" % s if s.strip() else "") + sub(b, ctx, depth)
+        out = ("<p>%s</p>" % s if s.strip() else "") + sub(b, ctx, depth)
+        return fg(out) if COPIED.search(txt) else out
     if t in ("heading_1", "heading_2", "heading_3"):
         txt = plain(d["rich_text"])
         if d.get("is_toggleable"):
@@ -241,11 +299,10 @@ def block_html(b, ctx, depth):
                 if p:
                     ctx.found.append(p["id"])
                     return '<div class="prop" data-p="%s"><p class="ph">%s</p>%s</div>' % (p["id"], first.group(1), body[first.end():])
-        if COPIED.search(htxt) or COPIED.search(body):
-            return ""
         cls = "ex" if "blue" in color else "note"
         hh = "<p>%s</p>" % rich(head, ctx) if htxt.strip() else ""
-        return '<div class="%s">%s%s</div>' % (cls, hh, body)
+        out = '<div class="%s">%s%s</div>' % (cls, hh, body)
+        return fg(out) if (COPIED.search(htxt) or COPIED.search(body)) else out
     if t == "synced_block":
         src = (d.get("synced_from") or {}).get("block_id")
         kids = children(src) if src else (children(b["id"]) if b.get("has_children") else [])
@@ -315,6 +372,10 @@ def main():
         sys.exit("NOTION_TOKEN がありません")
     os.makedirs(os.path.join(OUT, "book", "s"), exist_ok=True)
     os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
+    if PASSWORD:
+        key()
+    else:
+        print("CLASS_PASSWORD がないので、問題集の問題は書き出しません")
     t0 = time.time()
     props = export_props()
     by_id = {p["id"]: p for p in props}
@@ -354,7 +415,7 @@ def main():
                 c["intro"] = pc.get("intro", "")
             else:
                 ctx = Ctx(s["title"], by_id, by_key, pages)
-                c["intro"] = blocks_html([b for b in children(c["id"]) if b["type"] != "child_page"], ctx)
+                c["intro"] = split_fg(blocks_html([b for b in children(c["id"]) if b["type"] != "child_page"], ctx))[0]
                 for name, url in ctx.imgs:
                     download(name, url)
             for sec in c["sections"]:
@@ -372,8 +433,8 @@ def main():
                 for name, url in ctx.imgs:
                     download(name, url)
                 sec["props"] = ctx.found
-                json.dump({"v": VERSION, "id": sec["id"], "title": sec["title"], "subj": s["title"], "chapter": c["title"],
-                           "edited": sec["edited"], "props": ctx.found, "html": body},
+                json.dump(pack({"v": VERSION, "id": sec["id"], "title": sec["title"], "subj": s["title"], "chapter": c["title"],
+                           "edited": sec["edited"], "props": ctx.found}, body),
                           open(path, "w"), ensure_ascii=False)
                 n_new += 1
                 print("  書き出し:", s["title"], c["title"], sec["title"], "命題%d 図%d" % (len(ctx.found), len(ctx.imgs)))
@@ -410,8 +471,8 @@ def main():
                 download(name, url)
             for k, a in ctx.refs.items():
                 ref_of.setdefault(k, [c["id"], a])
-            json.dump({"v": VERSION, "id": c["id"], "title": c["title"], "subj": s["title"], "chapter": "入試定石の参考書",
-                       "edited": c["edited"], "props": [], "refs": ctx.refs, "html": body},
+            json.dump(pack({"v": VERSION, "id": c["id"], "title": c["title"], "subj": s["title"], "chapter": "入試定石の参考書",
+                       "edited": c["edited"], "props": [], "refs": ctx.refs}, body),
                       open(path, "w"), ensure_ascii=False)
             n_new += 1
             print("  参考書:", c["title"], "入試定石%d" % len(ctx.refs))
@@ -438,8 +499,8 @@ def main():
             continue
         for name, url in ctx.imgs:
             download(name, url)
-        p["ex"] = body.count('class="ex"')
-        json.dump({"v": VERSION, "id": p["id"], "edited": p["edited"], "ex": p["ex"], "html": body},
+        p["ex"] = split_fg(body)[1].count('class="ex"')
+        json.dump(pack({"v": VERSION, "id": p["id"], "edited": p["edited"], "ex": p["ex"]}, body),
                   open(path, "w"), ensure_ascii=False)
         n_p += 1
         if n_p % 100 == 0:

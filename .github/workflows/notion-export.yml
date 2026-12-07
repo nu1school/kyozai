@@ -22,9 +22,11 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+      - run: pip install -q cryptography
       - name: 書き出し
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          CLASS_PASSWORD: ${{ secrets.CLASS_PASSWORD }}
         run: |
           mkdir -p status
           set -o pipefail
