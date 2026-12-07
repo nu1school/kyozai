@@ -1,0 +1,1 @@
+{"v": 4, "id": "4261a8fe39d9816ca62aea52f4d5203f", "edited": "2026-12-02T01:40:00.000Z", "ex": 0, "html": "<div class=\"prop\" data-p=\"4261a8fe39d9816ca62aea52f4d5203f\"><p class=\"ph\"><b>定理4.2.8　定積分の部分積分法</b></p><div class=\"eq\">$$\\int_a^bf(x)g'(x)\\,dx=\\Bigl[f(x)g(x)\\Bigr]_a^b-\\int_a^bf'(x)g(x)\\,dx$$</div></div>\n<h3 id=\"h-4261a8fe39d981eb9ba2fb022e479ec2\">TeX</h3>"}
