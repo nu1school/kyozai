@@ -14,6 +14,7 @@ import html, json, os, re, sys, time, urllib.request, urllib.error
 TOKEN = os.environ.get("NOTION_TOKEN", "")
 ROOT = "4231a8fe39d98112aa88ecb1996c2a5c"   # 数学の教授用テキスト
 PROP_DB = "4231a8fe39d9812ca077ca67131d508a"  # 命題DB
+REF_ROOT = "42c1a8fe39d9812bb96bed99e5ef00b5"  # 入試定石の参考書
 SUBJECTS = ["数学Ⅰ", "数学A", "数学Ⅱ", "数学B", "数学Ⅲ", "数学C"]
 OUT = "data"
 FULL = "--full" in sys.argv
@@ -21,7 +22,9 @@ FULL = "--full" in sys.argv
 # サイトに出さないもの
 SKIP_PARA = re.compile(r"参考にした教科書|^↑")
 SKIP_TOGGLE = re.compile(r"この節の問題|章末問題と使う命題|教科書の問題")
-VERSION = 2   # 変換のしかたを変えたら上げる（全節を書き出し直す）
+VERSION = 3
+# 市販の問題集から引いた問題はサイトに載せない
+COPIED = re.compile(r"Focus\s*Gold|フォーカスゴールド|ＦＧ")   # 変換のしかたを変えたら上げる（全節を書き出し直す）
 
 def nid(x):
     return x.replace("-", "")
@@ -115,6 +118,8 @@ class Ctx:
         self.subj, self.by_id, self.by_key, self.pages = subj, props_by_id, props_by_key, pages
         self.found = []   # この節で出てきた命題
         self.imgs = []
+        self.anchor = None  # 直前の見出し
+        self.refs = {}      # 入試定石 -> 見出し
 
 def page_id_from_url(u):
     m = re.search(r"([0-9a-f]{32})(?:[?#]|$)", (u or "").replace("-", ""))
@@ -132,9 +137,13 @@ def rich(rt, ctx):
             pid = nid(m["page"]["id"]) if m.get("type") == "page" else None
             txt = html.escape(x.get("plain_text", ""))
             if pid and pid in ctx.by_id:
+                if ctx.by_id[pid]["k"] == "入試定石" and ctx.anchor:
+                    ctx.refs.setdefault(pid, ctx.anchor)
                 out.append('<a class="ref" href="#/p/%s">%s</a>' % (pid, txt))
             elif pid and pid in ctx.pages:
                 out.append('<a href="#/t/%s">%s</a>' % (pid, txt))
+            elif m.get("type") == "page":
+                pass   # サイトにないページ（問題集のDBなど）へのリンクは出さない
             else:
                 out.append(txt)
             continue
@@ -194,7 +203,7 @@ def block_html(b, ctx, depth):
         txt = plain(d["rich_text"])
         if SKIP_PARA.search(txt.strip()):
             return ""
-        s = rich(d["rich_text"], ctx)
+        s = tidy(rich(d["rich_text"], ctx))
         return ("<p>%s</p>" % s if s.strip() else "") + sub(b, ctx, depth)
     if t in ("heading_1", "heading_2", "heading_3"):
         txt = plain(d["rich_text"])
@@ -203,7 +212,8 @@ def block_html(b, ctx, depth):
                 return ""
             return "<details><summary>%s</summary>%s</details>" % (rich(d["rich_text"], ctx), sub(b, ctx, depth))
         lv = {"heading_1": 2, "heading_2": 2, "heading_3": 3}[t]
-        return "<h%d>%s</h%d>" % (lv, rich(d["rich_text"], ctx), lv)
+        ctx.anchor = "h-" + nid(b["id"])
+        return '<h%d id="%s">%s</h%d>' % (lv, ctx.anchor, rich(d["rich_text"], ctx), lv)
     if t == "toggle":
         txt = plain(d["rich_text"])
         if SKIP_TOGGLE.search(txt):
@@ -230,6 +240,8 @@ def block_html(b, ctx, depth):
                 if p:
                     ctx.found.append(p["id"])
                     return '<div class="prop" data-p="%s"><p class="ph">%s</p>%s</div>' % (p["id"], first.group(1), body[first.end():])
+        if COPIED.search(htxt) or COPIED.search(body):
+            return ""
         cls = "ex" if "blue" in color else "note"
         hh = "<p>%s</p>" % rich(head, ctx) if htxt.strip() else ""
         return '<div class="%s">%s%s</div>' % (cls, hh, body)
@@ -273,6 +285,12 @@ def block_html(b, ctx, depth):
     if t in ("divider", "table_of_contents", "child_page", "child_database", "breadcrumb", "link_to_page"):
         return ""
     return ""
+
+def tidy(s):
+    s = re.sub(r"（[，、\s]*）", "", s)
+    s = re.sub(r"（[，、\s]+", "（", s)
+    s = re.sub(r"[，、\s]+）", "）", s)
+    return s.replace("（自作）", "")
 
 def download(name, url):
     path = os.path.join(OUT, "img", name)
@@ -358,6 +376,46 @@ def main():
                           open(path, "w"), ensure_ascii=False)
                 n_new += 1
                 print("  書き出し:", s["title"], c["title"], sec["title"], "命題%d 図%d" % (len(ctx.found), len(ctx.imgs)))
+
+    # 入試定石の参考書（科目ごとに章のページを並べる）
+    ref_toc = []
+    ref_pages = {}
+    for sp in child_pages(REF_ROOT):
+        if sp["child_page"]["title"] not in SUBJECTS:
+            continue   # 旧版などは出さない
+        chs = [{"id": nid(c["id"]), "title": c["child_page"]["title"], "edited": c["last_edited_time"]} for c in child_pages(sp["id"])]
+        def chn(c):
+            m = re.search(r"第(\d+)章", c["title"]); return int(m.group(1)) if m else 99
+        chs.sort(key=chn)
+        ref_toc.append({"id": nid(sp["id"]), "title": sp["child_page"]["title"], "chapters": chs})
+        for c in chs:
+            pages[c["id"]] = 1
+    ref_of = {}
+    for s in ref_toc:
+        for c in s["chapters"]:
+            path = os.path.join(OUT, "book", "s", c["id"] + ".json")
+            keep.add(c["id"] + ".json")
+            try:
+                old = json.load(open(path))
+            except Exception:
+                old = None
+            if old and old.get("edited") == c["edited"] and old.get("v") == VERSION and not FULL:
+                for k, a in old.get("refs", {}).items():
+                    ref_of.setdefault(k, [c["id"], a])
+                continue
+            ctx = Ctx(s["title"], by_id, by_key, pages)
+            body = blocks_html(children(c["id"]), ctx)
+            for name, url in ctx.imgs:
+                download(name, url)
+            for k, a in ctx.refs.items():
+                ref_of.setdefault(k, [c["id"], a])
+            json.dump({"v": VERSION, "id": c["id"], "title": c["title"], "subj": s["title"], "chapter": "入試定石の参考書",
+                       "edited": c["edited"], "props": [], "refs": ctx.refs, "html": body},
+                      open(path, "w"), ensure_ascii=False)
+            n_new += 1
+            print("  参考書:", c["title"], "入試定石%d" % len(ctx.refs))
+    json.dump(ref_toc, open(os.path.join(OUT, "book", "ref.json"), "w"), ensure_ascii=False, indent=1)
+
     for f in os.listdir(os.path.join(OUT, "book", "s")):
         if f not in keep:
             os.remove(os.path.join(OUT, "book", "s", f))
@@ -371,6 +429,8 @@ def main():
                     where.setdefault(pid, sec["id"])
     for p in props:
         p["at"] = where.get(p["id"])
+        if p["id"] in ref_of:
+            p["ref"] = ref_of[p["id"]]
         p.pop("order", None)
     json.dump(props, open(os.path.join(OUT, "props.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(toc, open(os.path.join(OUT, "book", "toc.json"), "w"), ensure_ascii=False, indent=1)

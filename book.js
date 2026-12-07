@@ -5,17 +5,18 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SYM={o:'○',t:'△',x:'×'};
 const MKEY='kyozai-marks';
-let toc=null,props=[],byId={},secs={},order=[],ready=null;
+let toc=null,ref=[],props=[],byId={},secs={},order=[],ready=null;
 let marks={};try{marks=JSON.parse(localStorage.getItem(MKEY)||'{}')}catch(e){}
 const saveMarks=()=>{try{localStorage.setItem(MKEY,JSON.stringify(marks))}catch(e){}};
 
 async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);return r.json()}
 function load(){
-  if(!ready)ready=Promise.all([getJSON('data/book/toc.json'),getJSON('data/props.json')]).then(([t,p])=>{
+  if(!ready)ready=Promise.all([getJSON('data/book/toc.json'),getJSON('data/props.json'),getJSON('data/book/ref.json').catch(()=>[])]).then(([t,p,r])=>{
+    ref=r.map(s=>({id:s.id,title:'入試定石 '+s.title,ref:true,chapters:[{id:s.id,title:'入試定石の参考書 '+s.title,sections:s.chapters}]}));
     toc=t;props=p;byId={};p.forEach(x=>{byId[x.id]=x;x.kids=[]});
     p.forEach(x=>x.par.forEach(q=>{if(byId[q])byId[q].kids.push(x.id)}));
     order=[];secs={};
-    t.forEach(s=>s.chapters.forEach(c=>c.sections.forEach(sec=>{secs[sec.id]={...sec,subj:s,chap:c};order.push(sec.id)})));
+    [...t,...ref].forEach(s=>s.chapters.forEach(c=>c.sections.forEach(sec=>{secs[sec.id]={...sec,subj:s,chap:c};order.push(sec.id)})));
   }).catch(e=>{ready=null;throw e});
   return ready;
 }
@@ -51,7 +52,8 @@ function viewIndex(){
   shell('t',`<div class="bk-index"><div class="bk-subj">${toc.map(s=>`<section class="bk-sbox"><div><h2>${esc(s.title)}</h2>${
     s.chapters.map(c=>`<details><summary>${esc(c.title)}</summary><ol>${
       c.sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title)}<span class="cnt">${(x.props||[]).length?(x.props.length+'命題'):''}</span></a></li>`).join('')
-    }</ol></details>`).join('')}</div></section>`).join('')}</div></div>`);
+    }</ol></details>`).join('')}</div></section>`).join('')}</div>
+    ${ref.length?`<h2 class="bk-h">入試定石の参考書</h2><p class="bk-lead">教科書の章を学び終えたあとに読むものです。章の番号は教科書とそろえてあります。</p><div class="bk-subj">${ref.map(s=>`<section class="bk-sbox"><div><h2>${esc(s.title.replace('入試定石 ',''))}</h2><ol>${s.chapters[0].sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title.replace(/^数学\S+\s+/,''))}</a></li>`).join('')}</ol></div></section>`).join('')}</div>`:''}</div>`);
   window.scrollTo(0,0);
 }
 
@@ -80,9 +82,9 @@ async function viewSection(id,focus){
     shell('t',`<div class="bk-read">${tocSide(info.subj,id)}<article class="sheet"><p class="bk-msg" style="color:var(--ink2)">読み込み中…</p></article></div>`);
     let d;
     try{d=await getJSON('data/book/s/'+id+'.json')}catch(e){document.querySelector('#book .sheet').innerHTML='<p>読み込めませんでした。通信できる場所で開き直してください。</p>';return}
-    const i=order.indexOf(id),pv=order[i-1],nx=order[i+1];
+    const i=order.indexOf(id),same=x=>x&&!!secs[x].subj.ref===!!info.subj.ref,pv=same(order[i-1])?order[i-1]:null,nx=same(order[i+1])?order[i+1]:null;
     const sheet=document.querySelector('#book .sheet');
-    sheet.innerHTML=`<div class="crumb"><a href="#/t">教科書</a> › ${esc(info.subj.title)} › <a href="#/t/${info.chap.id}">${esc(info.chap.title)}</a></div><h1>${esc(d.title)}</h1>${d.html}
+    sheet.innerHTML=`<div class="crumb"><a href="#/t">教科書</a> › ${info.subj.ref?esc(info.chap.title):`${esc(info.subj.title)} › <a href="#/t/${info.chap.id}">${esc(info.chap.title)}</a>`}</div><h1>${esc(d.title)}</h1>${d.html}
       <div class="bk-nav">${pv?`<a href="#/t/${pv}">← ${esc(secs[pv].title)}</a>`:'<span></span>'}${nx?`<a href="#/t/${nx}">${esc(secs[nx].title)} →</a>`:'<span></span>'}</div>`;
     sheet.querySelectorAll('.prop[data-p]').forEach(el=>{
       const p=byId[el.dataset.p];if(!p)return;
@@ -93,7 +95,7 @@ async function viewSection(id,focus){
     typeset(sheet);
     cur=id;
   }
-  if(focus){const el=document.getElementById('p-'+focus);if(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
+  if(focus){const el=document.getElementById('p-'+focus)||document.getElementById(focus);if(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
   else window.scrollTo(0,0);
 }
 function viewChapter(s,c){
@@ -183,7 +185,7 @@ function mapSide(){
   const li=id=>{const q=byId[id];if(!q)return '';const L=label(q);return `<li><a data-go="${q.id}">${q.subj!==p.subj?esc(short(q.subj))+' ':''}${esc(L.b)} ${esc(L.t)}</a>${marks[q.id]?' '+SYM[marks[q.id]]:''}</li>`};
   el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${mkBtns(p.id)}
    ${p.scene?`<div class="kind">使う場面</div><div class="scene">${esc(p.scene)}</div>`:''}
-   ${p.at?`<a class="go" href="#/p/${p.id}">教科書で読む</a>`:''}
+   ${p.at?`<a class="go" href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a class="go" href="#/r/${p.id}">参考書で読む</a>`:''}
    <div class="kind">この命題が使っているもの</div><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
    <div class="kind">この命題を使うもの</div><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>
    ${(marks[p.id]==='x'||marks[p.id]==='t')&&weak.length?`<p class="hint">まだ○でない前提が ${weak.length} 件あります（マップ上で黄色）。前提から見直すとつまずきが取れやすくなります。</p>`:''}`;
@@ -193,14 +195,15 @@ let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>
 
 // ---- 入口 ----
 document.addEventListener('click',e=>{const b=e.target.closest('#book .mk button');if(b){e.preventDefault();setMark(b.closest('.mk').dataset.id,b.dataset.v)}});
-const handles=h=>/^#\/(t|m|p)(\/|$)/.test(h);
+const handles=h=>/^#\/(t|m|p|r)(\/|$)/.test(h);
 async function route(h){
   $('book').hidden=false;
   if(!toc){msg('読み込み中…');try{await load()}catch(e){msg('教科書のデータを読み込めませんでした。通信できる場所で開き直してください。');return}}
-  const [,kind,id]=h.match(/^#\/(t|m|p)\/?([^/]*)/)||[];
+  const [,kind,id]=h.match(/^#\/(t|m|p|r)\/?([^/]*)/)||[];
+  if(kind==='r'){const p=byId[id];if(p&&p.ref)return viewSection(p.ref[0],p.ref[1]);return msg('参考書にまだ載っていません。')}
   if(kind==='t')return id?viewSection(id):viewIndex();
   if(kind==='m')return viewMap(id);
-  if(kind==='p'){const p=byId[id];if(!p)return msg('この命題は見つかりませんでした。');if(p.at)return viewSection(p.at,p.id);return (location.hash='#/m/'+p.id)}
+  if(kind==='p'){const p=byId[id];if(!p)return msg('この命題は見つかりませんでした。');if(p.at)return viewSection(p.at,p.id);if(p.ref)return viewSection(p.ref[0],p.ref[1]);return (location.hash='#/m/'+p.id)}
 }
 function hide(){$('book').hidden=true;map.on=false;cur=''}
 return {handles,route,hide};
