@@ -22,7 +22,7 @@ function load(){
 
 // ---- 表示名 ----
 function label(p){
-  if(p.k==='入試定石'){const m=p.name.match(/^(入試定石\S+?)(（[^）]*）)?\s*(.*)$/);return m?{b:m[1]+(m[2]||''),t:m[3]}:{b:'入試定石',t:p.name}}
+  if(p.k==='入試定石'){const m=p.name.match(/^(入試定石[^\s（]+)(（[^）]*）)?\s*(.*)$/);return m?{b:m[1]+(m[2]||''),t:m[3]}:{b:'入試定石',t:p.name}}
   return {b:p.k+p.n,t:p.name.replace(/^(定義|定理|系|定石)\s*[\d.]+[a-z]?\s*/,'')};
 }
 const short=s=>s.replace('数学','');
