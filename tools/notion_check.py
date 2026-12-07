@@ -12,21 +12,26 @@ def get(path):
         except Exception: body = {}
         return e.code, body
 out = []
-if not TOKEN:
-    out.append("NOTION_TOKEN: 見つからない（Secretが未登録か名前が違う）")
-else:
-    out.append("NOTION_TOKEN: あり（%d文字）" % len(TOKEN))
-    s, b = get("users/me")
-    out.append("鍵の確認: %s %s" % (s, b.get("name") or b.get("code") or ""))
-    s, b = get("pages/" + ROOT)
-    if s == 200:
-        t = "".join(x.get("plain_text","") for x in b["properties"]["title"]["title"])
-        out.append("教授用テキストのページ: 読めた（%s）" % t)
-        s2, c = get("blocks/%s/children?page_size=100" % ROOT)
-        kids = [x for x in c.get("results", []) if x["type"] in ("child_page", "child_database")]
-        out.append("配下のページ・DB: %d件 %s" % (len(kids), " / ".join(x[x["type"]]["title"] for x in kids)))
-    else:
-        out.append("教授用テキストのページ: 読めない %s %s" % (s, b.get("code","")))
+def main():
+  if not TOKEN:
+      out.append("NOTION_TOKEN: 見つからない（Secretが未登録か名前が違う）")
+  else:
+      out.append("NOTION_TOKEN: あり（%d文字）" % len(TOKEN))
+      s, b = get("users/me")
+      out.append("鍵の確認: %s %s" % (s, b.get("name") or b.get("code") or ""))
+      s, b = get("pages/" + ROOT)
+      if s == 200:
+          t = "".join(x.get("plain_text","") for x in b["properties"]["title"]["title"])
+          out.append("教授用テキストのページ: 読めた（%s）" % t)
+          s2, c = get("blocks/%s/children?page_size=100" % ROOT)
+          kids = [x for x in c.get("results", []) if x["type"] in ("child_page", "child_database")]
+          out.append("配下のページ・DB: %d件 %s" % (len(kids), " / ".join(x[x["type"]]["title"] for x in kids)))
+      else:
+          out.append("教授用テキストのページ: 読めない %s %s" % (s, b.get("code","")))
+try:
+  main()
+except Exception as e:
+  import traceback; out.append("途中でエラー: "+traceback.format_exc()[-800:])
 os.makedirs("status", exist_ok=True)
 open("status/notion-check.txt", "w").write("\n".join(out) + "\n")
 print("\n".join(out))
