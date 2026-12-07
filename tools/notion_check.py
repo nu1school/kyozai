@@ -21,7 +21,7 @@ def main():
       out.append("鍵の確認: %s %s" % (s, b.get("name") or b.get("code") or ""))
       s, b = get("pages/" + ROOT)
       if s == 200:
-          t = "".join(x.get("plain_text","") for x in b["properties"]["title"]["title"])
+          t = "".join(x.get("plain_text","") for p in b["properties"].values() if p["type"]=="title" for x in p["title"])
           out.append("教授用テキストのページ: 読めた（%s）" % t)
           s2, c = get("blocks/%s/children?page_size=100" % ROOT)
           kids = [x for x in c.get("results", []) if x["type"] in ("child_page", "child_database")]
