@@ -165,7 +165,10 @@ function scopes(){
   const out=[];
   toc.forEach(s=>{
     const ps=props.filter(p=>p.subj===s.title);
-    s.chapters.forEach(c=>{const n=chNum(c.title);if(ps.some(p=>p.k!=='入試定石'&&p.ch===n))out.push({key:s.title+'|c|'+n,subj:s.title,label:c.title,test:p=>p.subj===s.title&&p.k!=='入試定石'&&p.ch===n})});
+    const seen=new Set();
+    s.chapters.forEach(c=>{const n=chNum(c.title);if(n==null||seen.has(n))return;if(ps.some(p=>p.k!=='入試定石'&&p.ch===n)){seen.add(n);out.push({key:s.title+'|c|'+n,subj:s.title,label:c.title,test:p=>p.subj===s.title&&p.k!=='入試定石'&&p.ch===n})}});
+    // 教科書に章のページがまだない命題も開けるようにする
+    [...new Set(ps.filter(p=>p.k!=='入試定石'&&p.ch!=null&&!seen.has(p.ch)).map(p=>p.ch))].sort((a,b)=>a-b).forEach(n=>out.push({key:s.title+'|c|'+n,subj:s.title,label:(n===0?'序章':'第'+n+'章')+'（本文なし）',test:p=>p.subj===s.title&&p.k!=='入試定石'&&p.ch===n}));
     [...new Set(ps.filter(p=>p.k==='入試定石').map(p=>p.field||'その他'))].forEach(f=>out.push({key:s.title+'|f|'+f,subj:s.title,label:'入試定石 '+f,test:p=>p.subj===s.title&&p.k==='入試定石'&&(p.field||'その他')===f}));
   });
   return out;
@@ -186,7 +189,7 @@ function viewMap(sel){
     <span class="cnt" id="mpCnt"></span></div>
     <div class="mp-wrap"><div class="mp-can" id="mpCan"><div style="position:relative;width:max-content" id="mpInner"><svg class="mp-edges" id="mpEdges"></svg><div class="mp-cols" id="mpCols"></div></div></div><aside class="mp-side" id="mpSide"></aside></div></div>`);
   map.on=true;cur='';
-  $('mpSubj').onchange=e=>{const f=all.find(x=>x.subj===e.target.value);if(f){map.scope=f.key;location.hash='#/m'}};
+  $('mpSubj').onchange=e=>{const f=all.find(x=>x.subj===e.target.value);if(!f)return;map.scope=f.key;if(location.hash==='#/m')viewMap();else location.hash='#/m'};
   $('mpScope').onchange=e=>{map.scope=e.target.value;if(location.hash==='#/m')viewMap();else location.hash='#/m'};
   document.querySelector('#book .mp-bar').addEventListener('click',e=>{const b=e.target.closest('.f');if(!b)return;map.filter=b.dataset.f;document.querySelectorAll('#book .mp-bar .f').forEach(x=>x.classList.toggle('on',x===b));mapApply()});
   if(!sc){$('mpCols').innerHTML='<p class="bk-msg">命題がまだありません。</p>';return}
