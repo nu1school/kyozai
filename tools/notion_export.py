@@ -8,6 +8,7 @@ GitHub Actions から NOTION_TOKEN を渡して実行する。標準ライブラ
   data/props.json           命題DB（番号・種別・名前・親命題など）
   data/img/<id>.<ext>       本文の図
 前回から変わっていないページは読み直さない（data/book/s/ の edited を見る）。
+問題集の問題は CLASS_PASSWORD で暗号化して "enc" に入れる。
 """
 import html, json, os, re, sys, time, urllib.request, urllib.error
 
