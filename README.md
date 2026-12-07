@@ -1,4 +1,4 @@
-# 教材棚
+# 数学教室（旧 教材棚）
 
 授業で投影するHTML教材の置き場です。公開ページ: https://nu1school.github.io/kyozai/
 

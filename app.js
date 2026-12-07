@@ -146,7 +146,7 @@ async function run(message,mutate,uploads,okMsg){
 function render(){
   const fs=allFolders(man);
   const parts=cwd?cwd.split('/'):[];
-  let path='',cr='<a href="#/">すべて</a>';
+  let path='',cr='<a href="#/k">すべて</a>';
   parts.forEach(p=>{path=path?path+'/'+p:p;cr+=`<span>›</span><a href="#/f/${encodeURIComponent(path)}">${esc(p)}</a>`});
   $('crumbs').innerHTML=cr;
   const subs=fs.filter(f=>parent(f)===cwd);
@@ -287,7 +287,7 @@ function closeViewer(){
 }
 $('back').onclick=()=>{
   if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
-  location.hash=cwd?'#/f/'+encodeURIComponent(cwd):'#/';
+  location.hash=cwd?'#/f/'+encodeURIComponent(cwd):'#/k';
 };
 $('reload').onclick=()=>{if(curHtml){$('frame').srcdoc='';requestAnimationFrame(()=>{$('frame').srcdoc=curHtml})}};
 (function(){
@@ -349,7 +349,8 @@ window.addEventListener('resize',()=>{if(!$('viewer').hidden)sizeInk()});
 
 // ---- 画面の切りかえ ----
 function route(){
-  const h=location.hash||'#/';
+  let h=location.hash||'#/';
+  if(h==='#/'||h==='#')h='#/t';   // 最初に開くのは教科書
   if(window.KyozaiBook&&KyozaiBook.handles(h)){
     if(!$('viewer').hidden)closeViewer();
     $('library').hidden=true;KyozaiBook.route(h);return;
