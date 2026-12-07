@@ -30,3 +30,4 @@ else:
 os.makedirs("status", exist_ok=True)
 open("status/notion-check.txt", "w").write("\n".join(out) + "\n")
 print("\n".join(out))
+# 再確認 1306
