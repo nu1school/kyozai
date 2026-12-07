@@ -86,17 +86,38 @@ async function viewSection(id,focus){
     const sheet=document.querySelector('#book .sheet');
     sheet.innerHTML=`<div class="crumb"><a href="#/t">教科書</a> › ${info.subj.ref?esc(info.chap.title):`${esc(info.subj.title)} › <a href="#/t/${info.chap.id}">${esc(info.chap.title)}</a>`}</div><h1>${esc(d.title)}</h1>${d.html}
       <div class="bk-nav">${pv?`<a href="#/t/${pv}">← ${esc(secs[pv].title)}</a>`:'<span></span>'}${nx?`<a href="#/t/${nx}">${esc(secs[nx].title)} →</a>`:'<span></span>'}</div>`;
-    sheet.querySelectorAll('.prop[data-p]').forEach(el=>{
-      const p=byId[el.dataset.p];if(!p)return;
-      el.id='p-'+p.id;el.dataset.k=p.k;
-      const ph=el.querySelector('.ph');
-      if(ph)ph.insertAdjacentHTML('beforeend',`<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}`);
-    });
+    decorate(sheet,false);
     typeset(sheet);
     cur=id;
   }
   if(focus){const el=document.getElementById('p-'+focus)||document.getElementById(focus);if(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
   else window.scrollTo(0,0);
+}
+function decorate(el,onPropPage){
+  el.querySelectorAll('.prop[data-p]').forEach(box=>{
+    const p=byId[box.dataset.p];if(!p)return;
+    box.id='p-'+p.id;box.dataset.k=p.k;
+    const ph=box.querySelector('.ph');
+    if(ph)ph.insertAdjacentHTML('beforeend',`${!onPropPage&&p.ex?`<a class="tomap" href="#/q/${p.id}">例題</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}`);
+  });
+}
+async function viewProp(id){
+  map.on=false;cur='';
+  const p=byId[id];if(!p)return msg('この命題は見つかりませんでした。');
+  const l=label(p);
+  shell('m',`<div class="bk-one"><article class="sheet"><p class="bk-msg" style="color:var(--ink2)">読み込み中…</p></article></div>`);
+  let d;try{d=await getJSON('data/p/'+id+'.json')}catch(e){d={html:''}}
+  const li=q=>byId[q]?`<li><a href="#/q/${q}">${byId[q].subj!==p.subj?esc(short(byId[q].subj))+' ':''}${esc(label(byId[q]).b)} ${esc(label(byId[q]).t)}</a>${marks[q]?' '+SYM[marks[q]]:''}</li>`:'';
+  const sheet=document.querySelector('#book .sheet');
+  sheet.innerHTML=`<div class="crumb"><a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${p.adv?'・発展':''}</div>
+    ${d.html||`<div class="prop" data-p="${p.id}"><p class="ph"><b>${esc(l.b)}　${esc(l.t)}</b></p></div>`}
+    ${p.scene?`<h3>使う場面</h3><p>${esc(p.scene)}</p>`:''}
+    <div class="bk-links">${p.at?`<a href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a href="#/r/${p.id}">参考書で読む</a>`:''}<a href="#/m/${p.id}">マップで見る</a></div>
+    <h3>この命題が使っているもの</h3><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
+    <h3>この命題を使うもの</h3><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>`;
+  decorate(sheet,true);
+  if(!sheet.querySelector('.prop .mk'))sheet.querySelector('.crumb').insertAdjacentHTML('afterend',`<p>${mkBtns(p.id)}</p>`);
+  typeset(sheet);window.scrollTo(0,0);
 }
 function viewChapter(s,c){
   cur=c.id;
@@ -185,7 +206,7 @@ function mapSide(){
   const li=id=>{const q=byId[id];if(!q)return '';const L=label(q);return `<li><a data-go="${q.id}">${q.subj!==p.subj?esc(short(q.subj))+' ':''}${esc(L.b)} ${esc(L.t)}</a>${marks[q.id]?' '+SYM[marks[q.id]]:''}</li>`};
   el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${mkBtns(p.id)}
    ${p.scene?`<div class="kind">使う場面</div><div class="scene">${esc(p.scene)}</div>`:''}
-   ${p.at?`<a class="go" href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a class="go" href="#/r/${p.id}">参考書で読む</a>`:''}
+   <a class="go" href="#/q/${p.id}">${p.ex?'解説と例題を見る':'解説を見る'}</a>${p.at?`<a class="go" href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a class="go" href="#/r/${p.id}">参考書で読む</a>`:''}
    <div class="kind">この命題が使っているもの</div><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
    <div class="kind">この命題を使うもの</div><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>
    ${(marks[p.id]==='x'||marks[p.id]==='t')&&weak.length?`<p class="hint">まだ○でない前提が ${weak.length} 件あります（マップ上で黄色）。前提から見直すとつまずきが取れやすくなります。</p>`:''}`;
@@ -195,11 +216,12 @@ let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>
 
 // ---- 入口 ----
 document.addEventListener('click',e=>{const b=e.target.closest('#book .mk button');if(b){e.preventDefault();setMark(b.closest('.mk').dataset.id,b.dataset.v)}});
-const handles=h=>/^#\/(t|m|p|r)(\/|$)/.test(h);
+const handles=h=>/^#\/(t|m|p|r|q)(\/|$)/.test(h);
 async function route(h){
   $('book').hidden=false;
   if(!toc){msg('読み込み中…');try{await load()}catch(e){msg('教科書のデータを読み込めませんでした。通信できる場所で開き直してください。');return}}
-  const [,kind,id]=h.match(/^#\/(t|m|p|r)\/?([^/]*)/)||[];
+  const [,kind,id]=h.match(/^#\/(t|m|p|r|q)\/?([^/]*)/)||[];
+  if(kind==='q')return viewProp(id);
   if(kind==='r'){const p=byId[id];if(p&&p.ref)return viewSection(p.ref[0],p.ref[1]);return msg('参考書にまだ載っていません。')}
   if(kind==='t')return id?viewSection(id):viewIndex();
   if(kind==='m')return viewMap(id);

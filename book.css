@@ -31,6 +31,11 @@
 .bk-lead{color:var(--paper);font-size:14.5px;margin:0 0 12px}
 .bk-sbox>div>ol{list-style:none;margin:0;padding:0}
 .sheet h3{scroll-margin-top:76px}
+.bk-one{max-width:900px;margin:0 auto;padding:0 12px}
+.bk-one .sheet{margin:12px 0 40px}
+.bk-links{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px;font-family:var(--sans)}
+.sheet .bk-links a,.bk-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--board);color:var(--chalk);text-decoration:none;font-weight:700}
+.mp-side .go+.go{margin-top:-2px}
 /* 本文 */
 .bk-read{display:grid;grid-template-columns:240px minmax(0,1fr);min-width:0;max-width:1200px;margin:0 auto}
 .bk-toc{position:sticky;top:58px;align-self:start;max-height:calc(100dvh - 58px);overflow:auto;padding:16px 10px 40px 14px;font-size:14.5px}

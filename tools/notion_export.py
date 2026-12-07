@@ -22,7 +22,7 @@ FULL = "--full" in sys.argv
 # サイトに出さないもの
 SKIP_PARA = re.compile(r"参考にした教科書|^↑")
 SKIP_TOGGLE = re.compile(r"この節の問題|章末問題と使う命題|教科書の問題")
-VERSION = 3
+VERSION = 4
 # 市販の問題集から引いた問題はサイトに載せない
 COPIED = re.compile(r"Focus\s*Gold|フォーカスゴールド|ＦＧ")   # 変換のしかたを変えたら上げる（全節を書き出し直す）
 
@@ -108,6 +108,7 @@ def export_props():
             "scene": plain(pr.get("使う場面", {}).get("rich_text")),
             "order": pr.get("並び順", {}).get("number"),
             "par": rel_all(p["id"], pr["親命題"]) if "親命題" in pr else [],
+            "edited": p["last_edited_time"],
         })
     props.sort(key=lambda x: (x["order"] is None, x["order"] or 0))
     return props
@@ -201,7 +202,7 @@ def block_html(b, ctx, depth):
     d = b.get(t, {})
     if t == "paragraph":
         txt = plain(d["rich_text"])
-        if SKIP_PARA.search(txt.strip()):
+        if SKIP_PARA.search(txt.strip()) or COPIED.search(txt):
             return ""
         s = tidy(rich(d["rich_text"], ctx))
         return ("<p>%s</p>" % s if s.strip() else "") + sub(b, ctx, depth)
@@ -416,6 +417,38 @@ def main():
             print("  参考書:", c["title"], "入試定石%d" % len(ctx.refs))
     json.dump(ref_toc, open(os.path.join(OUT, "book", "ref.json"), "w"), ensure_ascii=False, indent=1)
 
+    # 命題ごとのページ（解説・図・例題）
+    os.makedirs(os.path.join(OUT, "p"), exist_ok=True)
+    keep_p, n_p = set(), 0
+    for p in props:
+        path = os.path.join(OUT, "p", p["id"] + ".json")
+        keep_p.add(p["id"] + ".json")
+        try:
+            old = json.load(open(path))
+        except Exception:
+            old = None
+        if old and old.get("edited") == p["edited"] and old.get("v") == VERSION and not FULL:
+            p["ex"] = old.get("ex", 0)
+            continue
+        ctx = Ctx(p["subj"], by_id, by_key, pages)
+        try:
+            body = blocks_html(children(p["id"]), ctx)
+        except RuntimeError as e:
+            print("  命題ページを読めず:", p["name"], str(e)[:120])
+            continue
+        for name, url in ctx.imgs:
+            download(name, url)
+        p["ex"] = body.count('class="ex"')
+        json.dump({"v": VERSION, "id": p["id"], "edited": p["edited"], "ex": p["ex"], "html": body},
+                  open(path, "w"), ensure_ascii=False)
+        n_p += 1
+        if n_p % 100 == 0:
+            print("  命題ページ %d件…" % n_p, flush=True)
+    for f in os.listdir(os.path.join(OUT, "p")):
+        if f not in keep_p:
+            os.remove(os.path.join(OUT, "p", f))
+    print("命題ページ: %d件を書き出し" % n_p)
+
     for f in os.listdir(os.path.join(OUT, "book", "s")):
         if f not in keep:
             os.remove(os.path.join(OUT, "book", "s", f))
@@ -432,6 +465,7 @@ def main():
         if p["id"] in ref_of:
             p["ref"] = ref_of[p["id"]]
         p.pop("order", None)
+        p.pop("edited", None)
     json.dump(props, open(os.path.join(OUT, "props.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(toc, open(os.path.join(OUT, "book", "toc.json"), "w"), ensure_ascii=False, indent=1)
     miss = [p for p in props if p["k"] != "入試定石" and not p["at"]]
