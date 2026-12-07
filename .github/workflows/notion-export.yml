@@ -1,0 +1,40 @@
+name: Notionから教科書を書き出す
+on:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "全ページを読み直す"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 19 * * *"   # 毎日 日本時間 4:17
+  push:
+    branches: [textbook]
+    paths: [tools/notion_export.py, .github/workflows/notion-export.yml]
+permissions:
+  contents: write
+concurrency:
+  group: notion-export
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: 書き出し
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          mkdir -p status
+          set -o pipefail
+          python3 tools/notion_export.py ${{ inputs.full && '--full' || '' }} 2>&1 | tee status/export-log.txt
+      - name: 結果を保存
+        if: always()
+        run: |
+          git config user.name "kyozai-bot"
+          git config user.email "kyozai-bot@users.noreply.github.com"
+          git add -A data status
+          git commit -m "教科書の書き出し $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git push origin HEAD:"${GITHUB_REF_NAME}"

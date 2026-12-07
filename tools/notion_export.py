@@ -1,0 +1,376 @@
+#!/usr/bin/env python3
+"""Notion の「数学の教授用テキスト」を教材棚用のデータに書き出す。
+
+GitHub Actions から NOTION_TOKEN を渡して実行する。標準ライブラリだけで動く。
+出力:
+  data/book/toc.json        科目→章→節の目次（章の導入文つき）
+  data/book/s/<id>.json     節ごとの本文HTML
+  data/props.json           命題DB（番号・種別・名前・親命題など）
+  data/img/<id>.<ext>       本文の図
+前回から変わっていないページは読み直さない（data/book/s/ の edited を見る）。
+"""
+import html, json, os, re, sys, time, urllib.request, urllib.error
+
+TOKEN = os.environ.get("NOTION_TOKEN", "")
+ROOT = "4231a8fe39d98112aa88ecb1996c2a5c"   # 数学の教授用テキスト
+PROP_DB = "4231a8fe39d9812ca077ca67131d508a"  # 命題DB
+SUBJECTS = ["数学Ⅰ", "数学A", "数学Ⅱ", "数学B", "数学Ⅲ", "数学C"]
+OUT = "data"
+FULL = "--full" in sys.argv
+
+# サイトに出さないもの
+SKIP_PARA = re.compile(r"参考にした教科書|^↑")
+SKIP_TOGGLE = re.compile(r"この節の問題")
+
+def nid(x):
+    return x.replace("-", "")
+
+# ---- API ----
+_last = [0.0]
+def api(method, path, body=None):
+    for attempt in range(6):
+        wait = 0.34 - (time.time() - _last[0])
+        if wait > 0:
+            time.sleep(wait)
+        _last[0] = time.time()
+        req = urllib.request.Request("https://api.notion.com/v1/" + path, method=method,
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={"Authorization": "Bearer " + TOKEN, "Notion-Version": "2022-06-28",
+                     "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504):
+                time.sleep(float(e.headers.get("Retry-After") or 2 * (attempt + 1)))
+                continue
+            raise RuntimeError("%s %s -> %s %s" % (method, path, e.code, e.read()[:300]))
+        except (urllib.error.URLError, TimeoutError):
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError("繰り返し失敗: " + path)
+
+def children(block_id):
+    out, cur = [], None
+    while True:
+        q = "blocks/%s/children?page_size=100" % block_id + ("&start_cursor=" + cur if cur else "")
+        r = api("GET", q)
+        out += r["results"]
+        if not r.get("has_more"):
+            return out
+        cur = r["next_cursor"]
+
+# ---- 命題DB ----
+def plain(rt):
+    return "".join(x.get("plain_text", "") for x in rt or [])
+
+def rel_all(page_id, prop):
+    ids = [x["id"] for x in prop["relation"]]
+    if prop.get("has_more"):
+        ids, cur = [], None
+        while True:
+            q = "pages/%s/properties/%s" % (page_id, prop["id"]) + ("?start_cursor=" + cur if cur else "")
+            r = api("GET", q)
+            ids += [x["relation"]["id"] for x in r["results"]]
+            if not r.get("has_more"):
+                break
+            cur = r["next_cursor"]
+    return [nid(i) for i in ids]
+
+def export_props():
+    rows, cur = [], None
+    while True:
+        body = {"page_size": 100}
+        if cur:
+            body["start_cursor"] = cur
+        r = api("POST", "databases/%s/query" % PROP_DB, body)
+        rows += r["results"]
+        if not r.get("has_more"):
+            break
+        cur = r["next_cursor"]
+    props = []
+    for p in rows:
+        pr = p["properties"]
+        sel = lambda k: (pr.get(k, {}).get("select") or {}).get("name", "")
+        props.append({
+            "id": nid(p["id"]),
+            "name": plain(pr["名前"]["title"]),
+            "n": plain(pr.get("番号", {}).get("rich_text")),
+            "k": sel("種別"),
+            "subj": sel("科目"),
+            "ch": pr.get("章", {}).get("number"),
+            "sec": plain(pr.get("節", {}).get("rich_text")),
+            "adv": sel("出どころ") == "発展",
+            "field": sel("分野"),
+            "scene": plain(pr.get("使う場面", {}).get("rich_text")),
+            "order": pr.get("並び順", {}).get("number"),
+            "par": rel_all(p["id"], pr["親命題"]) if "親命題" in pr else [],
+        })
+    props.sort(key=lambda x: (x["order"] is None, x["order"] or 0))
+    return props
+
+# ---- 本文の変換 ----
+class Ctx:
+    def __init__(self, subj, props_by_id, props_by_key, pages):
+        self.subj, self.by_id, self.by_key, self.pages = subj, props_by_id, props_by_key, pages
+        self.found = []   # この節で出てきた命題
+        self.imgs = []
+
+def page_id_from_url(u):
+    m = re.search(r"([0-9a-f]{32})(?:[?#]|$)", (u or "").replace("-", ""))
+    return m.group(1) if m else None
+
+def rich(rt, ctx):
+    out = []
+    for x in rt or []:
+        t = x["type"]
+        if t == "equation":
+            out.append("$" + html.escape(x["equation"]["expression"], quote=False) + "$")
+            continue
+        if t == "mention":
+            m = x["mention"]
+            pid = nid(m["page"]["id"]) if m.get("type") == "page" else None
+            txt = html.escape(x.get("plain_text", ""))
+            if pid and pid in ctx.by_id:
+                out.append('<a class="ref" href="#/p/%s">%s</a>' % (pid, txt))
+            elif pid and pid in ctx.pages:
+                out.append('<a href="#/t/%s">%s</a>' % (pid, txt))
+            else:
+                out.append(txt)
+            continue
+        s = html.escape(x.get("plain_text", ""), quote=False).replace("\n", "<br>")
+        a = x.get("annotations", {})
+        if a.get("code"): s = "<code>%s</code>" % s
+        if a.get("bold"): s = "<b>%s</b>" % s
+        if a.get("italic"): s = "<i>%s</i>" % s
+        if a.get("underline"): s = "<u>%s</u>" % s
+        href = x.get("href")
+        if href:
+            pid = page_id_from_url(href)
+            if pid and pid in ctx.by_id:
+                s = '<a class="ref" href="#/p/%s">%s</a>' % (pid, s)
+            elif pid and pid in ctx.pages:
+                s = '<a href="#/t/%s">%s</a>' % (pid, s)
+            elif href.startswith("http") and "notion" not in href:
+                s = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(href), s)
+        out.append(s)
+    return "".join(out)
+
+PROP_HEAD = re.compile(r"^(定義|定理|系|定石)\s*(\d+\.\d+\.\d+[a-z]?)")
+
+def blocks_html(blocks, ctx, depth=0):
+    out, i = [], 0
+    while i < len(blocks):
+        b = blocks[i]
+        t = b["type"]
+        if t in ("bulleted_list_item", "numbered_list_item"):
+            tag = "ul" if t == "bulleted_list_item" else "ol"
+            items = []
+            while i < len(blocks) and blocks[i]["type"] == t:
+                items.append("<li>%s%s</li>" % (rich(blocks[i][t]["rich_text"], ctx), sub(blocks[i], ctx, depth)))
+                i += 1
+            out.append("<%s>%s</%s>" % (tag, "".join(items), tag))
+            continue
+        out.append(block_html(b, ctx, depth))
+        i += 1
+    return "\n".join(x for x in out if x)
+
+def sub(b, ctx, depth):
+    if not b.get("has_children") or depth > 8:
+        return ""
+    return blocks_html(children(b["id"]), ctx, depth + 1)
+
+def block_html(b, ctx, depth):
+    t = b["type"]
+    d = b.get(t, {})
+    if t == "paragraph":
+        txt = plain(d["rich_text"])
+        if SKIP_PARA.search(txt.strip()):
+            return ""
+        s = rich(d["rich_text"], ctx)
+        return ("<p>%s</p>" % s if s.strip() else "") + sub(b, ctx, depth)
+    if t in ("heading_1", "heading_2", "heading_3"):
+        txt = plain(d["rich_text"])
+        if d.get("is_toggleable"):
+            if SKIP_TOGGLE.search(txt):
+                return ""
+            return "<details><summary>%s</summary>%s</details>" % (rich(d["rich_text"], ctx), sub(b, ctx, depth))
+        lv = {"heading_1": 2, "heading_2": 2, "heading_3": 3}[t]
+        return "<h%d>%s</h%d>" % (lv, rich(d["rich_text"], ctx), lv)
+    if t == "toggle":
+        txt = plain(d["rich_text"])
+        if SKIP_TOGGLE.search(txt):
+            return ""
+        return "<details><summary>%s</summary>%s</details>" % (rich(d["rich_text"], ctx), sub(b, ctx, depth))
+    if t == "callout":
+        head = d["rich_text"]
+        body = sub(b, ctx, depth)
+        htxt = plain(head)
+        color = d.get("color", "")
+        m = PROP_HEAD.match(htxt.strip())
+        if m:
+            p = ctx.by_key.get((ctx.subj, m.group(2)))
+            if p:
+                ctx.found.append(p["id"])
+                return '<div class="prop" data-p="%s"><p class="ph">%s</p>%s</div>' % (p["id"], rich(head, ctx), body)
+        if not htxt.strip() and body.lstrip().startswith("<p>"):
+            # 見出しが本文の1段落目にある場合
+            first = re.match(r"<p>(.*?)</p>", body, re.S)
+            ft = re.sub(r"<[^>]+>", "", first.group(1)) if first else ""
+            m = PROP_HEAD.match(html.unescape(ft).strip())
+            if m:
+                p = ctx.by_key.get((ctx.subj, m.group(2)))
+                if p:
+                    ctx.found.append(p["id"])
+                    return '<div class="prop" data-p="%s"><p class="ph">%s</p>%s</div>' % (p["id"], first.group(1), body[first.end():])
+        cls = "ex" if "blue" in color else "note"
+        hh = "<p>%s</p>" % rich(head, ctx) if htxt.strip() else ""
+        return '<div class="%s">%s%s</div>' % (cls, hh, body)
+    if t == "synced_block":
+        src = (d.get("synced_from") or {}).get("block_id")
+        kids = children(src) if src else (children(b["id"]) if b.get("has_children") else [])
+        return blocks_html(kids, ctx, depth + 1)
+    if t in ("column_list", "column"):
+        return sub(b, ctx, depth)
+    if t == "equation":
+        return '<div class="eq">$$%s$$</div>' % html.escape(d["expression"], quote=False)
+    if t == "quote":
+        return "<blockquote>%s%s</blockquote>" % (rich(d["rich_text"], ctx), sub(b, ctx, depth))
+    if t == "code":
+        code = plain(d["rich_text"])
+        if d.get("language") == "mermaid":
+            return '<pre class="mermaid">%s</pre>' % html.escape(code)
+        if d.get("language") in ("latex", "tex"):
+            return ""   # 命題ページのTeX正本はサイトに出さない
+        return "<pre><code>%s</code></pre>" % html.escape(code)
+    if t == "image":
+        src = d.get("file", {}).get("url") or d.get("external", {}).get("url")
+        cap = rich(d.get("caption"), ctx)
+        if not src:
+            return ""
+        ext = os.path.splitext(urllib.request.urlparse(src).path)[1].lower() or ".png"
+        if ext not in (".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"):
+            ext = ".png"
+        name = nid(b["id"]) + ext
+        ctx.imgs.append((name, src))
+        return '<figure><img src="data/img/%s" alt="" loading="lazy">%s</figure>' % (
+            name, "<figcaption>%s</figcaption>" % cap if cap else "")
+    if t == "table":
+        rows = children(b["id"])
+        trs = []
+        for ri, r in enumerate(rows):
+            cells = r.get("table_row", {}).get("cells", [])
+            tag = "th" if ri == 0 and d.get("has_column_header") else "td"
+            trs.append("<tr>%s</tr>" % "".join("<%s>%s</%s>" % (tag, rich(c, ctx), tag) for c in cells))
+        return '<div class="tbl"><table>%s</table></div>' % "".join(trs)
+    if t in ("divider", "table_of_contents", "child_page", "child_database", "breadcrumb", "link_to_page"):
+        return ""
+    return ""
+
+def download(name, url):
+    path = os.path.join(OUT, "img", name)
+    if os.path.exists(path):
+        return
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r, open(path, "wb") as f:
+                f.write(r.read())
+            return
+        except Exception:
+            time.sleep(2)
+    print("図を取得できず:", name)
+
+# ---- 本の構造 ----
+def child_pages(page_id):
+    return [b for b in children(page_id) if b["type"] == "child_page"]
+
+def main():
+    if not TOKEN:
+        sys.exit("NOTION_TOKEN がありません")
+    os.makedirs(os.path.join(OUT, "book", "s"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
+    t0 = time.time()
+    props = export_props()
+    by_id = {p["id"]: p for p in props}
+    by_key = {(p["subj"], p["n"]): p for p in props if p["n"]}
+    print("命題DB: %d件" % len(props))
+
+    root_kids = child_pages(ROOT)
+    subj_pages = [b for b in root_kids if b["child_page"]["title"] in SUBJECTS]
+    # 構造を先に集める（ページ間リンクのため）
+    toc, pages = [], {}
+    for sp in subj_pages:
+        subj = sp["child_page"]["title"]
+        chs = []
+        for cp in child_pages(sp["id"]):
+            secs = [{"id": nid(s["id"]), "title": s["child_page"]["title"], "edited": s["last_edited_time"]}
+                    for s in child_pages(cp["id"])]
+            chs.append({"id": nid(cp["id"]), "title": cp["child_page"]["title"], "edited": cp["last_edited_time"], "sections": secs})
+            pages[nid(cp["id"])] = 1
+            for s in secs:
+                pages[s["id"]] = 1
+        toc.append({"id": nid(sp["id"]), "title": subj, "chapters": chs})
+        pages[nid(sp["id"])] = 1
+
+    # 章の導入文と節の本文
+    keep, n_new = set(), 0
+    prev_toc = {}
+    try:
+        for s in json.load(open(os.path.join(OUT, "book", "toc.json"))):
+            for c in s["chapters"]:
+                prev_toc[c["id"]] = c
+    except Exception:
+        pass
+    for s in toc:
+        for c in s["chapters"]:
+            pc = prev_toc.get(c["id"])
+            if pc and pc.get("edited") == c["edited"] and not FULL:
+                c["intro"] = pc.get("intro", "")
+            else:
+                ctx = Ctx(s["title"], by_id, by_key, pages)
+                c["intro"] = blocks_html([b for b in children(c["id"]) if b["type"] != "child_page"], ctx)
+                for name, url in ctx.imgs:
+                    download(name, url)
+            for sec in c["sections"]:
+                path = os.path.join(OUT, "book", "s", sec["id"] + ".json")
+                keep.add(sec["id"] + ".json")
+                try:
+                    old = json.load(open(path))
+                except Exception:
+                    old = None
+                if old and old.get("edited") == sec["edited"] and not FULL:
+                    sec["props"] = old.get("props", [])
+                    continue
+                ctx = Ctx(s["title"], by_id, by_key, pages)
+                body = blocks_html(children(sec["id"]), ctx)
+                for name, url in ctx.imgs:
+                    download(name, url)
+                sec["props"] = ctx.found
+                json.dump({"id": sec["id"], "title": sec["title"], "subj": s["title"], "chapter": c["title"],
+                           "edited": sec["edited"], "props": ctx.found, "html": body},
+                          open(path, "w"), ensure_ascii=False)
+                n_new += 1
+                print("  書き出し:", s["title"], c["title"], sec["title"], "命題%d 図%d" % (len(ctx.found), len(ctx.imgs)))
+    for f in os.listdir(os.path.join(OUT, "book", "s")):
+        if f not in keep:
+            os.remove(os.path.join(OUT, "book", "s", f))
+
+    # 命題がどの節に載っているか
+    where = {}
+    for s in toc:
+        for c in s["chapters"]:
+            for sec in c["sections"]:
+                for pid in sec.get("props", []):
+                    where.setdefault(pid, sec["id"])
+    for p in props:
+        p["at"] = where.get(p["id"])
+        p.pop("order", None)
+    json.dump(props, open(os.path.join(OUT, "props.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(toc, open(os.path.join(OUT, "book", "toc.json"), "w"), ensure_ascii=False, indent=1)
+    miss = [p for p in props if p["k"] != "入試定石" and not p["at"]]
+    print("完了: 節%d件を書き出し（全%d節）、命題%d件、本文に見つからない命題%d件、%.0f秒" % (
+        n_new, len(keep), len(props), len(miss), time.time() - t0))
+    for p in miss[:40]:
+        print("  本文になし:", p["subj"], p["k"], p["n"], p["name"])
+
+if __name__ == "__main__":
+    main()
