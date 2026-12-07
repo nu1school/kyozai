@@ -32,3 +32,4 @@ open("status/notion-check.txt", "w").write("\n".join(out) + "\n")
 print("\n".join(out))
 # 再確認 1306
 # 再確認 1410
+# 再確認 2131
