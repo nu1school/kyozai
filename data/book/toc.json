@@ -1,0 +1,1595 @@
+[
+ {
+  "id": "4231a8fe39d9810d9257dd3effae2246",
+  "title": "数学Ⅰ",
+  "chapters": [
+   {
+    "id": "4231a8fe39d98167a395f37727c9507b",
+    "title": "第1章 数と式",
+    "edited": "2026-11-26T02:19:00.000Z",
+    "sections": [
+     {
+      "id": "4231a8fe39d9815f8429c4e3383aad8a",
+      "title": "第1節 多項式",
+      "edited": "2026-11-28T23:10:00.000Z",
+      "props": [
+       "4231a8fe39d981d0b8d0e4b6ca53d9d2",
+       "4231a8fe39d98193ad29ef695ad41f0d",
+       "4231a8fe39d981118bbdcd39f95800d0",
+       "4231a8fe39d98107bf66c720311be1bb",
+       "4231a8fe39d981d387bee2759556d85e",
+       "4231a8fe39d9812fb00ec138a3de49eb",
+       "4231a8fe39d981f4b423e56dc11112d0",
+       "4231a8fe39d9818bb697fcd271d1e548",
+       "4231a8fe39d981daba14e0749da0dda1",
+       "4231a8fe39d98141a7e1f03f46c441ab",
+       "4231a8fe39d981908f1ff760c498fba0",
+       "4231a8fe39d9812cb0b4e06c7bb90104",
+       "4231a8fe39d98102ab8bcfa68aff7ade",
+       "4231a8fe39d981afbe56eff1adb16393",
+       "4231a8fe39d98179b663c83ecc3d8c9f"
+      ]
+     },
+     {
+      "id": "4231a8fe39d981a4a9f0ce53528eb81e",
+      "title": "第2節 実数",
+      "edited": "2026-11-28T23:12:00.000Z",
+      "props": [
+       "4231a8fe39d981eea67cd0e4336c424c",
+       "4231a8fe39d981ff8915dd17a48b0359",
+       "4231a8fe39d981f89810da008acefc00",
+       "4231a8fe39d98188b01bd2b08f259e5b",
+       "4231a8fe39d9815bb620e4e9ee6849c3",
+       "4231a8fe39d98103b4c6cbd9cf4d73e4",
+       "4231a8fe39d981b6877dded3995c3703",
+       "4231a8fe39d981f1a20cdd1c2e675a24",
+       "4231a8fe39d98118a064f64eb677e16e",
+       "4231a8fe39d98150a4f1c2faf80e800a",
+       "4231a8fe39d9817b9be5cdd65dff9408",
+       "4231a8fe39d981e9ae03dc83f42048c3",
+       "4231a8fe39d981109094e7aea6346f4a",
+       "4231a8fe39d981cc9dd5c3d569e1c43b",
+       "4231a8fe39d981448aa8cdbd3ca43e50",
+       "4231a8fe39d98103ada8f341129645d6",
+       "4231a8fe39d98190b98cd2b07648a174",
+       "4231a8fe39d981ba8928da4107057011",
+       "4231a8fe39d9811abf50f1a7da7e944e",
+       "4231a8fe39d981a8ab7eff16be3ec488",
+       "4231a8fe39d981f682c6d8888002b037",
+       "4231a8fe39d9817c880bf283e4420f44"
+      ]
+     },
+     {
+      "id": "4231a8fe39d9811f9744d73f841edce1",
+      "title": "第3節 1次不等式",
+      "edited": "2026-11-28T23:12:00.000Z",
+      "props": [
+       "4231a8fe39d98106a206edce63b643c1",
+       "4231a8fe39d9819a8d67d06ab2db1c66",
+       "4231a8fe39d9819d96e2eca6ee44c222",
+       "4231a8fe39d981d295d9c37f0c903abf",
+       "4231a8fe39d981cc8561d31b1862d895",
+       "4231a8fe39d9816e92d7c194dbdf48f3",
+       "4231a8fe39d981448e22c3eac5ee2474",
+       "4231a8fe39d98180b18efe33b689ea75",
+       "4231a8fe39d98169b390e4ee44c4bbcf",
+       "4231a8fe39d98144a3d0d12aba76a3ca"
+      ]
+     }
+    ],
+    "intro": "<p>文字式の計算，実数の性質，1次不等式を扱う。ここで身につける式変形は，この後のすべての単元の土台になる。</p>\n<p>第1節 多項式（命題1.1.1〜1.1.15）</p>\n<p>第2節 実数（命題1.2.1〜1.2.22）</p>\n<p>第3節 1次不等式（命題1.3.1〜1.3.10）</p>"
+   },
+   {
+    "id": "4231a8fe39d981a78f2adc20b096f227",
+    "title": "第2章 2次関数",
+    "edited": "2026-11-26T02:19:00.000Z",
+    "sections": [
+     {
+      "id": "4231a8fe39d981c5ad15e3d97fc753b4",
+      "title": "第1節 関数とグラフ",
+      "edited": "2026-11-28T23:13:00.000Z",
+      "props": [
+       "4231a8fe39d981fbba90edf986806a3f",
+       "4231a8fe39d981e29fabd094f8ca5992",
+       "4231a8fe39d981d4ab41e7f8f4622efe",
+       "4231a8fe39d981f09666c4a0d3b21246",
+       "4231a8fe39d9813a9d9bf6a2b3ffc87c",
+       "4231a8fe39d98176bb26d0ab5d1feaae",
+       "4231a8fe39d98165851bfeea67b40bf3",
+       "4231a8fe39d9814eb3cfea9892971488",
+       "4231a8fe39d9819ba142db5a639b0d85",
+       "4231a8fe39d981cbb994f94dff981562",
+       "4231a8fe39d9817b8a61db4d6a1fa931",
+       "4231a8fe39d981d9b17af5d6c3720196"
+      ]
+     },
+     {
+      "id": "4231a8fe39d98186bbb9dc4bf2a33519",
+      "title": "第2節 2次関数の最大・最小",
+      "edited": "2026-11-28T23:13:00.000Z",
+      "props": [
+       "4231a8fe39d9817fbb5ef7c5b2ebe08c",
+       "4231a8fe39d98123a27dc362d2f0b2bd",
+       "4231a8fe39d981a5a4fee91858c78291",
+       "4231a8fe39d9812e9128eeefd4a830fd"
+      ]
+     },
+     {
+      "id": "4231a8fe39d981c5870bf23fb7dccfd7",
+      "title": "第3節 2次関数と方程式・不等式",
+      "edited": "2026-11-28T23:14:00.000Z",
+      "props": [
+       "4231a8fe39d981e4b94acebd5f4e9e58",
+       "4231a8fe39d981499b99e14b20330aac",
+       "4231a8fe39d98141a091ce403c9157d9",
+       "4231a8fe39d98192aec5d4f951618f48",
+       "4231a8fe39d98174b1fbd878e00b1614",
+       "4231a8fe39d9814eb15cd67fb150d4e3",
+       "4231a8fe39d9816f9583cbbc6c173a06",
+       "4231a8fe39d981bb92e7e2b9b6373da7",
+       "4231a8fe39d981f39af4e41d171ec7d1",
+       "4231a8fe39d981c7aea9e262f6f303f1",
+       "4231a8fe39d98166a945df0a7a1fec73",
+       "4231a8fe39d981d98b0aca9cd90c316b"
+      ]
+     }
+    ],
+    "intro": "<p>関数の考え方と2次関数のグラフ，その最大・最小，2次方程式・2次不等式との関係を扱う。平方完成とグラフの読み取りは，この先の数学のほぼすべての単元で使う。</p>\n<p>第1節 関数とグラフ（命題2.1.1〜2.1.12）</p>\n<p>第2節 2次関数の最大・最小（命題2.2.1〜2.2.4）</p>\n<p>第3節 2次関数と方程式・不等式（命題2.3.1〜2.3.12）</p>\n<p>← 前の章　<a href=\"#/t/4231a8fe39d98167a395f37727c9507b\">第1章 数と式</a>　｜　↑ 目次　<a href=\"#/t/4231a8fe39d9810d9257dd3effae2246\">数学Ⅰ</a>　｜　次の章　<a href=\"#/t/4231a8fe39d981c1afabe1577079f799\">第3章 集合</a>　→</p>"
+   },
+   {
+    "id": "4231a8fe39d981c1afabe1577079f799",
+    "title": "第3章 集合",
+    "edited": "2026-11-26T02:19:00.000Z",
+    "sections": [
+     {
+      "id": "4231a8fe39d981a7bb67d8fd72dabda1",
+      "title": "第1節 集合",
+      "edited": "2026-11-28T23:14:00.000Z",
+      "props": [
+       "4231a8fe39d9819eb56dc98b81f4ecb7",
+       "4231a8fe39d9814f909fcfd914f79ecd",
+       "4231a8fe39d981609686d57171d488bd",
+       "4231a8fe39d9812eb3beeca16b578939",
+       "4231a8fe39d981b5876afe8974093ae8",
+       "4231a8fe39d981e0b182ea566477eb24",
+       "4231a8fe39d98194b39fe26bcac4c4c3",
+       "4231a8fe39d98171ad9aee484310312e",
+       "4231a8fe39d981e59f61e69ad484fad9",
+       "4231a8fe39d9814f9112f34b95eb7141"
+      ]
+     }
+    ],
+    "intro": "<p>ものの集まりを記号で扱う方法を学ぶ。共通部分・和集合・補集合とド・モルガンの法則は，数学Aの「命題と条件」「場合の数」で必ず使う。</p>\n<p>第1節 集合（命題3.1.1〜3.1.10）</p>\n<p>命題と条件は数学Aで扱う。</p>\n<p>← 前の章　<a href=\"#/t/4231a8fe39d981a78f2adc20b096f227\">第2章 2次関数</a>　｜　↑ 目次　<a href=\"#/t/4231a8fe39d9810d9257dd3effae2246\">数学Ⅰ</a>　｜　次の章　<a href=\"#/t/4231a8fe39d981f6bb6fc75aa6b22cd4\">第4章 図形と計量</a>　→</p>"
+   },
+   {
+    "id": "4231a8fe39d981f6bb6fc75aa6b22cd4",
+    "title": "第4章 図形と計量",
+    "edited": "2026-11-26T02:19:00.000Z",
+    "sections": [
+     {
+      "id": "4231a8fe39d98184a02cc5827aea85d8",
+      "title": "第1節 鋭角の三角比",
+      "edited": "2026-11-28T23:14:00.000Z",
+      "props": [
+       "4231a8fe39d981ac9da5fccaeaca3b4d",
+       "4231a8fe39d981d4a49cd90480f1e9b1",
+       "4231a8fe39d98102892dd7eeb1fd26ac",
+       "4231a8fe39d981d4ab0de96e662a7a81",
+       "4231a8fe39d9818395eeff739a26f181",
+       "4231a8fe39d9818b951bfa74bed7900d",
+       "4231a8fe39d981919561c0f947d87da8",
+       "4231a8fe39d98131a5bac5bea8d870e2",
+       "4231a8fe39d981f6b7bbead5fd2cb9c9"
+      ]
+     },
+     {
+      "id": "4231a8fe39d98122b6fcf123aab6c8c6",
+      "title": "第2節 三角比の拡張",
+      "edited": "2026-11-28T23:15:00.000Z",
+      "props": [
+       "4231a8fe39d98198878ac821f47ef276",
+       "4231a8fe39d981c6ace2f6b9acfc6f7f",
+       "4231a8fe39d981eeacd9e4e2380c2d51",
+       "4231a8fe39d9810c82b0eda6745eb8c5",
+       "4231a8fe39d9810482b3d5981859d609",
+       "4231a8fe39d98162aca4fbbfad94e271",
+       "4231a8fe39d9818bab27e217fecbbbd6",
+       "4231a8fe39d9819dbd7ffcd6cd514436",
+       "4231a8fe39d9815bbdaff5ff407916dd",
+       "4231a8fe39d981b58351ce59b6c7d283",
+       "4231a8fe39d981f594b7cbff8a33615a",
+       "4231a8fe39d98161a856e0547f09a15d",
+       "4231a8fe39d98145bc39f682edc4d6eb"
+      ]
+     },
+     {
+      "id": "4231a8fe39d981328a22e42eedc1931d",
+      "title": "第3節 正弦定理と余弦定理",
+      "edited": "2026-11-28T23:15:00.000Z",
+      "props": [
+       "4231a8fe39d981ab996ac537274aef0f",
+       "4231a8fe39d98190b837ee4484dd2a1e",
+       "4231a8fe39d98176bd7bfb9a3417ba1a",
+       "4231a8fe39d98129a1eced3e80c50c6f",
+       "4231a8fe39d98180b30aced1793067dc",
+       "4231a8fe39d981b59c95d2e188ed4aa3",
+       "4231a8fe39d98165b1eecafe0a75fc77",
+       "4231a8fe39d981be91e6c632aad8235d",
+       "4231a8fe39d9819181b1eaacd351317e",
+       "4231a8fe39d981b99bb7fca2a2f5cb6d",
+       "4231a8fe39d9811c80d3de3b12553c3b",
+       "4231a8fe39d981e19d20e2f977741d6a",
+       "4231a8fe39d9817aad45c665901366da",
+       "4231a8fe39d981f39abfef28eb75b5ba",
+       "4231a8fe39d981b7be3fde253f5ee0ef"
+      ]
+     },
+     {
+      "id": "4231a8fe39d9813f80bee5e61ecb479d",
+      "title": "第4節 図形の計量",
+      "edited": "2026-11-28T23:16:00.000Z",
+      "props": [
+       "4231a8fe39d981d88be8fd5d475e6a76",
+       "4231a8fe39d9819596a6ee8bff258c64",
+       "4231a8fe39d9815cb3f8e051b19b7221",
+       "4231a8fe39d981d0a0add569b13f17b3",
+       "4231a8fe39d981e38664cab23a65b233",
+       "4231a8fe39d98147917deccc7b27c165",
+       "4231a8fe39d98183bb7af2f98ea216de",
+       "4231a8fe39d981e68e2af916610ffb55",
+       "4231a8fe39d981e2a8eef2fc7d58756e"
+      ]
+     }
+    ],
+    "intro": "<p>三角比を定義し，それを使って三角形の辺の長さ・角の大きさ・面積を計算する。正弦定理と余弦定理が中心である。</p>\n<p>第1節 鋭角の三角比（命題4.1.1〜4.1.9）</p>\n<p>第2節 三角比の拡張（命題4.2.1〜4.2.13）</p>\n<p>第3節 正弦定理と余弦定理（命題4.3.1〜4.3.15）</p>\n<p>第4節 図形の計量（命題4.4.1〜4.4.9）</p>\n<p>← 前の章　<a href=\"#/t/4231a8fe39d981c1afabe1577079f799\">第3章 集合</a>　｜　↑ 目次　<a href=\"#/t/4231a8fe39d9810d9257dd3effae2246\">数学Ⅰ</a>　｜　次の章　<a href=\"#/t/4231a8fe39d981559941edd396b43615\">第5章 データの分析</a>　→</p>"
+   },
+   {
+    "id": "4231a8fe39d981559941edd396b43615",
+    "title": "第5章 データの分析",
+    "edited": "2026-11-26T02:19:00.000Z",
+    "sections": [
+     {
+      "id": "4231a8fe39d9814da3d0d190170778cb",
+      "title": "第1節 データの整理と分析",
+      "edited": "2026-11-28T23:16:00.000Z",
+      "props": [
+       "4231a8fe39d9813fb2fdcd4ec098622a",
+       "4231a8fe39d9813aa51ef58256327c76",
+       "4231a8fe39d9812688f1d4a3ab7940d8",
+       "4231a8fe39d981cdb6f0f33992ae1198",
+       "4231a8fe39d9810aaf94d798d7572b8c",
+       "4231a8fe39d981bd96e2e40ebc0acc5e",
+       "4231a8fe39d981889431d897c8a8dfbe",
+       "4231a8fe39d98187b6d7fb5b937c74a3",
+       "4231a8fe39d9814a9701de2e58776890",
+       "4231a8fe39d98165933cccbc5bcce393",
+       "4231a8fe39d981c39facf319186fafc0",
+       "4231a8fe39d981eb893cd0372773ce8e",
+       "4231a8fe39d981cb815cff4db0b15ab3",
+       "4231a8fe39d981f684ecd94c4298c4e4",
+       "4231a8fe39d981809c3df7d615282c8a",
+       "4231a8fe39d981b79cbcdfbfb963eaea",
+       "4231a8fe39d98157aa2ad0d43aacbd41",
+       "4231a8fe39d981e9a777c8639c59abde",
+       "4231a8fe39d981daa8f3e67839c77960",
+       "4231a8fe39d981b6ab59da6fb2f7e640"
+      ]
+     },
+     {
+      "id": "4231a8fe39d9812db23ae24d21055dba",
+      "title": "第2節 統計的探究プロセス",
+      "edited": "2026-11-28T23:16:00.000Z",
+      "props": [
+       "4231a8fe39d981b5a60adbef818a4886",
+       "4231a8fe39d9811c95b8f1df25f60138"
+      ]
+     }
+    ],
+    "intro": "<p>データを表・図・1つの数値にまとめて特徴をつかみ，2つの変量の関係を調べる。データから妥当な判断を下す仮説検定の考え方と，統計で問題を解決する流れも扱う。</p>\n<p>第1節 データの整理と分析（命題5.1.1〜5.1.20）</p>\n<p>第2節 統計的探究プロセス（命題5.2.1〜5.2.2）</p>\n<p>← 前の章　<a href=\"#/t/4231a8fe39d981f6bb6fc75aa6b22cd4\">第4章 図形と計量</a>　｜　↑ 目次　<a href=\"#/t/4231a8fe39d9810d9257dd3effae2246\">数学Ⅰ</a></p>"
+   }
+  ]
+ },
+ {
+  "id": "4241a8fe39d9817b8d8dd3d2a371fd61",
+  "title": "数学A",
+  "chapters": [
+   {
+    "id": "4241a8fe39d981709c24f372cd27d1ae",
+    "title": "序章 集合と命題",
+    "edited": "2026-11-28T23:16:00.000Z",
+    "sections": [
+     {
+      "id": "4241a8fe39d981e6ae40fa18aac12893",
+      "title": "第1節 命題と条件",
+      "edited": "2026-11-28T23:17:00.000Z",
+      "props": [
+       "4241a8fe39d9814b85b3d81f0e27609d",
+       "4241a8fe39d981cba8a8c214babd727e",
+       "4241a8fe39d98170a6edf526b9ed95a7",
+       "4241a8fe39d981d28cc6c995fbbf8cdd",
+       "4241a8fe39d98186acf9ee585bbcae3f",
+       "4241a8fe39d981c39316decd8a9dc603",
+       "4241a8fe39d981a2983ef193eea2d753",
+       "4241a8fe39d981749f95f04f44490526",
+       "4241a8fe39d9812d8a90f46ce30eae33",
+       "4241a8fe39d981cd9d01e803a2e3e1a5",
+       "4241a8fe39d9815f8cead2e62a606d22",
+       "4241a8fe39d981f79a4ad3fb91ff3237",
+       "4241a8fe39d981dd9ddadb9e5c6e9bb3"
+      ]
+     }
+    ],
+    "intro": "<p>数学Aの論証と場合の数の土台を整える。集合そのものは数学Ⅰで扱ったので，ここでは集合を使って命題と条件を調べる。</p>\n<p>集合は <a href=\"#/t/4231a8fe39d981a7bb67d8fd72dabda1\">第1節 集合</a>（数学Ⅰ）を参照。</p>\n<p>第1節 命題と条件（命題0.1.1〜0.1.13）</p>"
+   },
+   {
+    "id": "4241a8fe39d98113877dfe2da6e4e9ea",
+    "title": "第1章 場合の数と確率",
+    "edited": "2026-11-26T02:39:00.000Z",
+    "sections": [
+     {
+      "id": "4241a8fe39d98167b33fdbda8dd5b5f7",
+      "title": "第1節 場合の数",
+      "edited": "2026-11-28T23:17:00.000Z",
+      "props": [
+       "4241a8fe39d9811e9760d2409ba570f0",
+       "4241a8fe39d981ed9029ee6fac74b485",
+       "4241a8fe39d981b8b985ea24bb0acdcb",
+       "4241a8fe39d981269f3af431389b705f",
+       "4241a8fe39d981e58b05c3a9580c3dbf",
+       "4241a8fe39d981f5b3d0e495af52438b",
+       "4241a8fe39d9814593f9d9e8b705c58e",
+       "4241a8fe39d981e2b41fc5dc911ac61b",
+       "4241a8fe39d981dd934be626b5462528"
+      ]
+     },
+     {
+      "id": "4241a8fe39d9813383ffe0aafdd4f7bb",
+      "title": "第2節 順列・組合せ",
+      "edited": "2026-11-28T23:17:00.000Z",
+      "props": [
+       "4241a8fe39d9817b905ce44ff90594df",
+       "4241a8fe39d981b0a0f4c364a93655f2",
+       "4241a8fe39d981f9a7daef60ca4f2152",
+       "4241a8fe39d981af84c7e815a91d88d7",
+       "4241a8fe39d981fc8041e938a4586170",
+       "4241a8fe39d981e7be0df2faa53d9088",
+       "4241a8fe39d981979b37e3dd5d34a8f0",
+       "4241a8fe39d981c98847f17deb5b68a6",
+       "4241a8fe39d98113b4a8d6ca240cc382",
+       "4241a8fe39d981f1ac7ad80bc47b2e9c",
+       "4241a8fe39d981d69664cfcad67ad5a2",
+       "4241a8fe39d981d58280c6e2ae36a1e1",
+       "4241a8fe39d98135a0e5cf0fa2a3920a",
+       "4241a8fe39d981099cedfd3bd7aa252d",
+       "4241a8fe39d981e7a4ace2ec722ecfb3"
+      ]
+     },
+     {
+      "id": "4241a8fe39d981a4997deff9da2a013e",
+      "title": "第3節 確率と期待値",
+      "edited": "2026-11-28T23:18:00.000Z",
+      "props": [
+       "4241a8fe39d981859ef4c9db7ea0ee85",
+       "4241a8fe39d9814db4dbc303bf9ae5de",
+       "4241a8fe39d981b99cf1d81c40328567",
+       "4241a8fe39d98101a4d4cc5289e94b59",
+       "4241a8fe39d9818a9710c1e3c13da703",
+       "4241a8fe39d9813e9c27c123146ff239",
+       "4241a8fe39d98128ab1aecc5f560a634",
+       "4241a8fe39d981fa8624e0d563f72b79",
+       "4241a8fe39d981978d0ad90bf9f52000",
+       "4241a8fe39d9818985dff87518ae3c9e",
+       "4241a8fe39d9814b8634c14aa4ee0849"
+      ]
+     },
+     {
+      "id": "4241a8fe39d981e2bb31f8196765b7b1",
+      "title": "第4節 いろいろな確率",
+      "edited": "2026-11-28T23:18:00.000Z",
+      "props": [
+       "4241a8fe39d9814f861add618bc32bb9",
+       "4241a8fe39d981e1901cdc45efaa450b",
+       "4241a8fe39d981f897c3da45608c6858",
+       "4241a8fe39d9816f892dfcd39738962f",
+       "4241a8fe39d981088f92e525c3665980",
+       "4241a8fe39d981d6b5fad5ddaaeb0564",
+       "4241a8fe39d981db989bd8ccc85230ac",
+       "4241a8fe39d98185bb7cea3f6c8ac307",
+       "4241a8fe39d98178abf3fc7dd88fe6cb"
+      ]
+     }
+    ],
+    "intro": "<p>もれや重複なく数える方法を整理し、それをもとに確率と期待値を定める。</p>\n<p>第1節 場合の数（命題1.1.1〜1.1.9）</p>\n<p>第2節 順列・組合せ（命題1.2.1〜1.2.15）</p>\n<p>第3節 確率と期待値（命題1.3.1〜1.3.11）</p>\n<p>第4節 いろいろな確率（命題1.4.1〜1.4.9）</p>\n<p>← 前の章　<a href=\"#/t/4241a8fe39d981709c24f372cd27d1ae\">序章 集合と命題</a>　｜　↑ 目次　<a href=\"#/t/4241a8fe39d9817b8d8dd3d2a371fd61\">数学A</a>　｜　次の章　<a href=\"#/t/4241a8fe39d9815e9689dbcab62cba32\">第2章 図形の性質</a>　→</p>"
+   },
+   {
+    "id": "4241a8fe39d9815e9689dbcab62cba32",
+    "title": "第2章 図形の性質",
+    "edited": "2026-11-26T08:32:00.000Z",
+    "sections": [
+     {
+      "id": "4241a8fe39d981c3a80ff04f3265a174",
+      "title": "第1節 三角形の性質",
+      "edited": "2026-11-28T23:18:00.000Z",
+      "props": [
+       "4241a8fe39d981e38827e479a5b4aeee",
+       "4241a8fe39d981aaad4fce684c4cab8a",
+       "4241a8fe39d98118bf9ceb3ade196cb1",
+       "4241a8fe39d9810898c5ef4f629938a1",
+       "4241a8fe39d9817c94b3fc5749f8bbe3",
+       "4241a8fe39d9812d8804d7b757a83a15",
+       "4241a8fe39d9817291ecd9507bda216f",
+       "4241a8fe39d9811fb01eef95703334ba",
+       "4241a8fe39d981c28d3ac859072edd5a",
+       "4241a8fe39d9815f9937c1f74196c2f1",
+       "4241a8fe39d981ee83d0d79ddfbe8670",
+       "4241a8fe39d981e984a6c66173affa95",
+       "4241a8fe39d981a79f78fa0bfd40f9e6",
+       "4241a8fe39d98122bb06caeb83aa0323",
+       "4241a8fe39d9814ea910da28eddb5b13",
+       "4241a8fe39d981e49709fae4de8c0554",
+       "4241a8fe39d9819798c9cec64a558c53",
+       "4241a8fe39d98112a846ec3813fea6e3",
+       "4241a8fe39d9814fa5ceeb7c08cc97b6",
+       "4241a8fe39d981e09d26d11408de6956"
+      ]
+     },
+     {
+      "id": "4241a8fe39d9816da497fd445175800c",
+      "title": "第2節 円の性質",
+      "edited": "2026-11-28T23:19:00.000Z",
+      "props": [
+       "4241a8fe39d981e8a2bbed1ed554fac8",
+       "4241a8fe39d981e4b1d5eb4404ff7445",
+       "4241a8fe39d981edbcdbebffc44b70bf",
+       "4241a8fe39d98192bd72e99b52589a7e",
+       "4241a8fe39d981d09231e3752a453ca3",
+       "4241a8fe39d981bb8a76d22e6e4eef86",
+       "4241a8fe39d981fbb02cfe35c411615d",
+       "4241a8fe39d9818cbe61f2eb4c68325f",
+       "4241a8fe39d9816ea85ed39e789f10cf",
+       "4241a8fe39d981d4a205f42065a5d5f5",
+       "4241a8fe39d981918d2de427d0225eca",
+       "4241a8fe39d98193add9db896ef0ed91",
+       "4241a8fe39d981ffa392ec112fd0873c",
+       "4241a8fe39d981e898a5e61154875a2a",
+       "4241a8fe39d981bdb1e5fc44c196702d"
+      ]
+     },
+     {
+      "id": "4241a8fe39d9817c8ec8da1f98afd46f",
+      "title": "第3節 作図",
+      "edited": "2026-11-28T23:19:00.000Z",
+      "props": [
+       "4241a8fe39d98178bdd8e623e94d2fca",
+       "4241a8fe39d9811bb96bd8189d88adc7",
+       "4241a8fe39d981ccab83f459efd32d75",
+       "4241a8fe39d981c982cfdc2a50e019d3",
+       "4241a8fe39d981ffbbd3c39af5011acc",
+       "4241a8fe39d9813a9174faed13032952"
+      ]
+     },
+     {
+      "id": "4241a8fe39d98127aa3ac9628abed9ff",
+      "title": "第4節 空間図形",
+      "edited": "2026-11-28T23:19:00.000Z",
+      "props": [
+       "4241a8fe39d981b18dc2c19c327d82c4",
+       "4241a8fe39d9819787a4fdc2ed61a8f3",
+       "4241a8fe39d981dead81f8212f34733b",
+       "4241a8fe39d981368fd2cb9cf7580ca7",
+       "4241a8fe39d981979b00d03113e5989b",
+       "4241a8fe39d981e9a830db4643fba731",
+       "4241a8fe39d981faa326ded1d9397d8b",
+       "4241a8fe39d981409afaee9a1faf42ce",
+       "4241a8fe39d981d6ad54feb2112574b9",
+       "4241a8fe39d9819098f5d73535426707",
+       "4241a8fe39d9812d97b1eba6be65dec1",
+       "4241a8fe39d981db8e87c7ada0faf93c",
+       "4241a8fe39d98137bb20d18677c7951b",
+       "4241a8fe39d981c48139f66e149bc524"
+      ]
+     }
+    ],
+    "intro": "<p>中学校で学んだ平面図形の性質をもとに、三角形・円・作図・空間図形の性質を証明しながら広げる。</p>\n<p>第1節 三角形の性質（命題2.1.1〜2.1.20）</p>\n<p>第2節 円の性質（命題2.2.1〜2.2.15）</p>\n<p>第3節 作図（命題2.3.1〜2.3.6）</p>\n<p>第4節 空間図形（命題2.4.1〜2.4.14）</p>\n<p>← 前の章　<a href=\"#/t/4241a8fe39d98113877dfe2da6e4e9ea\">第1章 場合の数と確率</a>　｜　↑ 目次　<a href=\"#/t/4241a8fe39d9817b8d8dd3d2a371fd61\">数学A</a>　｜　次の章　<a href=\"#/t/4241a8fe39d981d9b2f2e33bc7e75fa1\">第3章 数学と人間の活動</a>　→</p>"
+   },
+   {
+    "id": "4241a8fe39d981d9b2f2e33bc7e75fa1",
+    "title": "第3章 数学と人間の活動",
+    "edited": "2026-11-28T05:28:00.000Z",
+    "sections": [
+     {
+      "id": "4241a8fe39d9812796bfd2f0f249c4c4",
+      "title": "第1節 数学と歴史・文化",
+      "edited": "2026-12-04T22:37:00.000Z",
+      "props": [
+       "4241a8fe39d981c4bbc9d78ec4bba4d1",
+       "4241a8fe39d981bbaa6de96fa1b200e2",
+       "42c1a8fe39d981618ad8cb805c11ba7e",
+       "42c1a8fe39d981fe905ce75ca5b698e9",
+       "42c1a8fe39d9810eb3d2c2ecbc9b85c4",
+       "42c1a8fe39d98191ab0ef464be91a6b8",
+       "42c1a8fe39d9816f9a3ed696913a992f",
+       "42c1a8fe39d981eea66be73e625e6381",
+       "42c1a8fe39d981e49274d15ecf39a6fd",
+       "42c1a8fe39d9816aa4b2fb8b7387748a",
+       "42c1a8fe39d981e7a71fd88e43d71275",
+       "42c1a8fe39d981b08415cdc08ffd0e00",
+       "4241a8fe39d981efbc34f1ffe715ed21",
+       "4241a8fe39d98141b90af4856527bb5f",
+       "4241a8fe39d981cdad79fab60f250dfc",
+       "4241a8fe39d981b389c7ed65bbcc103c",
+       "4241a8fe39d98130b43cd9365bbba497",
+       "4241a8fe39d981f193a8f2c63c07a1a5",
+       "4241a8fe39d98151a73fe507e26ea0a5",
+       "4241a8fe39d981cda453ec50ec0facf6"
+      ]
+     },
+     {
+      "id": "4251a8fe39d9816eb798f51dd4eeef8d",
+      "title": "第2節 数学とパズル・ゲーム",
+      "edited": "2026-11-28T23:20:00.000Z",
+      "props": [
+       "4251a8fe39d9815fa802f4b22ed3673b",
+       "4251a8fe39d9816dab81fbc068d95d1e",
+       "4251a8fe39d981d1b3a7e68e396c295f",
+       "4251a8fe39d981f8bc42dd3d36a32a7d",
+       "4251a8fe39d98171adeed99a10cd256f"
+      ]
+     }
+    ],
+    "intro": "<p>記数法・整数・位置の表し方・ゲームなど，数学が人間の活動の中でどう使われてきたかを学ぶ。互除法と不定方程式は入試の整数問題の土台になる。</p>\n<p>第1節 数学と歴史・文化（命題3.1.1〜3.1.10）</p>\n<p>第2節 数学とパズル・ゲーム（命題3.2.1〜3.2.5）</p>\n<p>← 前の章　<a href=\"#/t/4241a8fe39d9815e9689dbcab62cba32\">第2章 図形の性質</a>　｜　↑ 目次　<a href=\"#/t/4241a8fe39d9817b8d8dd3d2a371fd61\">数学A</a>　｜　次の章　<a href=\"#/t/4251a8fe39d98121a5a0ea268b001e5e\">巻末 思考力をみがく・math tips</a>　→</p>"
+   },
+   {
+    "id": "4251a8fe39d98121a5a0ea268b001e5e",
+    "title": "巻末 思考力をみがく・math tips",
+    "edited": "2026-11-28T23:20:00.000Z",
+    "sections": [],
+    "intro": "<p>この章の内容はすべて発展である。1〜3は本文で学んだことを使って考える題材，4〜5は本文の補足である。</p>\n<h2>1　正八面体</h2>\n<p>1辺の長さが $5\\,\\mathrm{cm}$ の正八面体を考える。正八面体は，次のような展開図を組み立てるとできる。</p>\n<figure><img src=\"data/img/4251a8fe39d981d6957efeadcb2eaeb5.svg\" alt=\"\" loading=\"lazy\"><figcaption>正八面体の展開図の1つ</figcaption></figure>\n<h3>真上から見た図</h3>\n<p>正八面体の向かい合う2つの面は，正八面体の中心に関して点対称の位置にあり，平行である。1つの面を下にして水平な台に置くと，上の面は下の面を中心のまわりに $180^\\circ$ 回した位置にある。真上から見ると，上の面（実線の三角形）と下の面（破線の三角形）が重なって見え，外周は正六角形になる。</p>\n<figure><img src=\"data/img/4251a8fe39d9814c85b4f28415472137.svg\" alt=\"\" loading=\"lazy\"><figcaption>真上から見た図。外周は正六角形で，その1辺の長さは r に等しい</figcaption></figure>\n<div class=\"ex\"><p><b>例題1</b>　1辺の長さが $5\\,\\mathrm{cm}$ の正八面体を1つの面を下にして置き，真上から見る。外周がつくる多角形の面積を求めよ。</p><details><summary><b>解答</b></summary><p>外周は正六角形で，その6つの頂点は上の面と下の面の頂点である。正六角形の中心から頂点までの距離 $r$ は，1辺 $5$ の正三角形の外接円の半径に等しいので，正弦定理（<a class=\"ref\" href=\"#/p/4231a8fe39d98129a1eced3e80c50c6f\">Ⅰ定理4.3.4 正弦定理</a>）より $r=\\dfrac{5}{2\\sin60^\\circ}=\\dfrac{5}{\\sqrt{3}}$。</p>\n<p>正六角形は1辺 $r$ の正三角形6個に分けられるので，面積は</p>\n<div class=\"eq\">$$6\\times\\frac{\\sqrt{3}}{4}r^2=\\frac{3\\sqrt{3}}{2}\\times\\frac{25}{3}=\\frac{25\\sqrt{3}}{2}\\ (\\mathrm{cm}^2)$$</div></details></div>\n<h3>正四面体との比較</h3>\n<p>正八面体を1つの面を下にして置いたときの高さを，同じ1辺の正四面体の高さと比べる。</p>\n<div class=\"prop\" data-p=\"4251a8fe39d9818b8061cfdb7682920a\"><p class=\"ph\"><b>定理4.1.1　正八面体と正四面体の高さ</b></p><p>1辺の長さが $a$ の正八面体を1つの面を下にして置いたときの高さ（向かい合う2つの面の距離）と，1辺の長さが $a$ の正四面体の高さは等しく，どちらも $\\dfrac{\\sqrt{6}}{3}a$ である。</p></div>\n<p><b>証明</b>　正四面体 $\\mathrm{OABC}$ の頂点 $\\mathrm{O}$ から底面に下ろした垂線の足は，$\\mathrm{OA}=\\mathrm{OB}=\\mathrm{OC}$ と三平方の定理から $\\mathrm{HA}=\\mathrm{HB}=\\mathrm{HC}$ となるので，$\\triangle\\mathrm{ABC}$ の外心 $\\mathrm{H}$ である（<a class=\"ref\" href=\"#/p/4241a8fe39d9812d8804d7b757a83a15\">定理2.1.6 外心</a>）。$\\mathrm{AH}=\\dfrac{a}{\\sqrt{3}}$ なので，高さは $\\mathrm{OH}=\\sqrt{a^2-\\dfrac{a^2}{3}}=\\dfrac{\\sqrt{6}}{3}a$。</p>\n<p>正八面体は，1辺 $a$ の正方形 $\\mathrm{PQRS}$ の中心の真上と真下に頂点 $\\mathrm{U}$，$\\mathrm{V}$ をおいた形で，$\\mathrm{UV}$ は正方形の対角線と同じ長さ $\\sqrt{2}a$ である。向かい合う面 $\\mathrm{UPQ}$ と $\\mathrm{VRS}$ の距離は，$\\mathrm{PQ}$ の中点 $\\mathrm{M}$ と $\\mathrm{RS}$ の中点 $\\mathrm{N}$，$\\mathrm{U}$，$\\mathrm{V}$ を通る断面で考える。この断面はひし形 $\\mathrm{UMVN}$ で，$\\mathrm{MN}=a$，$\\mathrm{UV}=\\sqrt{2}a$，1辺は正三角形の高さ $\\dfrac{\\sqrt{3}}{2}a$ である。求める距離は，辺 $\\mathrm{UM}$ と辺 $\\mathrm{VN}$ の距離 $h$ で，ひし形の面積を2通りに表すと</p>\n<div class=\"eq\">$$\\frac{1}{2}\\cdot a\\cdot\\sqrt{2}a=\\frac{\\sqrt{3}}{2}a\\cdot h\\qquad\\text{より}\\qquad h=\\frac{\\sqrt{2}}{\\sqrt{3}}a=\\frac{\\sqrt{6}}{3}a$$</div>\n<div class=\"ex\"><p><b>例題2</b>　1辺の長さが $5\\,\\mathrm{cm}$ の正八面体と正四面体がある。正四面体を正八面体の中に入れることができるか。</p><details><summary><b>解答</b></summary><p>できる。<a class=\"ref\" href=\"#/p/4251a8fe39d9818b8061cfdb7682920a\">定理4.1.1 正八面体と正四面体の高さ</a> より，どちらも1つの面を下にして置いたときの高さは $\\dfrac{5\\sqrt{6}}{3}\\,\\mathrm{cm}$ で等しい。</p>\n<p>正八面体の下の面に正四面体の底面を重ねると，正四面体の頂点は下の面の重心の真上，高さ $\\dfrac{5\\sqrt{6}}{3}$ の位置にくる。上の面は下の面を $180^\\circ$ 回した位置にあるので，上の面の重心も同じ真上にあり，正四面体の頂点はちょうど上の面の重心に一致する。</p>\n<p>正四面体の4つの頂点はどれも正八面体の面上にある。正八面体はへこみのない立体なので，正四面体全体が正八面体の中に入る。上の面にぴったり接する入り方である。</p></details></div>\n<h3>面の重心を結んでできる立体</h3>\n<p>正八面体の各面の重心をとり，隣り合う面の重心を線分で結んでできる立体を $\\mathrm{X}$ とする。</p>\n<figure><img src=\"data/img/4251a8fe39d981f2beabd15f2dcc6998.svg\" alt=\"\" loading=\"lazy\"><figcaption>正八面体の8つの面の重心を結ぶと立方体ができる</figcaption></figure>\n<div class=\"ex\"><p><b>例題3</b>　1辺の長さが $5\\,\\mathrm{cm}$ の正八面体について，$\\mathrm{X}$ はどのような立体か。また，$\\mathrm{X}$ の1辺の長さを求めよ。</p><details><summary><b>解答</b></summary><p>辺 $\\mathrm{PQ}$ を共有する2つの面 $\\mathrm{UPQ}$，$\\mathrm{VPQ}$ の重心を $\\mathrm{G}_1$，$\\mathrm{G}_2$ とし，$\\mathrm{PQ}$ の中点を $\\mathrm{M}$ とする。重心は中線を $2:1$ に分けるので（<a class=\"ref\" href=\"#/p/4241a8fe39d9817c94b3fc5749f8bbe3\">定理2.1.5 重心</a>） $\\mathrm{MG}_1:\\mathrm{MU}=\\mathrm{MG}_2:\\mathrm{MV}=1:3$。よって $\\mathrm{G}_1\\mathrm{G}_2\\parallel\\mathrm{UV}$ で（<a class=\"ref\" href=\"#/p/4241a8fe39d981aaad4fce684c4cab8a\">定理2.1.2 平行線と線分の比</a>）</p>\n<div class=\"eq\">$$\\mathrm{G}_1\\mathrm{G}_2=\\frac{1}{3}\\mathrm{UV}=\\frac{1}{3}\\times5\\sqrt{2}=\\frac{5\\sqrt{2}}{3}\\ (\\mathrm{cm})$$</div>\n<p>どの2つの隣り合う面でも同じなので，$\\mathrm{X}$ の辺の長さはすべて $\\dfrac{5\\sqrt{2}}{3}\\,\\mathrm{cm}$ である。</p>\n<p>正八面体の面は8つなので，$\\mathrm{X}$ の頂点は8個。正八面体の1つの頂点のまわりには4つの面が集まり，その4つの重心が $\\mathrm{X}$ の1つの面（正方形）をつくる。正八面体の頂点は6個なので，$\\mathrm{X}$ の面は6つの正方形である。よって $\\mathrm{X}$ は<b>立方体</b>である。</p></details></div>\n<p>同じことをほかの正多面体で行うと，次の結果が得られる。</p>\n<div class=\"prop\" data-p=\"4251a8fe39d9810db898feedf1b42574\"><p class=\"ph\"><b>定理4.1.2　正多面体の面の重心を結んでできる多面体</b></p><p>正多面体の各面の重心をとり，隣り合う面の重心どうしを線分で結ぶと，再び正多面体ができる。</p>\n<p>・正四面体からは正四面体</p>\n<p>・正六面体（立方体）からは正八面体，正八面体からは正六面体</p>\n<p>・正十二面体からは正二十面体，正二十面体からは正十二面体</p></div>\n<p>面の数と頂点の数が入れかわることに注目するとよい。正八面体は面が8つ，頂点が6個で，立方体は面が6つ，頂点が8個である。正十二面体（面12，頂点20）と正二十面体（面20，頂点12）も同じ関係にある。</p>\n<h2>2　定規だけで作図する</h2>\n<p><a class=\"ref\" href=\"#/p/4241a8fe39d98178bdd8e623e94d2fca\">定義2.3.1 作図</a> では，コンパスと定規を使う作図を学んだ。実は，1つの円とその中心がはじめに与えられていれば，あとは定規だけで同じ作図ができることが知られている。</p>\n<div class=\"prop\" data-p=\"4251a8fe39d981b4ae32e0542c22555a\"><p class=\"ph\"><b>定理4.2.3　ポンスレ-シュタイナーの定理</b></p><p>1つの円とその中心が与えられていれば，コンパスと定規で作図できる点は，すべて定規だけで作図できる。</p></div>\n<p>この定理の証明は高校の範囲をこえるので，ここでは，点 $\\mathrm{P}$ を通り直線 $\\ell$ に垂直な直線を定規だけで引く方法を考える。円を $\\mathrm{C}$，その中心を $\\mathrm{O}$ とする。</p>\n<h3>ℓ が O を通り，P が円の内部にあるとき</h3>\n<p>(1) $\\ell$ と $\\mathrm{C}$ の交点を $\\mathrm{P}_1$，$\\mathrm{P}_2$ とする。</p>\n<p>(2) 直線 $\\mathrm{PP}_1$ と $\\mathrm{C}$ の $\\mathrm{P}_1$ 以外の交点を $\\mathrm{P}_3$，直線 $\\mathrm{PP}_2$ と $\\mathrm{C}$ の $\\mathrm{P}_2$ 以外の交点を $\\mathrm{P}_4$ とする。</p>\n<p>(3) 直線 $\\mathrm{P}_1\\mathrm{P}_4$ と直線 $\\mathrm{P}_2\\mathrm{P}_3$ の交点を $\\mathrm{P}_5$ とする。</p>\n<p>このとき，直線 $\\mathrm{PP}_5$ が求める直線である。</p>\n<figure><img src=\"data/img/4251a8fe39d981f1b279e09854b8e666.svg\" alt=\"\" loading=\"lazy\"><figcaption>P は △P₁P₂P₅ の垂心になる</figcaption></figure>\n<div class=\"ex\"><p><b>例題4</b>　上の作図で，直線 $\\mathrm{PP}_5$ が $\\ell$ に垂直であることを証明せよ。</p><details><summary><b>解答</b></summary><p>$\\mathrm{P}_1\\mathrm{P}_2$ は円 $\\mathrm{C}$ の直径なので，<a class=\"ref\" href=\"#/p/4241a8fe39d981e8a2bbed1ed554fac8\">定理2.2.1 円周角の定理</a> より，$\\angle\\mathrm{P}_1\\mathrm{P}_3\\mathrm{P}_2=90^\\circ$，$\\angle\\mathrm{P}_1\\mathrm{P}_4\\mathrm{P}_2=90^\\circ$。</p>\n<p>$\\triangle\\mathrm{P}_1\\mathrm{P}_2\\mathrm{P}_5$ で考える。$\\mathrm{P}_3$ は辺 $\\mathrm{P}_2\\mathrm{P}_5$ 上にあり $\\mathrm{P}_1\\mathrm{P}_3\\perp\\mathrm{P}_2\\mathrm{P}_5$ なので，直線 $\\mathrm{P}_1\\mathrm{P}_3$ は $\\mathrm{P}_1$ から対辺に下ろした垂線である。同様に，直線 $\\mathrm{P}_2\\mathrm{P}_4$ は $\\mathrm{P}_2$ から対辺に下ろした垂線である。</p>\n<p>$\\mathrm{P}$ はこの2本の垂線の交点なので，$\\triangle\\mathrm{P}_1\\mathrm{P}_2\\mathrm{P}_5$ の垂心である（<a class=\"ref\" href=\"#/p/4241a8fe39d981c28d3ac859072edd5a\">定理2.1.9 垂心</a>）。垂心を通る3本目の垂線は $\\mathrm{P}_5$ を通るので，$\\mathrm{P}_5\\mathrm{P}\\perp\\mathrm{P}_1\\mathrm{P}_2$，すなわち $\\mathrm{PP}_5\\perp\\ell$。</p></details></div>\n<h3>平行線を引く</h3>\n<p>ほかの場合を考えるために，平行線を定規だけで引く方法を用意する。まず次の性質を使う。</p>\n<div class=\"prop\" data-p=\"4251a8fe39d981a990a9f3a3fbabe224\"><p class=\"ph\"><b>定理4.2.1　台形の脚の交点と対角線の交点を結ぶ直線</b></p><p>$\\mathrm{AD}\\parallel\\mathrm{BC}$，$\\mathrm{AD}\\neq\\mathrm{BC}$ の台形 $\\mathrm{ABCD}$ で，直線 $\\mathrm{AB}$ と直線 $\\mathrm{DC}$ の交点を $\\mathrm{P}$，対角線 $\\mathrm{AC}$ と $\\mathrm{BD}$ の交点を $\\mathrm{Q}$ とする。このとき，直線 $\\mathrm{PQ}$ は辺 $\\mathrm{AD}$ の中点と辺 $\\mathrm{BC}$ の中点を通る。</p></div>\n<figure><img src=\"data/img/4251a8fe39d9815ca1c4f20d930b053e.svg\" alt=\"\" loading=\"lazy\"><figcaption>直線 PQ は AD の中点 M と BC の中点 N を通る</figcaption></figure>\n<p><b>証明</b>　直線 $\\mathrm{PQ}$ と辺 $\\mathrm{AD}$，$\\mathrm{BC}$ の交点を $\\mathrm{M}$，$\\mathrm{N}$ とする。</p>\n<p>$\\mathrm{AD}\\parallel\\mathrm{BC}$ なので，$\\triangle\\mathrm{PAM}\\sim\\triangle\\mathrm{PBN}$，$\\triangle\\mathrm{PMD}\\sim\\triangle\\mathrm{PNC}$ より</p>\n<div class=\"eq\">$$\\frac{\\mathrm{AM}}{\\mathrm{BN}}=\\frac{\\mathrm{PM}}{\\mathrm{PN}}=\\frac{\\mathrm{MD}}{\\mathrm{NC}}\\qquad\\text{よって}\\qquad\\frac{\\mathrm{AM}}{\\mathrm{MD}}=\\frac{\\mathrm{BN}}{\\mathrm{NC}}$$</div>\n<p>また，$\\triangle\\mathrm{QAM}\\sim\\triangle\\mathrm{QCN}$，$\\triangle\\mathrm{QMD}\\sim\\triangle\\mathrm{QNB}$ より</p>\n<div class=\"eq\">$$\\frac{\\mathrm{AM}}{\\mathrm{CN}}=\\frac{\\mathrm{QM}}{\\mathrm{QN}}=\\frac{\\mathrm{MD}}{\\mathrm{NB}}\\qquad\\text{よって}\\qquad\\frac{\\mathrm{AM}}{\\mathrm{MD}}=\\frac{\\mathrm{CN}}{\\mathrm{NB}}$$</div>\n<p>2つの式から $\\dfrac{\\mathrm{BN}}{\\mathrm{NC}}=\\dfrac{\\mathrm{NC}}{\\mathrm{BN}}$，すなわち $\\mathrm{BN}^2=\\mathrm{NC}^2$ で $\\mathrm{BN}=\\mathrm{NC}$。すると $\\mathrm{AM}=\\mathrm{MD}$ も成り立つ。</p>\n<div class=\"prop\" data-p=\"4251a8fe39d9811db682e768b74edd86\"><p class=\"ph\"><b>定理4.2.2　3平行線の作図定理</b></p><p>平行な2直線 $k$，$m$ と，それらの上にない点 $\\mathrm{A}$ が与えられたとき，$\\mathrm{A}$ を通り $k$，$m$ に平行な直線を，定規だけで作図できる。</p></div>\n<p><b>作図</b>　$\\mathrm{A}$ が $k$，$m$ の外側にあるとき（間にあるときも同様）</p>\n<p>(1) $\\mathrm{A}$ を通り $k$，$m$ と交わる直線を引き，交点を $\\mathrm{C}$，$\\mathrm{D}$ とする。</p>\n<p>(2) 直線 $\\mathrm{AC}$ 上に $\\mathrm{A}$，$\\mathrm{C}$，$\\mathrm{D}$ と異なる点 $\\mathrm{B}$ をとる。$\\mathrm{B}$ を通り，$\\mathrm{A}$ を通らず $k$，$m$ と交わる直線を引き，交点を $\\mathrm{E}$，$\\mathrm{F}$ とする。</p>\n<p>(3) 台形 $\\mathrm{CDFE}$ の対角線の交点を $\\mathrm{T}$ とし，直線 $\\mathrm{BT}$ を引く。</p>\n<p>(4) 直線 $\\mathrm{AE}$ と $\\mathrm{BT}$ の交点を $\\mathrm{G}$，直線 $\\mathrm{CG}$ と $\\mathrm{BE}$ の交点を $\\mathrm{H}$ とすると，直線 $\\mathrm{AH}$ が求める平行線である。</p>\n<figure><img src=\"data/img/4251a8fe39d981e9938ddfe063cb5547.svg\" alt=\"\" loading=\"lazy\"><figcaption>直線 BT は CE の中点 M を通る。AH が k に平行な直線</figcaption></figure>\n<div class=\"ex\"><p><b>例題5</b>　上の作図で，$\\mathrm{AH}\\parallel k$ であることを証明せよ。</p><details><summary><b>解答</b></summary><p>台形 $\\mathrm{CDFE}$ で，脚 $\\mathrm{CD}$，$\\mathrm{EF}$ の延長の交点が $\\mathrm{B}$，対角線の交点が $\\mathrm{T}$ なので，<a class=\"ref\" href=\"#/p/4251a8fe39d981a990a9f3a3fbabe224\">定理4.2.1 台形の脚の交点と対角線の交点を結ぶ直線</a> より直線 $\\mathrm{BT}$ は $\\mathrm{CE}$ の中点 $\\mathrm{M}$ を通る。</p>\n<p>$\\triangle\\mathrm{BCE}$ で，3直線 $\\mathrm{BM}$，$\\mathrm{CH}$，$\\mathrm{EA}$ は1点 $\\mathrm{G}$ で交わるので，チェバの定理（<a class=\"ref\" href=\"#/p/4241a8fe39d981a79f78fa0bfd40f9e6\">定理2.1.13 チェバの定理</a>）より</p>\n<div class=\"eq\">$$\\frac{\\mathrm{BA}}{\\mathrm{AC}}\\cdot\\frac{\\mathrm{CM}}{\\mathrm{ME}}\\cdot\\frac{\\mathrm{EH}}{\\mathrm{HB}}=1$$</div>\n<p>$\\mathrm{CM}=\\mathrm{ME}$ なので $\\mathrm{BA}:\\mathrm{AC}=\\mathrm{BH}:\\mathrm{HE}$。<a class=\"ref\" href=\"#/p/4241a8fe39d981aaad4fce684c4cab8a\">定理2.1.2 平行線と線分の比</a> より $\\mathrm{AH}\\parallel\\mathrm{CE}$，すなわち $\\mathrm{AH}\\parallel k$ である。</p></details></div>\n<p>この証明の後半からわかるように，<b>中点がわかっている線分が1本あれば</b>，その線分に平行な直線を定規だけで引ける。上の作図の前半 (1)〜(3) は，平行線 $k$，$m$ から $\\mathrm{CE}$ の中点を見つける作業である。</p>\n<h3>一般の場合</h3>\n<p>ここからの手順は，作図の考え方を示したものである。</p>\n<p>ℓ が O を通るとき：$\\mathrm{C}$ の内部の2点で最初の作図を行うと，$\\ell$ に垂直な直線が2本引ける。この2本は平行なので，<a class=\"ref\" href=\"#/p/4251a8fe39d9811db682e768b74edd86\">定理4.2.2 3平行線の作図定理</a> を使えば，どこにある $\\mathrm{P}$ を通る垂線も引ける。</p>\n<p>ℓ が O を通らないとき：$\\ell$ に平行で $\\mathrm{O}$ を通る直線 $\\ell''$ が引ければ，$\\ell''$ について上の方法で $\\mathrm{P}$ を通る垂線を引けばよい。$\\ell''$ は次のように引ける。</p>\n<p>(1) $\\mathrm{O}$ を通る2直線 $d_1$，$d_2$ を引き，それぞれに垂直な直線を上の方法で引く。これで，どの点を通る直線も，2つの方向（$d_1$ に垂直な方向と $d_2$ に垂直な方向）に平行に引ける。</p>\n<p>(2) $\\ell$ 上に2点 $\\mathrm{X}$，$\\mathrm{Y}$ をとり，(1) の2方向の平行線で $\\mathrm{X}$，$\\mathrm{Y}$ を対角の頂点とする平行四辺形をつくる。もう1本の対角線と $\\mathrm{XY}$ の交点が $\\mathrm{XY}$ の中点である。</p>\n<p>(3) 中点がわかった線分 $\\mathrm{XY}$ を使えば，$\\mathrm{O}$ を通り $\\ell$ に平行な直線 $\\ell''$ が引ける。</p>\n<h2>3　数字並べゲーム</h2>\n<p>2人で次のルールのゲームを行う。</p>\n<p>(1) 円周上に並んだ10個の □ に，$1$ から $10$ までの整数を1つずつ書き込み，相手に渡す。</p>\n<p>(2) 受け取った図から隣り合う3つの数を選び，その和を自分の得点とする。</p>\n<p>(3) 得点の多い方が勝ち。</p>\n<p>受け取った側は，和が最も大きくなる3つを選ぶ。渡す側は，隣り合う3つの数の和の最大値ができるだけ小さくなるように並べたい。</p>\n<div class=\"ex\"><p><b>例題6</b>　次の図を受け取ったとき，得点は何点にできるか。数は一番上の □ から時計回りに並べて書いている。</p><p>(1) $2,\\ 6,\\ 8,\\ 9,\\ 1,\\ 5,\\ 10,\\ 3,\\ 7,\\ 4$</p>\n<p>(2) $7,\\ 9,\\ 2,\\ 6,\\ 10,\\ 5,\\ 4,\\ 8,\\ 3,\\ 1$</p>\n<details><summary><b>解答</b></summary><p>隣り合う3つの和を10通りすべて計算し，最大のものを選ぶ。</p>\n<p>(1) $6+8+9=23$ が最大で，<b>23点</b>。</p>\n<p>(2) $6+10+5=21$ が最大で，<b>21点</b>。</p>\n<p>円周上なので，最後の数と最初の数もつながっている（(1) なら $7+4+2$ や $4+2+6$ も調べる）ことに注意する。</p></details></div>\n<p>では，渡す側は最大値をどこまで小さくできるか。どう並べても避けられない値がある。</p>\n<div class=\"prop\" data-p=\"4251a8fe39d981d7b70ae4c2812f900c\"><p class=\"ph\"><b>定理4.3.1　数字並べゲームの最小値</b></p><p>円周上に $1$ から $10$ までの整数を1つずつ並べる。隣り合う3つの数の和のうち最大のものは，どう並べても $18$ 以上である。また，$18$ になる並べ方がある。</p></div>\n<p><b>証明</b>　$1$ が書かれた □ を除くと，残りの9個の □ は円周上で続いて並んでいる。これを端から3個ずつ，隣り合う3つの組に分ける。9個の数の和は</p>\n<div class=\"eq\">$$2+3+\\cdots+10=55-1=54$$</div>\n<p>3つの組の和の合計が $54$ なので，少なくとも1つの組の和は $\\dfrac{54}{3}=18$ 以上である。よって最大値は $18$ 以上。</p>\n<p>また，上から時計回りに $1,\\ 4,\\ 9,\\ 5,\\ 3,\\ 7,\\ 8,\\ 2,\\ 6,\\ 10$ と並べると，隣り合う3つの和は $14,\\ 18,\\ 17,\\ 15,\\ 18,\\ 17,\\ 16,\\ 18,\\ 17,\\ 15$ で，最大値は $18$ である。</p>\n<figure><img src=\"data/img/4251a8fe39d981dba6aaeb356c530100.svg\" alt=\"\" loading=\"lazy\"><figcaption>左：最大値が18になる並べ方の例。右：1を除いた9個を3個ずつに分けると，和の合計は54</figcaption></figure>\n<p>1 を除いて考えるのは，和の合計をできるだけ大きく見積もるためである。$1$ を含めて10個を分けようとしても3個ずつにはきれいに分けられない。</p>\n<h2>4　最短経路の場合の数</h2>\n<p>最短経路の数は組合せで求められるが（<a class=\"ref\" href=\"#/p/4241a8fe39d98135a0e5cf0fa2a3920a\">定石1.2.13 最短経路の数</a>），交点ごとに数を書き込んでいく方法もある。</p>\n<p>右に $4$ 区画，上に $3$ 区画進む碁盤の目の道で，$\\mathrm{A}$ から $\\mathrm{B}$ へ最短距離で行く道順を数える。</p>\n<div class=\"prop\" data-p=\"4251a8fe39d981289b86d2a75f836455\"><p class=\"ph\"><b>定石4.4.1　道順の数を交点に書き込んで数える</b></p><p>碁盤の目の道を最短経路で進む道順の数は，出発点から近い交点の順に，その交点までの道順の数を書き込んでいけば求められる。</p>\n<p>(1) 出発点から真横・真上にまっすぐ進むだけの交点は $1$ 通り。</p>\n<p>(2) ほかの交点は，左どなりの交点の数と下どなりの交点の数の和。</p>\n<p>通れない道や寄り道の条件があっても，この方法なら同じように数えられる。</p></div>\n<figure><img src=\"data/img/4251a8fe39d98179a36edacaf1bd6730.svg\" alt=\"\" loading=\"lazy\"><figcaption>各交点の数は，左どなりと下どなりの数の和</figcaption></figure>\n<p>$\\mathrm{A}$ から真横・真上にまっすぐ進むだけの交点には $1$ を書く。それ以外の交点 $\\mathrm{R}$ に着く直前は，$\\mathrm{R}$ の左どなりか下どなりの交点にいる。この2つの場合は重ならないので，和の法則（<a class=\"ref\" href=\"#/p/4241a8fe39d981f5b3d0e495af52438b\">定理1.1.6 和の法則</a>）より，$\\mathrm{R}$ までの道順の数は2つの交点の数の和である。</p>\n<p>これを $\\mathrm{A}$ に近い交点から順に書き込むと，$\\mathrm{B}$ の数は $35$ になる。これは ${}_7\\mathrm{C}_3=35$ と一致する。</p>\n<p>通れない道があるときは，その道からの数を足さない。経由しなければならない点があるときは，その点以外から来る数を消す。組合せの式を立てにくい問題でも，同じ手順で数えられる。</p>\n<h2>5　倍数判定法</h2>\n<p>大きな数がある数の倍数かどうかは，割り算をしなくても，位の数を見るだけで判定できることがある。</p>\n<div class=\"prop\" data-p=\"4251a8fe39d981489909e7a5e515cd26\"><p class=\"ph\"><b>定理4.5.1　倍数判定法</b></p><p>自然数 $n$ について，次が成り立つ。</p>\n<p>・$2$ の倍数 ⇔ 一の位が $0,\\ 2,\\ 4,\\ 6,\\ 8$</p>\n<p>・$5$ の倍数 ⇔ 一の位が $0,\\ 5$</p>\n<p>・$4$ の倍数 ⇔ 下2桁が $4$ の倍数（$00$ を含む）</p>\n<p>・$8$ の倍数 ⇔ 下3桁が $8$ の倍数（$000$ を含む）</p>\n<p>・$3$ の倍数 ⇔ 各位の数の和が $3$ の倍数</p>\n<p>・$9$ の倍数 ⇔ 各位の数の和が $9$ の倍数</p>\n<p>・$6$ の倍数 ⇔ $2$ の倍数かつ $3$ の倍数</p></div>\n<p><b>証明</b>　自然数 $n$ の一の位を $b$ とすると，$n=10q+b$（$q$ は整数）と書ける。$10$ は $2$ でも $5$ でも割り切れるので，$n$ が $2$（または $5$）の倍数であることと，$b$ が $2$（または $5$）の倍数であることは同値である。</p>\n<p>同様に，$100$ は $4$ の倍数，$1000$ は $8$ の倍数なので，$4$ は下2桁，$8$ は下3桁で判定できる。</p>\n<p>$3$ と $9$ について。$n$ の各位の数を上から $a_k,\\ \\cdots,\\ a_1,\\ a_0$ とすると</p>\n<div class=\"eq\">$$n-(a_k+\\cdots+a_1+a_0)=a_k(10^k-1)+\\cdots+a_1(10-1)$$</div>\n<p>$10^j-1=99\\cdots9$ は $9$ の倍数なので，右辺は $9$ の倍数である。よって $n$ と各位の数の和の差は $9$ の倍数で，$9$ の倍数かどうか，$3$ の倍数かどうかは一致する。</p>\n<p>$6=2\\times3$ で $2$ と $3$ は互いに素なので，<a class=\"ref\" href=\"#/p/4241a8fe39d981f193a8f2c63c07a1a5\">定理3.1.8 互いに素と倍数</a> より，$6$ の倍数であることは $2$ の倍数かつ $3$ の倍数であることと同値である。</p>\n<p>$7$ の倍数には，次の判定法がある。</p>\n<div class=\"prop\" data-p=\"4251a8fe39d9816cbfd0ef26a5c303ae\"><p class=\"ph\"><b>定理4.5.2　7・11・13 の倍数判定法</b></p><p>自然数 $n$ を一の位から3桁ごとに区切り，右の組から順に「足す，引く，足す，…」と計算した値を $N$ とする。$n$ が $7$ の倍数であることと，$N$ が $7$ の倍数（$0$ を含む）であることは同値である。$11$，$13$ についても同じことが成り立つ。</p></div>\n<p><b>証明</b>　$n$ を一の位から3桁ごとに区切った数を，右から $L_0,\\ L_1,\\ L_2,\\ \\cdots$ とすると</p>\n<div class=\"eq\">$$n=L_0+1000L_1+1000^2L_2+\\cdots,\\qquad N=L_0-L_1+L_2-\\cdots$$</div>\n<div class=\"eq\">$$n-N=(1000+1)L_1+(1000^2-1)L_2+(1000^3+1)L_3+\\cdots$$</div>\n<p>$1000^j-(-1)^j$ は $1000-(-1)=1001$ で割り切れる（$a^j-b^j$ は $a-b$ で割り切れる）。よって $n-N$ は $1001$ の倍数である。$1001=7\\times11\\times13$ なので，$n$ と $N$ の差は $7$，$11$，$13$ の倍数であり，$n$ がこれらの倍数かどうかは $N$ で判定できる。</p>\n<div class=\"ex\"><p><b>例題7</b>　次の数は $7$ の倍数か。</p><p>(1) $55478374$　　(2) $123123$　　(3) $4567891$</p>\n<details><summary><b>解答</b></summary><p>(1) $55|478|374$ と区切ると $N=374-478+55=-49$。$-49=7\\times(-7)$ なので $7$ の倍数である。</p>\n<p>(2) $123|123$ と区切ると $N=123-123=0$ なので $7$ の倍数である。同じ理由で $11$，$13$ の倍数でもある（$123123=123\\times1001$）。</p>\n<p>(3) $4|567|891$ と区切ると $N=891-567+4=328=7\\times46+6$ なので，$7$ の倍数ではない。</p></details></div>\n<p>← 前の章　<a href=\"#/t/4241a8fe39d981d9b2f2e33bc7e75fa1\">第3章 数学と人間の活動</a>　｜　↑ 目次　<a href=\"#/t/4241a8fe39d9817b8d8dd3d2a371fd61\">数学A</a></p>"
+   }
+  ]
+ },
+ {
+  "id": "4251a8fe39d98102875dfb49f0cbfa2c",
+  "title": "数学Ⅱ",
+  "chapters": [
+   {
+    "id": "4251a8fe39d981d596c3d7936cfedacc",
+    "title": "第1章 式と証明・方程式",
+    "edited": "2026-11-28T23:21:00.000Z",
+    "sections": [
+     {
+      "id": "4251a8fe39d981f5a7d1faf520b08669",
+      "title": "第1節 多項式の乗法・除法と分数式",
+      "edited": "2026-11-28T23:21:00.000Z",
+      "props": [
+       "4251a8fe39d98134980fc2dec68b0cc1",
+       "4251a8fe39d981e8955cf75432019d4a",
+       "4251a8fe39d981f9935aeed69de5a329",
+       "4251a8fe39d98115a81ffee097f713d5",
+       "4251a8fe39d981e8b409f167721bbf0c",
+       "4251a8fe39d9813d863bf502f6a8c22b",
+       "4251a8fe39d981c790c9e11f23926aca",
+       "4251a8fe39d98106839ad7a786ef6a18",
+       "4251a8fe39d98199885fd20f0518429e",
+       "4251a8fe39d981b6ad25d70d495469b4",
+       "4251a8fe39d98150a1d1ff27fdb4f277",
+       "4251a8fe39d9818589c6c0a27ed7950d",
+       "4251a8fe39d98134bdc6f39576d06214",
+       "4251a8fe39d981569435e02b54f41c8b"
+      ]
+     },
+     {
+      "id": "4251a8fe39d98176a39cdba0501fc468",
+      "title": "第2節 式と証明",
+      "edited": "2026-11-28T23:22:00.000Z",
+      "props": [
+       "4251a8fe39d981de9136caadc5600a44",
+       "4251a8fe39d981468b4dfbbdf448af2f",
+       "4251a8fe39d981b4b2a5ef5b20a91a12",
+       "4251a8fe39d9815d904aef186508da3b",
+       "4251a8fe39d9810dbcc5dcf56b637340",
+       "4251a8fe39d981e4b0b8c437a4ab171b",
+       "4251a8fe39d98119b2cde26de2367527",
+       "4251a8fe39d9817b91bbf35c5c11558d",
+       "4251a8fe39d9811da5ddcaf374097bb2",
+       "4251a8fe39d981e18386d414b1b8234a",
+       "4251a8fe39d981119927ce8367831f0e",
+       "4251a8fe39d981ee9d42fe6ec56e2af4",
+       "4251a8fe39d98179ab9aeaa7f04161e8",
+       "4251a8fe39d981e3ba11d853012501a9",
+       "4251a8fe39d98100bb17f50c95329ec2",
+       "4251a8fe39d981dc9b98f46c109e87ed",
+       "4251a8fe39d981b997ddcc4cf7bb71ab",
+       "4251a8fe39d9819e9578f711c49e0c89",
+       "4251a8fe39d981e0ad30ce9a8afba149",
+       "4251a8fe39d9817890acddbd2aa8c38c",
+       "4251a8fe39d9815382b3c030993a1c87",
+       "4251a8fe39d9814cb833ca96f82f1729"
+      ]
+     },
+     {
+      "id": "4251a8fe39d98123bc8fd272b22b0dc3",
+      "title": "第3節 複素数と2次方程式",
+      "edited": "2026-11-28T23:22:00.000Z",
+      "props": [
+       "4251a8fe39d981939d82f32f654fbda4",
+       "4251a8fe39d9810095dbc32f879246c0",
+       "4251a8fe39d98128a036fcd942bca458",
+       "4251a8fe39d9817a862acdd54c82c5db",
+       "4251a8fe39d9817cb6b4d7b7c3afbd53",
+       "4251a8fe39d9818bab60e59dd0f12623",
+       "4251a8fe39d9819a8d2ec17d94dd952e",
+       "4251a8fe39d9813790aad171d1e33454",
+       "4251a8fe39d981fc933bc44f6daa92c3",
+       "4251a8fe39d981baa111faa94f67b588",
+       "4251a8fe39d981658a75f454354c9721",
+       "4251a8fe39d981539ea3e4a8e8591e6c",
+       "4251a8fe39d981459b5df0bb6318e065",
+       "4251a8fe39d98195902cd7b6a12639a3",
+       "4251a8fe39d9813184b7e5c52cb266b6",
+       "4251a8fe39d9812abba9ffe10c002aa3"
+      ]
+     },
+     {
+      "id": "4251a8fe39d98150af1afe95799d1062",
+      "title": "第4節 高次方程式",
+      "edited": "2026-11-28T23:22:00.000Z",
+      "props": [
+       "4251a8fe39d981a7a97ff1e7bcf87a2d",
+       "4251a8fe39d9818c8447de14a2bf64d7",
+       "4251a8fe39d98152b19ee4db63433186",
+       "4251a8fe39d9815e8557d980c7736d1a",
+       "4251a8fe39d9814183d7ef07cb2bb2a8",
+       "4251a8fe39d981eead1dc01fdfa92fb5",
+       "4251a8fe39d98109bef0fa26969ed66e",
+       "4251a8fe39d981e28c22c1d7eb437895",
+       "4251a8fe39d981daa174c73b51f641fb",
+       "4251a8fe39d9812ba1acd6cca41ded2a",
+       "4251a8fe39d9818aa713e4a80ed3022b",
+       "4251a8fe39d981638f3bc5f0f5f9146b",
+       "4251a8fe39d981009aecf11e6965e251"
+      ]
+     }
+    ],
+    "intro": "<p>3次の式の計算と二項定理，恒等式と等式・不等式の証明を整え，数の範囲を複素数まで広げて2次方程式と高次方程式を解く。</p>\n<p>第1節 多項式の乗法・除法と分数式（命題1.1.1〜1.1.13，枝番1.1.3a）</p>\n<p>第2節 式と証明（命題1.2.1〜1.2.20，枝番1.2.14a，1.2.17a）</p>\n<p>第3節 複素数と2次方程式（命題1.3.1〜1.3.16）</p>\n<p>第4節 高次方程式（命題1.4.1〜1.4.13）</p>"
+   },
+   {
+    "id": "4251a8fe39d981f7a601f3de3bc3780c",
+    "title": "第2章 図形と方程式",
+    "edited": "2026-11-28T23:24:00.000Z",
+    "sections": [
+     {
+      "id": "4251a8fe39d9819080c8f166b100887f",
+      "title": "第1節 点と直線",
+      "edited": "2026-11-28T23:24:00.000Z",
+      "props": [
+       "4251a8fe39d98178b03bda40266e7171",
+       "4251a8fe39d981568bbcf692e7e76e89",
+       "4251a8fe39d981c0910ffb48bd2d54ec",
+       "4251a8fe39d981599c51fff51940a432",
+       "4251a8fe39d9816ca732cc1c70e666ba",
+       "4251a8fe39d9811f84fbfa8944dbca54",
+       "4251a8fe39d981d898a9dfeb14c16206",
+       "4251a8fe39d98129992adc9b8fa8cb68",
+       "4251a8fe39d98138af24e2fbbb56d0c4",
+       "4251a8fe39d981d295d1f463e0131b17",
+       "4251a8fe39d98154b204d7a74024d611",
+       "4251a8fe39d9815cbc17f732140d1adc",
+       "4251a8fe39d9816ebf67c123f4f85912",
+       "4251a8fe39d981adb423f59ad5857e19",
+       "4251a8fe39d981718d44c596883955d1",
+       "4251a8fe39d981c595d2ee795d696d7c",
+       "4251a8fe39d98184828cf8c46f2436d2"
+      ]
+     },
+     {
+      "id": "4251a8fe39d981609356c52e41399371",
+      "title": "第2節 円と直線",
+      "edited": "2026-11-28T23:25:00.000Z",
+      "props": [
+       "4251a8fe39d9818baee0d8069eba7afb",
+       "4251a8fe39d981beaab1d9ac57aeaae0",
+       "4251a8fe39d98170b828ccd379369180",
+       "4251a8fe39d981e68082ed0af47ed6e5",
+       "4251a8fe39d9814cb4afdcba7b258ee6",
+       "4251a8fe39d981e093aff7da96912592",
+       "4251a8fe39d981e3884bc963c43ca579",
+       "4251a8fe39d981a9ab78ee84b11dfa55",
+       "4251a8fe39d981a49bd2e0306f8d0a9f",
+       "4251a8fe39d9819cb651c6a52a4f79e0",
+       "4251a8fe39d98130be37f8334c0d403a",
+       "4251a8fe39d981f18e5dca37b5d346e5"
+      ]
+     },
+     {
+      "id": "4251a8fe39d981ae88efd6f4405dfa10",
+      "title": "第3節 軌跡と領域",
+      "edited": "2026-11-28T23:26:00.000Z",
+      "props": [
+       "4251a8fe39d9814985d2ded1ac8fb44e",
+       "4251a8fe39d981fa8b94e2e544a39adf",
+       "4251a8fe39d981318c2fe633f2857258",
+       "4251a8fe39d9812a8699f70cfa733ee8",
+       "4251a8fe39d9819fbaf1ee21428a6e1c",
+       "4251a8fe39d9811682bedda1ded5ee89",
+       "4251a8fe39d98122a35ee30376ede137",
+       "4251a8fe39d98144ba40d229d60591d3",
+       "4251a8fe39d9816eadf0c5571d1c7e8f",
+       "4251a8fe39d981669295d61d52d0e3de",
+       "4251a8fe39d981858e95fcfea3d3eaea",
+       "4251a8fe39d981fe9646c17306f2938c"
+      ]
+     }
+    ],
+    "intro": "<p>点・直線・円を座標と方程式で表し，図形の性質を計算で扱う。さらに条件を満たす点の集まりを、方程式（軌跡）と不等式（領域）で表す。</p>\n<p>第1節 点と直線（命題2.1.1〜2.1.17）</p>\n<p>第2節 円と直線（命題2.2.1〜2.2.12）</p>\n<p>第3節 軌跡と領域（命題2.3.1〜2.3.12）</p>\n<p>← 前の章　<a href=\"#/t/4251a8fe39d981d596c3d7936cfedacc\">第1章 式と証明・方程式</a>　｜　↑ 目次　<a href=\"#/t/4251a8fe39d98102875dfb49f0cbfa2c\">数学Ⅱ</a>　｜　次の章　<a href=\"#/t/4251a8fe39d981ec8bcee3c216b2e9af\">第3章 三角関数</a>　→</p>"
+   },
+   {
+    "id": "4251a8fe39d981ec8bcee3c216b2e9af",
+    "title": "第3章 三角関数",
+    "edited": "2026-11-28T23:28:00.000Z",
+    "sections": [
+     {
+      "id": "4251a8fe39d981838ae2fda7ee7a44a1",
+      "title": "第1節 一般角の三角関数",
+      "edited": "2026-11-28T23:28:00.000Z",
+      "props": [
+       "4251a8fe39d9819f99f0e994bdd80e83",
+       "4251a8fe39d981c3bdfbc3d6d3557dd7",
+       "4251a8fe39d9812a98e5faf0baefb7a3",
+       "4251a8fe39d981178b9fda24f2ddf71e",
+       "4251a8fe39d98174b5d2d0159b9de44b",
+       "4251a8fe39d981449f2cf8d819e9238d",
+       "4251a8fe39d9818ab660c0e3abbe1942",
+       "4251a8fe39d9814e84adf331847e46f1",
+       "4251a8fe39d981d8a28cc951dde92e12",
+       "4251a8fe39d9817cbe7ac9c2802875d4",
+       "4251a8fe39d98163b94ad509b170d70b",
+       "4251a8fe39d981438c48ff5fa4d3ede9",
+       "4251a8fe39d981b2aef7cd00a8b34c69",
+       "4251a8fe39d981afa951e2746984222a",
+       "4251a8fe39d981b88ce0fa8ad0674c37",
+       "4261a8fe39d98134926ae29775646cfa",
+       "4251a8fe39d98149a840e25389b09c0e",
+       "4251a8fe39d981ffaa65d9a9186d42c1",
+       "4251a8fe39d981c3a4abf11d1add6115",
+       "4251a8fe39d9812396d6f9a18537f380",
+       "4251a8fe39d981dbbe1df2abf3bf96a0"
+      ]
+     },
+     {
+      "id": "4251a8fe39d981cfac92caa9ef75fef2",
+      "title": "第2節 三角関数の加法定理",
+      "edited": "2026-11-30T07:03:00.000Z",
+      "props": [
+       "4251a8fe39d981ae82e0e62575bb1ede",
+       "4251a8fe39d98169a172e108e266a4a0",
+       "4251a8fe39d9811580c6f999eba44249",
+       "4251a8fe39d981f6ad4aeccf0aa513f2",
+       "4251a8fe39d9815f8f07f708784aeb20",
+       "4251a8fe39d98164bcc6dbd0d14a5827",
+       "4251a8fe39d9811e8efaf34b647a00d8",
+       "4251a8fe39d981cd9173ea530657421a",
+       "4251a8fe39d981c59705fdb324799dd4",
+       "4251a8fe39d9815c994bfc6f5a7fb0e6",
+       "4251a8fe39d981759254cf8dee1ce548",
+       "4251a8fe39d9811abe4cea28c10aef9a",
+       "4251a8fe39d981b39441f32a0211ca16",
+       "4251a8fe39d98133bef6c42849dbb3a8",
+       "4251a8fe39d9817a8923ed71463d0c68"
+      ]
+     }
+    ],
+    "intro": "<p>三角比を一般角に広げて三角関数とし，そのグラフと性質を調べる。加法定理から2倍角・半角の公式と合成を導く。</p>\n<p>第1節 一般角の三角関数（命題3.1.1〜3.1.19）</p>\n<p>第2節 三角関数の加法定理（命題3.2.1〜3.2.15）</p>\n<p>← 前の章　<a href=\"#/t/4251a8fe39d981f7a601f3de3bc3780c\">第2章 図形と方程式</a>　｜　↑ 目次　<a href=\"#/t/4251a8fe39d98102875dfb49f0cbfa2c\">数学Ⅱ</a>　｜　次の章　<a href=\"#/t/4251a8fe39d9812da114ebf5ed742286\">第4章 指数関数と対数関数</a>　→</p>"
+   },
+   {
+    "id": "4251a8fe39d9812da114ebf5ed742286",
+    "title": "第4章 指数関数と対数関数",
+    "edited": "2026-11-28T23:29:00.000Z",
+    "sections": [
+     {
+      "id": "4251a8fe39d981c39135d96431ec3be5",
+      "title": "第1節 指数と指数関数",
+      "edited": "2026-11-28T23:29:00.000Z",
+      "props": [
+       "4251a8fe39d9816897fbfba6006c4bfc",
+       "4251a8fe39d9815abffbdbbe10fe28e5",
+       "4251a8fe39d9815e95b4ce2435c1cc4e",
+       "4251a8fe39d98186954dfbc5347063ae",
+       "4251a8fe39d98148a7f8c3427374f763",
+       "4251a8fe39d981a38fdfe47211a00029",
+       "4251a8fe39d981c9b1fbf13d1b046a35",
+       "4251a8fe39d981e3baffe211c9cf80ab",
+       "4251a8fe39d981f795a2f57cca76fa16",
+       "4251a8fe39d98196a2d6c8c6ea6f7fd2",
+       "4251a8fe39d9816a8de0f2b190268e0f",
+       "4251a8fe39d981ba8b9ae19441cd9fe7"
+      ]
+     },
+     {
+      "id": "4251a8fe39d98170a356f2d5bf4820f7",
+      "title": "第2節 対数と対数関数",
+      "edited": "2026-11-28T23:30:00.000Z",
+      "props": [
+       "4251a8fe39d981f79bf2d73c82a8cf8d",
+       "4251a8fe39d981689161ec4c29dcec7c",
+       "4251a8fe39d981848017cdc4f3aad942",
+       "4251a8fe39d98154898ed6bbaa426cd9",
+       "4251a8fe39d981808334f6b08386d2af",
+       "4251a8fe39d981f48ac5d6e18525f59a",
+       "4251a8fe39d981368729e40ca56f734c",
+       "4251a8fe39d9815ea8ecc01364565093",
+       "4251a8fe39d981859b5aff0cf5de0bc4",
+       "4251a8fe39d9819f88a9d8c849fd7c44",
+       "4251a8fe39d98172a9d5d924107c676c",
+       "4251a8fe39d9818aab7cc448f3ae69e3",
+       "4251a8fe39d981e79209fb33bca52792"
+      ]
+     }
+    ],
+    "intro": "<p>指数を整数から有理数・実数へ広げて指数関数を作り，その逆の見方として対数と対数関数を定める。</p>\n<p>第1節 指数と指数関数（命題4.1.1〜4.1.12）</p>\n<p>第2節 対数と対数関数（命題4.2.1〜4.2.13）</p>\n<p>← 前の章　<a href=\"#/t/4251a8fe39d981ec8bcee3c216b2e9af\">第3章 三角関数</a>　｜　↑ 目次　<a href=\"#/t/4251a8fe39d98102875dfb49f0cbfa2c\">数学Ⅱ</a>　｜　次の章　<a href=\"#/t/4251a8fe39d981cb89b1cc686014ce84\">第5章 微分と積分</a>　→</p>"
+   },
+   {
+    "id": "4251a8fe39d981cb89b1cc686014ce84",
+    "title": "第5章 微分と積分",
+    "edited": "2026-11-27T21:47:00.000Z",
+    "sections": [
+     {
+      "id": "4251a8fe39d9817eba59c1511b01d2bd",
+      "title": "第1節 微分係数と導関数",
+      "edited": "2026-11-28T23:30:00.000Z",
+      "props": [
+       "4251a8fe39d9811f9314d5364b0cf16d",
+       "4251a8fe39d981dd837ceb908902032e",
+       "4251a8fe39d98136add2e40f3bdd4a4d",
+       "4251a8fe39d9817ba253f557845cb54c",
+       "4251a8fe39d981a980a9cb520a128649",
+       "4251a8fe39d98164a948f72c7f3fbfa6",
+       "4251a8fe39d981ffbfa7f6a5db523cda",
+       "4251a8fe39d981a18527e1e810117eb9",
+       "4251a8fe39d981d8927adf9a902e0d72",
+       "4251a8fe39d981969485f5b76fd96266",
+       "4251a8fe39d98120b574dea8622193e1",
+       "4251a8fe39d9815eb947ff5bf14c6971",
+       "4251a8fe39d981d7b94fc15026fc1ae6"
+      ]
+     },
+     {
+      "id": "4251a8fe39d981c7870bee39b314b958",
+      "title": "第2節 導関数の応用",
+      "edited": "2026-11-28T23:30:00.000Z",
+      "props": [
+       "4251a8fe39d981638ea7efbc16d30492",
+       "4251a8fe39d9810fb226f9fa9cbfe232",
+       "4251a8fe39d981febf08cd3347000ee3",
+       "4251a8fe39d98110b7fcda2b7eb00e23",
+       "4251a8fe39d981449453ebcd3fcc609e",
+       "4251a8fe39d9815fb00adb8ecac5951c",
+       "4251a8fe39d981c9b557eec2c4b61f2d",
+       "4251a8fe39d981cfb682dafab4bde5b7",
+       "4251a8fe39d981fc8e48e3ed3a2fd1f9",
+       "4251a8fe39d98166b42af58819130f37",
+       "4251a8fe39d981fab0abd5e7c205c172",
+       "4251a8fe39d9810fbc66f08673cfa312",
+       "4251a8fe39d981aa8e5ed418ab3cfb9f"
+      ]
+     },
+     {
+      "id": "4251a8fe39d981abab0feccc3be8a622",
+      "title": "第3節 積分",
+      "edited": "2026-11-28T23:31:00.000Z",
+      "props": [
+       "4251a8fe39d981328847df8f81da628a",
+       "4251a8fe39d981739a6ec14550ec41a5",
+       "4251a8fe39d9813f99a8ef94729ed6e3",
+       "4251a8fe39d981ecb197d58337600e44",
+       "4251a8fe39d9815e99c8eb155a485e66",
+       "4251a8fe39d981dcae63c3020266b38f",
+       "4251a8fe39d981b09618c1c0981b569c",
+       "4251a8fe39d981ccabf7e0ac0d887024",
+       "4251a8fe39d98187869ae01043ca7981",
+       "4251a8fe39d981abb1a0e55294dee2ec",
+       "4251a8fe39d981c18eb1cd2bb2c2bc02",
+       "4251a8fe39d981c0af60ce0a86710c98",
+       "4251a8fe39d98186a8b2f20f5e10f431",
+       "4251a8fe39d981c0a2f8f7794798babe",
+       "4251a8fe39d98110b9d6c6480cc1f460",
+       "4251a8fe39d981e5ba5ec71cf1aea5f0",
+       "4251a8fe39d981a9b3c1e0c9f722e103",
+       "4251a8fe39d9813e83b2f6eede76facc",
+       "4251a8fe39d9812891f7e89641b9a8c2"
+      ]
+     }
+    ],
+    "intro": "<p>極限から微分係数と導関数を定め，関数の増減・極値・最大最小に使う。微分の逆として積分を定め，面積を求める。</p>\n<p>第1節 微分係数と導関数（命題5.1.1〜5.1.13）</p>\n<p>第2節 導関数の応用（命題5.2.1〜5.2.13）</p>\n<p>第3節 積分（命題5.3.1〜5.3.19）</p>\n<p>← 前の章　<a href=\"#/t/4251a8fe39d9812da114ebf5ed742286\">第4章 指数関数と対数関数</a>　｜　↑ 目次　<a href=\"#/t/4251a8fe39d98102875dfb49f0cbfa2c\">数学Ⅱ</a></p>"
+   }
+  ]
+ },
+ {
+  "id": "4261a8fe39d981878b1fd71c9e132e9d",
+  "title": "数学B",
+  "chapters": [
+   {
+    "id": "4261a8fe39d981ee8ca2c028ff545b20",
+    "title": "第1章 数列",
+    "edited": "2026-11-28T03:27:00.000Z",
+    "sections": [
+     {
+      "id": "4261a8fe39d981fea5dbedb3c19a9ebc",
+      "title": "第1節 等差数列・等比数列",
+      "edited": "2026-11-28T23:07:00.000Z",
+      "props": [
+       "4261a8fe39d9814fb8c0eb2d77c81f02",
+       "4261a8fe39d98172bde7c53449d3ea52",
+       "4261a8fe39d981ea9689c55de95ae4d9",
+       "4261a8fe39d981549dcbc48e3220acaf",
+       "4261a8fe39d9816fbbb5ddefb2e23886",
+       "4261a8fe39d98190a549ead57e0a7b9d",
+       "4261a8fe39d981db8cc6c10427f6de8c",
+       "4261a8fe39d98118bcc6d8aead36664c",
+       "4261a8fe39d981e5b917ff1de9acba69",
+       "4261a8fe39d98123b0d0f1a618ca7daf",
+       "4261a8fe39d98156a6eafbd6ebfd82ce",
+       "4261a8fe39d9819992f0f50c4409884d",
+       "4261a8fe39d98170b3dff045f12fe721"
+      ]
+     },
+     {
+      "id": "4261a8fe39d981f38a77fd068c7abac7",
+      "title": "第2節 いろいろな数列",
+      "edited": "2026-11-28T23:08:00.000Z",
+      "props": [
+       "4261a8fe39d981ddae20ce597a913e73",
+       "4261a8fe39d981228444e9465890132a",
+       "4261a8fe39d98126b76cd1c9d950247d",
+       "4261a8fe39d9819aa1becd070728e9f7",
+       "4261a8fe39d9818f89e5fbc020dc4ad9",
+       "4261a8fe39d9810dab90f64c3e12caf6",
+       "4261a8fe39d9816abc14c4694cf99cc8",
+       "4261a8fe39d981019a82f434d7867ae4",
+       "4261a8fe39d9810c971ac9d4f7375dfe",
+       "4261a8fe39d981569f57ed008b2e1aa1",
+       "4261a8fe39d9810f8f73c95b8a6fc673",
+       "4261a8fe39d98100807bce489c20d19a"
+      ]
+     },
+     {
+      "id": "4261a8fe39d98187b758c859b797b77b",
+      "title": "第3節 漸化式と数学的帰納法",
+      "edited": "2026-11-28T23:08:00.000Z",
+      "props": [
+       "4261a8fe39d98118ba76f4a23df5c898",
+       "4261a8fe39d981da9b0fcc4ee9161b1d",
+       "4261a8fe39d9812f991dcadaaf0a7485",
+       "4261a8fe39d981378eecda08591c5af3",
+       "4261a8fe39d9813dab6afe6ee87f22df",
+       "4261a8fe39d98118a3d7c8d4dfaf4d58",
+       "4261a8fe39d98141bdd0e754deebf701",
+       "4261a8fe39d98147888de6d5398c2adf",
+       "4261a8fe39d9814fb5eecd63e2fd0c93",
+       "4261a8fe39d981e88f84dc9639493a89",
+       "4261a8fe39d9811987b7e9df61ee0ee4",
+       "4261a8fe39d98115a822c62b76abd4b2",
+       "4261a8fe39d981eeb86de22689d71c88",
+       "4261a8fe39d981d285bae99b3f93aa9c"
+      ]
+     }
+    ],
+    "intro": "<p>数を規則に従って並べたものを扱う。一定の数を足す等差数列，掛ける等比数列から始め，和の記号 $\\sum$ と階差数列で一般の数列の和と一般項を求める。最後に，前の項から次の項を決める漸化式と，自然数についての命題を示す数学的帰納法を学ぶ。</p>\n<p>第1節 等差数列・等比数列（命題1.1.1〜1.1.13）</p>\n<p>第2節 いろいろな数列（命題1.2.1〜1.2.12）</p>\n<p>第3節 漸化式と数学的帰納法（命題1.3.1〜1.3.14）</p>"
+   },
+   {
+    "id": "4261a8fe39d9817185cbcc4dbdf9fc27",
+    "title": "第2章 確率分布と統計的な推測",
+    "edited": "2026-11-28T03:39:00.000Z",
+    "sections": [
+     {
+      "id": "4261a8fe39d981a28843c9bd5b11ff30",
+      "title": "第1節 確率分布",
+      "edited": "2026-11-28T23:09:00.000Z",
+      "props": [
+       "4261a8fe39d98156b998f34c630d26d8",
+       "4261a8fe39d981c38832c0d90d5f5290",
+       "4261a8fe39d98187b1cce63e407cb5ff",
+       "4261a8fe39d98102a735e7275581dff2",
+       "4261a8fe39d981e5a4bdd3027876dca0",
+       "4261a8fe39d9812eacade9c35f4cceca",
+       "4261a8fe39d9818b9781f2040440ba38",
+       "4261a8fe39d9817b880ec93f87de213a",
+       "4261a8fe39d98177b783dd5528485900",
+       "4261a8fe39d9811395a9d206ab06b96f",
+       "4261a8fe39d9818793f6d7221befb0db",
+       "4261a8fe39d98154bb62d57fb1b875e7",
+       "4261a8fe39d981d8bd93eb44da7db959",
+       "4261a8fe39d98128921dd9cd4c90f3b1",
+       "4261a8fe39d98158b5b6d4d5328fc020"
+      ]
+     },
+     {
+      "id": "4261a8fe39d981af955def969c88139d",
+      "title": "第2節 正規分布",
+      "edited": "2026-11-28T23:09:00.000Z",
+      "props": [
+       "4261a8fe39d9816d8ef5cce1bf3bfb53",
+       "4261a8fe39d981778878d10fe574b02f",
+       "4261a8fe39d98172a717ccff3dd20c4a",
+       "4261a8fe39d981c087f2e8243070a35b",
+       "4261a8fe39d9814887f7ddef9beb257f",
+       "4261a8fe39d9812286b8e9b33ab04806",
+       "4261a8fe39d98185babbeb6e2d67828c",
+       "4261a8fe39d981d59091f69b816e2cd3",
+       "4261a8fe39d98151998de4f06dbb894e",
+       "4261a8fe39d9819b93a8c8aaf846a9ce"
+      ]
+     },
+     {
+      "id": "4261a8fe39d9815e9b84f5b329e39c0e",
+      "title": "第3節 統計的な推測",
+      "edited": "2026-11-28T23:10:00.000Z",
+      "props": [
+       "4261a8fe39d981b1b1d7dc95e1b1742a",
+       "4261a8fe39d981d4b07bfa4963e6a569",
+       "4261a8fe39d981edb6c3df343d779712",
+       "4261a8fe39d9811d854cf06a95e071c2",
+       "4261a8fe39d981709898e750e54cdb9c",
+       "4261a8fe39d981ef96a3d93226f19270",
+       "4261a8fe39d981ee9b20f204f84e9d42",
+       "4261a8fe39d9812cb270d2b7a5e38c32",
+       "4261a8fe39d981ef9a7fef7326f7138a",
+       "4261a8fe39d98159b7fac2ba90ff1905",
+       "4261a8fe39d981fdaf39ed9e6960a307",
+       "4261a8fe39d9817c8150e3cc12339ad2",
+       "4261a8fe39d981079c80f7fe2d5d153b",
+       "4261a8fe39d981b7b83fcab1aedef9d2",
+       "4261a8fe39d981ba9ac7e788a883f8b0",
+       "4261a8fe39d98181a436fcad7e70e048"
+      ]
+     }
+    ],
+    "intro": "<p>試行の結果で値が決まる確率変数を導入し，その平均と分散，二項分布を学ぶ。連続的な値をとる量の確率を積分で表し，正規分布と正規分布表を使えるようにする。最後に，標本から母集団の平均や比率を推定し，仮説を検定する。</p>\n<p>第1節 確率分布（命題2.1.1〜2.1.15）</p>\n<p>第2節 正規分布（命題2.2.1〜2.2.10）</p>\n<p>第3節 統計的な推測（命題2.3.1〜2.3.16）</p>\n<p>← 前の章　<a href=\"#/t/4261a8fe39d981ee8ca2c028ff545b20\">第1章 数列</a>　｜　↑ 目次　<a href=\"#/t/4261a8fe39d981878b1fd71c9e132e9d\">数学B</a></p>"
+   }
+  ]
+ },
+ {
+  "id": "4261a8fe39d981138cb3e36e4a4a244f",
+  "title": "数学Ⅲ",
+  "chapters": [
+   {
+    "id": "4261a8fe39d981eeb3e6e2dcc9d134d9",
+    "title": "第1章 数列の極限",
+    "edited": "2026-11-28T09:21:00.000Z",
+    "sections": [
+     {
+      "id": "4261a8fe39d981ba9ed4c783f1a8a157",
+      "title": "第1節 無限数列",
+      "edited": "2026-11-28T23:05:00.000Z",
+      "props": [
+       "4261a8fe39d981dc9a1fdf2de2bf37f6",
+       "4261a8fe39d981e89cd3ea2b797c5698",
+       "4261a8fe39d98152a951e91a84e084c4",
+       "4261a8fe39d98159abfcd8fe9ef52cdf",
+       "4261a8fe39d981bf9681f4d5e81e8cb0",
+       "4261a8fe39d981df8e20f13bf87c691c",
+       "4261a8fe39d9818faf5de50d47cc968c",
+       "4261a8fe39d9810eb5f7f15a58cc4883",
+       "4261a8fe39d981a5a2befb4a830c8493",
+       "4261a8fe39d98107bb26f1d53b1b8190",
+       "4261a8fe39d981b1be74cdff948835b8",
+       "4261a8fe39d981838614ec00137cb8f7",
+       "4261a8fe39d98169ba19da461d97373d",
+       "4261a8fe39d981e89239e71c2a3f3dbc"
+      ]
+     },
+     {
+      "id": "4261a8fe39d981ada051c2ca034876e8",
+      "title": "第2節 無限級数",
+      "edited": "2026-11-28T23:05:00.000Z",
+      "props": [
+       "4261a8fe39d9810594fcc2d7910ee0b2",
+       "4261a8fe39d9811baf5bdc64707053e1",
+       "4261a8fe39d981038f87cd92d90e5f02",
+       "4261a8fe39d98143a267c07f8ec3fa12",
+       "4261a8fe39d981769844fe1f1e6d8daf",
+       "4261a8fe39d981cf810af78c02b3396d",
+       "4261a8fe39d98134a344f59091727fd7",
+       "4261a8fe39d981728eb1e29a75c3a7cf",
+       "4261a8fe39d981dabe86d23995772a42"
+      ]
+     }
+    ],
+    "intro": "<p>アキレスが前を歩く亀を追いかける。アキレスが亀のいた地点に着くと亀は少し先に進んでいて，その地点に着くとまた少し先にいる。この話を「追いつけない」と結論してしまうのは，無限に続くものの行きつく先を正しく扱えていないからである。この章では，項が限りなく続く数列がどこに近づくか（極限）を調べ，その数列の項を限りなく足した和（無限級数）を考える。数学Bで学んだ数列・和の記号・漸化式をそのまま使う。ここで身につける極限の考え方が，第2章以降の関数の極限と微分・積分の土台になる。</p>\n<p>第1節 無限数列（命題1.1.1〜1.1.14）</p>\n<p>第2節 無限級数（命題1.2.1〜1.2.9）</p>"
+   },
+   {
+    "id": "4261a8fe39d981bf972cc7d58c6841c4",
+    "title": "第2章 関数とその極限",
+    "edited": "2026-11-28T09:33:00.000Z",
+    "sections": [
+     {
+      "id": "4261a8fe39d981098c5ce81988860fe3",
+      "title": "第1節 分数関数と無理関数",
+      "edited": "2026-11-28T14:15:00.000Z",
+      "props": [
+       "4261a8fe39d981dd9927c9898da5edf1",
+       "4261a8fe39d9811f88a4cea5f7c3b992",
+       "4261a8fe39d98193994ee11b488ba5de",
+       "4261a8fe39d98144b205e3947d465d1f",
+       "4261a8fe39d981298559c135f7214cf0",
+       "4261a8fe39d981f8b030d7e1cae6d5ec",
+       "4261a8fe39d981d4ab46dbe407f3907c",
+       "4261a8fe39d981ffa288d15dd1e1283e",
+       "4261a8fe39d9818888eedcb226391f19",
+       "4261a8fe39d98174871cfc2dcdbde788",
+       "4261a8fe39d981aaaa9bd654318f9e6c",
+       "4261a8fe39d98188b80df4fc79249495",
+       "4261a8fe39d981cc97efc9ae11afaa9e",
+       "4261a8fe39d9811cb85dcd1c700da477"
+      ]
+     },
+     {
+      "id": "4261a8fe39d981679a07eb07857989aa",
+      "title": "第2節 関数の極限と連続性",
+      "edited": "2026-11-28T23:05:00.000Z",
+      "props": [
+       "4261a8fe39d9810bafb2ff614d8404e8",
+       "4261a8fe39d98160b802d537fb549bb3",
+       "4261a8fe39d98199a34ef20bd1863620",
+       "4261a8fe39d981998bacc692a66e5e84",
+       "4261a8fe39d98126a602fd5f5bd8f397",
+       "4261a8fe39d9818fae03db9fa4e6e4f3",
+       "4261a8fe39d9817b985dd47cc081a88e",
+       "4261a8fe39d9810c8f9acfcb586460a5",
+       "4261a8fe39d98189ac9edda9872510b0",
+       "4261a8fe39d981beaf02e088c81fa8e4",
+       "4261a8fe39d981a6a96dd176e9af947a",
+       "4261a8fe39d9811cb4cee15d6459b835",
+       "4261a8fe39d981bba970e5a7f1b8a3d6",
+       "4261a8fe39d981919da0c7b604f71c07",
+       "4261a8fe39d981ef8ce7e1cf738f8e27",
+       "4261a8fe39d9813aa437c558d257abe8",
+       "4261a8fe39d9819c9119e69e7ed3afcc",
+       "4261a8fe39d98101a5a9e62e99fa5608",
+       "4261a8fe39d981f2ada3f1e9b831b583",
+       "4261a8fe39d9815c9b2de9dc5f1e19ad",
+       "4261a8fe39d981f7bd3df20308f58f43",
+       "4261a8fe39d98186bd9fd4b52d370566",
+       "4261a8fe39d981548b97d84309e75b4f",
+       "4261a8fe39d98133abb9c06a80b4b8fb",
+       "4261a8fe39d9819a951bd3c88ef54dbc",
+       "4261a8fe39d981ccad8efc4c71ab9097",
+       "4261a8fe39d9817092b3ce83259d15f6",
+       "4261a8fe39d981e18542d70f0bd98e9d",
+       "4261a8fe39d981f8bb19c20164db4a5f",
+       "4261a8fe39d98153828aec369e481585",
+       "4261a8fe39d98168956df1e2a597fa55"
+      ]
+     }
+    ],
+    "intro": "<p>球面鏡に平行な光を当てると，反射した光はある点の近くに集まる。光が当たる位置を鏡の中心に限りなく近づけたとき，反射光の行き先がどこに近づくかを調べるには，関数の極限が必要になる。この章では，まず分数関数・無理関数と，関数どうしの関係を表す逆関数・合成関数を学ぶ。そのうえで，第1章で数列について学んだ極限の考え方を関数に広げ，関数の連続性を調べる。第3章の微分は，この章の関数の極限の上に組み立てられる。</p>\n<p>第1節 分数関数と無理関数（命題2.1.1〜2.1.14）</p>\n<p>第2節 関数の極限と連続性（命題2.2.1〜2.2.31）</p>"
+   },
+   {
+    "id": "4261a8fe39d9818e8dd1e79eca6af786",
+    "title": "第3章 微分法",
+    "edited": "2026-11-28T10:01:00.000Z",
+    "sections": [
+     {
+      "id": "4261a8fe39d9818c9049e18f90c18315",
+      "title": "第1節 微分と導関数",
+      "edited": "2026-11-29T23:26:00.000Z",
+      "props": [
+       "4261a8fe39d981a6b8e0e82eecefc445",
+       "4261a8fe39d981cd8489d01692e9d396",
+       "4261a8fe39d981318a37cefe9bcfd844",
+       "4261a8fe39d9817ab423e9fa8a961f52",
+       "4261a8fe39d9811197d2fb8bc9978b2e",
+       "4261a8fe39d9814a92ffc1ed3ce53e61",
+       "4261a8fe39d981d6ac7dd1e325ff1017",
+       "4261a8fe39d9815a9d6aee14df635203",
+       "4261a8fe39d981b7b45ff7cb965d8cbc",
+       "4261a8fe39d981a49d87d3e7ac03dfde",
+       "4261a8fe39d9817a96bcc02f56b0f38e",
+       "4261a8fe39d9810b8716ea716d1f2a69",
+       "4261a8fe39d981899ecdde5c7fd78d58",
+       "4261a8fe39d981e9b660e58d815c5e63",
+       "4261a8fe39d981cab38eca28960e66d6",
+       "4261a8fe39d98119a237ea956b9bc2f0",
+       "4261a8fe39d98123ab77c02ea2c9a77b",
+       "4261a8fe39d981bb9787d7b5fcb92957"
+      ]
+     },
+     {
+      "id": "4261a8fe39d981cdad6df54748ccfa6b",
+      "title": "第2節 いろいろな関数の導関数",
+      "edited": "2026-11-28T23:05:00.000Z",
+      "props": [
+       "4261a8fe39d981b0b0f3e17a8fc4cbb0",
+       "4261a8fe39d981d190f0e36c39f28495",
+       "4261a8fe39d9811abaf4ce04617a902f",
+       "4261a8fe39d981348b49d852e651cdc9",
+       "4261a8fe39d9810da375d91b73e02793",
+       "4261a8fe39d981f0b1b0f085e4af7799",
+       "4261a8fe39d98156a587fd1bbf692d11",
+       "4261a8fe39d9814e8390c395d6254a9e",
+       "4261a8fe39d98160b029d3c910967a80",
+       "4261a8fe39d98108ae26c281216fa8a5",
+       "4261a8fe39d98109afcff8b7b4c0e36d",
+       "4261a8fe39d981e7a9dcc519fb072298"
+      ]
+     },
+     {
+      "id": "4261a8fe39d98195ae16cfbb35f76db5",
+      "title": "第3節 導関数と関数のグラフ",
+      "edited": "2026-11-28T23:05:00.000Z",
+      "props": [
+       "4261a8fe39d98121aa11d48cd27f83d9",
+       "4261a8fe39d98154bc11d12b898ab5d5",
+       "4261a8fe39d981728301cbffec1d55f1",
+       "4261a8fe39d98152becadb433d6df1f4",
+       "4261a8fe39d981f49ca3f97aa4eada32",
+       "4261a8fe39d981acb044fc77d9221857",
+       "4261a8fe39d981a5bd59c704eb16c148",
+       "4261a8fe39d981069b75e71203281c7b",
+       "4261a8fe39d9816bb47fe207efa3a1e8",
+       "4261a8fe39d981329b56e8f4126105ca",
+       "4261a8fe39d981d995f9c8b427e2ee96",
+       "4261a8fe39d9819db2c7de3906cd7567",
+       "4261a8fe39d98175a2f1eba2a79f3bc0",
+       "4261a8fe39d981a798a7d9e4f22a237e",
+       "4261a8fe39d9812f8913e1ca36a9f9a1",
+       "4261a8fe39d98103aee7d286ca9cbb0b",
+       "4261a8fe39d981b48171f661f788ada0",
+       "4261a8fe39d98107840de77efe875b5a",
+       "4261a8fe39d98146aa14c4a7107f638f"
+      ]
+     },
+     {
+      "id": "4261a8fe39d9810cab44f375818395a7",
+      "title": "第4節 微分法の応用",
+      "edited": "2026-11-28T23:05:00.000Z",
+      "props": [
+       "4261a8fe39d9815da975e7fcd7e020fc",
+       "4261a8fe39d981d4833acdfc0bd19dce",
+       "4261a8fe39d98128b53deda03f75271b",
+       "4261a8fe39d981c28fa4eeae751fb1bf",
+       "4261a8fe39d98170926cfdb06bb065df",
+       "4261a8fe39d981759924e0b80bb3eeef",
+       "4261a8fe39d98177a497e75f489b0388",
+       "4261a8fe39d981b082f4cbf53344561e",
+       "4261a8fe39d98118a2d5f094c86e7687",
+       "4261a8fe39d9813ebaa8defef6f1d689",
+       "4261a8fe39d981819785db71c0777de7",
+       "4261a8fe39d9812289b3f58e0c01d8c1",
+       "4261a8fe39d9810cb1dee8a7a23ad78d",
+       "4261a8fe39d981a083e8c9d3ad098c05",
+       "4261a8fe39d9811b944bd51292be4ea7"
+      ]
+     }
+    ],
+    "intro": "<p>容積が決まった円柱形の缶を金属板で作るとき，底面の半径をいくらにすれば金属板が最も少なくてすむだろうか。表面積を半径 $r$ で表すと $\\dfrac1r$ を含む式になり，数学Ⅱで学んだ多項式の微分だけでは最小値を求められない。この章では，第2章の関数の極限を土台にして，分数関数・無理関数・三角関数・指数関数・対数関数を微分できるようにする。そのうえで，導関数を使ってグラフの形を調べ，最大・最小や不等式，運動の速度などに応用する。</p>\n<p>第1節 微分と導関数（命題3.1.1〜3.1.18）</p>\n<p>第2節 いろいろな関数の導関数（命題3.2.1〜3.2.12）</p>\n<p>第3節 導関数と関数のグラフ（命題3.3.1〜3.3.19）</p>\n<p>第4節 微分法の応用（命題3.4.1〜3.4.15）</p>"
+   },
+   {
+    "id": "4261a8fe39d9817ba26debddbffbcb70",
+    "title": "第4章 積分法",
+    "edited": "2026-11-28T10:22:00.000Z",
+    "sections": [
+     {
+      "id": "4261a8fe39d9812e808fddc2f467a000",
+      "title": "第1節 不定積分",
+      "edited": "2026-11-28T23:05:00.000Z",
+      "props": [
+       "4261a8fe39d9816b972cf4e4db187caf",
+       "4261a8fe39d9815a8811ce70c948b192",
+       "4261a8fe39d981d8b1dee8a77e67d792",
+       "4261a8fe39d981aba672cd4f8a20d965",
+       "4261a8fe39d98171b480f90d8b16e9da",
+       "4261a8fe39d981c2b47ac59221212c6e",
+       "4261a8fe39d981be8571dc76f58bb537",
+       "4261a8fe39d9812f9b02c710b86928b3",
+       "4261a8fe39d9817b8e55db0dc8ed0c8b",
+       "4261a8fe39d981868438c560ee3f4869",
+       "4261a8fe39d981a3a3dac174adfd8a21",
+       "4261a8fe39d981d3a6e2c3c8522f2d92",
+       "4261a8fe39d981878ae2e312b55222b3",
+       "4261a8fe39d9815580a9d67122b8bda1",
+       "4261a8fe39d981248737ebc01595f5c2",
+       "4261a8fe39d981e6afe2da486fd48f65"
+      ]
+     },
+     {
+      "id": "4261a8fe39d981629801e67f6e79de2f",
+      "title": "第2節 定積分",
+      "edited": "2026-11-28T23:05:00.000Z",
+      "props": [
+       "4261a8fe39d9813d988aebc1908ce9e0",
+       "4261a8fe39d98110a73ff2caba4f9ab2",
+       "4261a8fe39d98123942cd2b6240e0e92",
+       "4261a8fe39d98116a5d1c340cf7cef9a",
+       "4261a8fe39d9815fa21bde8d029bc276",
+       "4261a8fe39d981c6b68be6b73c7e9d8d",
+       "4261a8fe39d981aabb57cbe447945d6b",
+       "4261a8fe39d9816ca62aea52f4d5203f",
+       "4261a8fe39d981119d1cda6d2bdbbaef",
+       "4261a8fe39d98191b0a8d669dc09063e",
+       "4261a8fe39d98117b3e1f20f50ec6900",
+       "4261a8fe39d9817d943ce2aab8a48f32",
+       "4261a8fe39d9815bafebd5fb305c4bc3",
+       "4261a8fe39d981bd9b85cf7f0a2930f3",
+       "4261a8fe39d9811ab21bffab70101b18",
+       "4261a8fe39d981068d17fea07e66737a"
+      ]
+     },
+     {
+      "id": "4261a8fe39d98199b05ae19964f3807e",
+      "title": "第3節 積分法の応用",
+      "edited": "2026-11-28T23:05:00.000Z",
+      "props": [
+       "4261a8fe39d981b9a99befdc5838c0be",
+       "4261a8fe39d981a68eeed90d412316cd",
+       "4261a8fe39d981448e5ce4d38fd331f5",
+       "4261a8fe39d981d2becaf2ff74bd9835",
+       "4261a8fe39d98140adcfd785684f3f36",
+       "4261a8fe39d98170a909c4fd30e4dcc6",
+       "4261a8fe39d98141be1dd8b9576015d1",
+       "4261a8fe39d98168be0ac6414397e127",
+       "4261a8fe39d981b29c26ee1ee2d83995",
+       "4261a8fe39d9813eae7dcdfd3e638d9a",
+       "4261a8fe39d9815cb8e6fcb9cae95f95",
+       "4261a8fe39d98172919bc6c18c3e111e",
+       "4261a8fe39d981398f34f096a034942b",
+       "4261a8fe39d981089b54dafa1cfff23a",
+       "4261a8fe39d981989547e7877cf259d1",
+       "4261a8fe39d9816ba819f517d497c74e",
+       "4261a8fe39d981ce9f24d197349a6964",
+       "4261a8fe39d981b5ac98c86f4eda199f",
+       "4261a8fe39d981ac9d54f4466d73cfab",
+       "4261a8fe39d9814b8b30d9386ec75719"
+      ]
+     }
+    ],
+    "intro": "<p>半球形の容器に水を満たし，静かに $45^\\circ$ 傾けると，どれだけの水が残るだろうか。数学Ⅱでは多項式の関数について不定積分と定積分を学び，面積を求めた。この章では，第3章で微分できるようになった関数を積分できるようにし，面積に加えて体積や曲線の長さを定積分で求める。</p>\n<p>第1節 不定積分（命題4.1.1〜4.1.16）</p>\n<p>第2節 定積分（命題4.2.1〜4.2.16）</p>\n<p>第3節 積分法の応用（命題4.3.1〜4.3.20）</p>"
+   }
+  ]
+ },
+ {
+  "id": "4281a8fe39d9813da20dc208156bc5d3",
+  "title": "数学C",
+  "chapters": [
+   {
+    "id": "4281a8fe39d981b79346f5478e85879d",
+    "title": "第1章 ベクトル",
+    "edited": "2026-11-30T03:58:00.000Z",
+    "sections": [
+     {
+      "id": "4281a8fe39d981bb8e5cea8c22473c9b",
+      "title": "第1節 平面上のベクトルとその演算",
+      "edited": "2026-11-30T06:59:00.000Z",
+      "props": [
+       "4281a8fe39d9816cb9bfc62feadf21ae",
+       "4281a8fe39d981528b36d48211e0aab7",
+       "4281a8fe39d9818cba30e53b2a6bfe5e",
+       "4281a8fe39d981c8ac02fdf6d4e5f0c2",
+       "4281a8fe39d9817eb642f124aa31bc0c",
+       "4281a8fe39d981bdbeaaf26ecb34c195",
+       "4281a8fe39d98105822bcd8f8b4ccebc",
+       "4281a8fe39d981d59c5af66c22a0176f",
+       "4281a8fe39d981b8a487d830f476a7e5",
+       "4281a8fe39d981d4a985ecfde526edb7",
+       "4281a8fe39d981e08080e1466a94a72f",
+       "4281a8fe39d981b69517f612f700a065",
+       "4281a8fe39d9813fa4a8e5f6132008dd",
+       "4281a8fe39d981b686add5625de4334f",
+       "4281a8fe39d98162a007c07cc2bf5b54",
+       "4281a8fe39d98185b1caf6c5ad01cac4",
+       "4281a8fe39d9816ca049f0d76fbafeb6",
+       "4281a8fe39d981e783a6dc7a49f95b0e",
+       "4281a8fe39d9815fa3abd2efdaacfc3a",
+       "4281a8fe39d98154abdeec1309c33798",
+       "4281a8fe39d9815ba645e42e5d1c90fb",
+       "4281a8fe39d98133b662c194ee0c69a8",
+       "4281a8fe39d98131b08fd6841199b0c5",
+       "4281a8fe39d9811095e5c55cac771a55",
+       "4281a8fe39d9816f8e74dd3fcb01ff4b",
+       "4281a8fe39d981ada830c9d6f543aaf7",
+       "4281a8fe39d981cfac28d424bbd580a1",
+       "4281a8fe39d981e5b4e5e4d9536ed575",
+       "4281a8fe39d981cdb131e6ce62b073d8",
+       "4281a8fe39d9812c80becec93c412d5a",
+       "4281a8fe39d98125b018f9c4d17576ed",
+       "4281a8fe39d981dd8520e3bb23c2f60a"
+      ]
+     },
+     {
+      "id": "4281a8fe39d981988597e3775e6667a6",
+      "title": "第2節 ベクトルと平面図形",
+      "edited": "2026-11-30T07:01:00.000Z",
+      "props": [
+       "4281a8fe39d981408906fa7ef97d89a0",
+       "4281a8fe39d981e9b4c6d05dfd3c0b00",
+       "4281a8fe39d9811ea367df271e433c89",
+       "4281a8fe39d981c08c81d3addbd89ecf",
+       "4281a8fe39d981d2b4bcc60a6163093a",
+       "4281a8fe39d981328dd7d6e4158037fa",
+       "4281a8fe39d981da92b5c78f372b7685",
+       "4281a8fe39d981ffabf8dec274befd53",
+       "4281a8fe39d981d7b0efd1e0c2398532",
+       "4281a8fe39d981448094f8f9e141802c",
+       "4281a8fe39d981238932e97c657b1998",
+       "4281a8fe39d981bd9159fd98453cf259",
+       "4281a8fe39d981078131ee16ccfc630e",
+       "4281a8fe39d981a3928cd3dcdbedeae2",
+       "4281a8fe39d981e68439d17547ec492d",
+       "4281a8fe39d98124b359fde03070093e",
+       "4281a8fe39d98143ada5d3fa7e853496",
+       "4281a8fe39d981edbf04ea499b33dfdb",
+       "4281a8fe39d9817aad1fd46491fa7f9b",
+       "4281a8fe39d9818caa36c3ef14ce85a8",
+       "4281a8fe39d98164805bc14937da0ad3",
+       "4281a8fe39d9816abbc4f7bf8f4b2555",
+       "4281a8fe39d981e39d7eec9e2bfa5200",
+       "4281a8fe39d981c0a28fec34057390fc"
+      ]
+     },
+     {
+      "id": "4281a8fe39d981aeb853d5f0178f50c5",
+      "title": "第3節 空間のベクトル",
+      "edited": "2026-11-30T07:01:00.000Z",
+      "props": [
+       "4281a8fe39d98159b357d0f7f4d44a48",
+       "4281a8fe39d981d49fbcff5b6582291a",
+       "4281a8fe39d98183816eeac09dd2f175",
+       "4281a8fe39d981f7995fefc548e30150",
+       "4281a8fe39d981ffbf54cf0ec84c88a0",
+       "4281a8fe39d9816ea42ae5f64e23b4c4",
+       "4281a8fe39d981b69e8fc8e3efede7bd",
+       "4281a8fe39d981f0a394e2ca438c37f6",
+       "4281a8fe39d9813aa382f1c7b126f533",
+       "4281a8fe39d981558443d088bd816cac",
+       "4281a8fe39d98113a7ead6c0e10a69dd",
+       "4281a8fe39d98142bbfbde63779b6b8d",
+       "4281a8fe39d9812abef8c8da43512b85",
+       "4281a8fe39d98158ae10cecd8dfd13c9",
+       "4281a8fe39d981bd97a4ef2a4b099516",
+       "4281a8fe39d981839889eb3fa13a762e",
+       "4281a8fe39d981bd89f8fc0bc5e4c017",
+       "4281a8fe39d981af80c6e8591a714411",
+       "4281a8fe39d981418a17d45b62de33f4",
+       "4281a8fe39d98196acbec838ad67ba29",
+       "4281a8fe39d981c5bfb4d540063e42f7",
+       "4281a8fe39d981c488b0f235e065be2c",
+       "4281a8fe39d981928973c65aca854093",
+       "4281a8fe39d981ccb04ce2a55555825b",
+       "4281a8fe39d9818ebe9afda7a1a65c3c",
+       "4281a8fe39d9819b97b7e7663e8af9bf",
+       "4281a8fe39d98139b9b2d3b92044f543",
+       "4281a8fe39d9811f95c8f3693bb9a007",
+       "4281a8fe39d981d7b72ace2dbbe5963c",
+       "4281a8fe39d981838777fbcc6d1a45a2"
+      ]
+     }
+    ],
+    "intro": "<p>向きと大きさをもつ量をベクトルとして扱い，和・差・実数倍と内積を定める。そのうえで，点の位置をベクトルで表し，平面図形と空間図形の問題を計算で解く。</p>\n<p>第1節 平面上のベクトルとその演算（命題1.1.1〜1.1.32）</p>\n<p>第2節 ベクトルと平面図形（命題1.2.1〜1.2.24）</p>\n<p>第3節 空間のベクトル（命題1.3.1〜1.3.30）</p>"
+   },
+   {
+    "id": "4281a8fe39d9813e86aecc7d7d9fb308",
+    "title": "第2章 複素数平面",
+    "edited": "2026-11-30T03:58:00.000Z",
+    "sections": [
+     {
+      "id": "4281a8fe39d981a6ae79e6450c1a2fb3",
+      "title": "第1節 複素数平面",
+      "edited": "2026-11-30T07:01:00.000Z",
+      "props": [
+       "4281a8fe39d981b98e2dc0f22115486d",
+       "4281a8fe39d98169b06af1e9a2c30360",
+       "4281a8fe39d98105aa3ecde06aa43e7c",
+       "4281a8fe39d9817991c7d7c9e99d2bc9",
+       "4281a8fe39d981a39b42fc3148e058a8",
+       "4281a8fe39d9815ebd3bfa9b3ff7a36d",
+       "4281a8fe39d981e88d6bcc0cf5fd89c7",
+       "4281a8fe39d98144a591c162965898b9",
+       "4281a8fe39d981388dced70e1ad63fba",
+       "4281a8fe39d981a7b8abf9ce59b745c9",
+       "4281a8fe39d9812b8f1bf535f900555f",
+       "4281a8fe39d9812e98c9cfea6b217230",
+       "4281a8fe39d98198a63cdc490f483e12",
+       "4281a8fe39d981628c62c0c24c979bcb",
+       "4281a8fe39d981caa1d1d5bca7eb6204",
+       "4281a8fe39d981778e40c9199fa322b1",
+       "4281a8fe39d981469cc5c3305007b586",
+       "4281a8fe39d981568df8f758d853f3f0",
+       "4281a8fe39d98139bef9e682fcd6e2ae",
+       "4281a8fe39d9813c84cec0e475c35085"
+      ]
+     },
+     {
+      "id": "4281a8fe39d981a2ac49e43c47b7f4ed",
+      "title": "第2節 平面図形と複素数",
+      "edited": "2026-11-30T07:01:00.000Z",
+      "props": [
+       "4281a8fe39d9812cada9cb79359600b7",
+       "4281a8fe39d9816082fbc99300084d85",
+       "4281a8fe39d981819bbff91160aac148",
+       "4281a8fe39d98178a910c7581368dc52",
+       "4281a8fe39d9810f8171f743ef01913b",
+       "4281a8fe39d98118b59ac47844aebb67",
+       "4281a8fe39d981fcbb7ece8f34da083f",
+       "4281a8fe39d9814db36fe9ed50c8a257",
+       "4281a8fe39d981f48297cfc7432fd0e8",
+       "4281a8fe39d981bc84bbcc5e249c2400",
+       "4281a8fe39d981338954fda52cb56b0c",
+       "4281a8fe39d981a6b9e7c608ac8d1ed3",
+       "4281a8fe39d9818aaf8dc6ccb7156be6",
+       "4281a8fe39d981b6a90bf990480ddbbd",
+       "4281a8fe39d9810e8b45f321e45b0ff4",
+       "4281a8fe39d981f19454e2e229520683",
+       "4281a8fe39d9815ebb0af28bdd37bdf5",
+       "4281a8fe39d981cc98aec2553841b7fc"
+      ]
+     }
+    ],
+    "intro": "<p>複素数を座標平面上の点として表し，足し算を平行移動，掛け算を回転と拡大としてとらえる。その見方で平面図形の問題を解く。</p>\n<p>第1節 複素数平面（命題2.1.1〜2.1.20）</p>\n<p>第2節 平面図形と複素数（命題2.2.1〜2.2.9）</p>\n<p>← 前の章　<a href=\"#/t/4281a8fe39d981b79346f5478e85879d\">第1章 ベクトル</a>　｜　↑ 目次　<a href=\"#/t/4281a8fe39d9813da20dc208156bc5d3\">数学C</a>　｜　次の章 →　<a href=\"#/t/4281a8fe39d981d8b0a8c0373dfc8a57\">第3章 平面上の曲線</a></p>"
+   },
+   {
+    "id": "4281a8fe39d981d8b0a8c0373dfc8a57",
+    "title": "第3章 平面上の曲線",
+    "edited": "2026-11-30T03:58:00.000Z",
+    "sections": [
+     {
+      "id": "4281a8fe39d981a6a1f9d75210fcc6c8",
+      "title": "第1節 2次曲線",
+      "edited": "2026-11-30T07:02:00.000Z",
+      "props": [
+       "4281a8fe39d9812fa1b3c4715fe6f53f",
+       "4281a8fe39d981998ff1fd28ac63d006",
+       "4281a8fe39d981199c40d2fd3120c831",
+       "4281a8fe39d981688aa1ee044455c657",
+       "4281a8fe39d98114ad10e1dc06f5508f",
+       "4281a8fe39d981e99faed0bc97109954",
+       "4281a8fe39d981bfb451ded3e89f9e25",
+       "4281a8fe39d9813ca39fca35cbba52b3",
+       "4281a8fe39d9819b9a40d33a3256e986",
+       "4281a8fe39d9818d8a9bfe1937f172a8",
+       "4281a8fe39d98168a649e74c52d18785",
+       "4281a8fe39d98105927ec46950d7aacf",
+       "4281a8fe39d9815e98a9eeaf08ac14e9",
+       "4281a8fe39d98155ac77c91d248fe16f",
+       "4281a8fe39d9816e9217db3aa084aecd",
+       "4281a8fe39d981c7966edd815735e27f",
+       "4281a8fe39d981d6aab3d5d401d9f328",
+       "4281a8fe39d9817f92eee53e3d7b5d16",
+       "4281a8fe39d981e59d1dd61a5e7eb07d",
+       "4281a8fe39d981b38cf5f076fbf575b9",
+       "4281a8fe39d98194ad74c46bf13fc653",
+       "4281a8fe39d981d79e1bcf1bab0302b8",
+       "4281a8fe39d981919507cbaa7629d7fd",
+       "4281a8fe39d981d0a9a9f64fa79e90ed"
+      ]
+     },
+     {
+      "id": "4281a8fe39d98133b890cae38df99b8a",
+      "title": "第2節 媒介変数表示と極座標",
+      "edited": "2026-11-30T07:02:00.000Z",
+      "props": [
+       "4281a8fe39d98122abbad0761634beba",
+       "4281a8fe39d981a9911ed3238b4263ef",
+       "4281a8fe39d981238ea4da99f32b22a7",
+       "4281a8fe39d9816b9b06eaac7a93ef60",
+       "4281a8fe39d9816bb5c3ef526789fbea",
+       "4281a8fe39d98177b0a2f357bafdbe04",
+       "4281a8fe39d981268cdddcaac4e85602",
+       "4281a8fe39d9818aad3cfac7d1dfef19",
+       "4281a8fe39d98129ae34d7f9f41aa8c5",
+       "4281a8fe39d981a0bfd5f34abb985202",
+       "4281a8fe39d98106bbb6fac538f32caa",
+       "4281a8fe39d9814ba585cbf6fa3ef31d",
+       "4281a8fe39d981d2a9c6f2b58ce19dcc",
+       "4281a8fe39d98144adeaeaec9dc51f0b",
+       "4281a8fe39d9819897ebe246c9812127",
+       "4281a8fe39d98134a46eeb5722291d6c",
+       "4281a8fe39d981209b02c8099d4622db",
+       "4281a8fe39d9818ab180ee45d41c8ee6"
+      ]
+     }
+    ],
+    "intro": "<p>放物線・楕円・双曲線を焦点からの距離で定め，その方程式と性質を調べる。さらに，曲線を媒介変数や極座標で表す方法を学ぶ。</p>\n<p>第1節 2次曲線（命題3.1.1〜3.1.23）</p>\n<p>第2節 媒介変数表示と極座標（命題3.2.1〜3.2.13）</p>\n<p>← 前の章　<a href=\"#/t/4281a8fe39d9813e86aecc7d7d9fb308\">第2章 複素数平面</a>　｜　↑ 目次　<a href=\"#/t/4281a8fe39d9813da20dc208156bc5d3\">数学C</a></p>"
+   }
+  ]
+ }
+]

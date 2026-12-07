@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 230" width="420" height="230" font-family="Times New Roman, serif" font-size="18">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#000"/></marker>
+<marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#000"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#c0392b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<line x1="40" y1="190" x2="380" y2="70" stroke="#000" stroke-width="1.6"/>
+<line x1="150" y1="151.2" x2="123.3" y2="75.7" stroke="#c0392b" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="150" y1="151.2" x2="295" y2="100" stroke="#000" stroke-width="1.8" marker-end="url(#ar)"/>
+<circle cx="150" cy="151.2" r="3" fill="#000"/>
+<text x="150" y="175" text-anchor="middle">A</text>
+<text x="300" y="124" text-anchor="middle">P</text>
+<text x="105" y="90" text-anchor="middle" font-style="italic" fill="#c0392b">n</text>
+<line x1="98.5" y1="74" x2="111.5" y2="74" stroke="#c0392b" stroke-width="1" marker-end="url(#sa)"/>
+<text x="390" y="70" text-anchor="start" font-style="italic">ℓ</text>
+<polyline points="159.4,147.8 156.1,138.4 146.7,141.7" fill="none" stroke="#000"/>
+</svg>

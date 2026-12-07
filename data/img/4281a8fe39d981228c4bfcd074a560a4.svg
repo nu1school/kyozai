@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" width="440" height="200" font-family="Times New Roman, serif" font-size="18">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#000"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<line x1="10" y1="170" x2="430" y2="170" stroke="#000" stroke-width="1.2" marker-end="url(#ar)"/>
+<line x1="30" y1="195" x2="30" y2="10" stroke="#000" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="20" y="188" text-anchor="middle" font-size="15" fill="#000">O</text>
+<path d="M30.0,170.0 L30.0,169.7 L30.1,168.7 L30.3,167.1 L30.7,164.8 L31.4,162.0 L32.4,158.5 L33.8,154.6 L35.7,150.1 L38.0,145.3 L40.9,140.0 L44.3,134.4 L48.3,128.5 L53.0,122.5 L58.3,116.3 L64.2,110.0 L70.9,103.7 L78.1,97.5 L86.0,91.5 L94.6,85.6 L103.7,80.0 L113.4,74.7 L123.6,69.9 L134.4,65.4 L145.5,61.5 L157.1,58.0 L169.0,55.2 L181.1,52.9 L193.5,51.3 L205.9,50.3 L218.5,50.0 L231.1,50.3 L243.5,51.3 L255.9,52.9 L268.0,55.2 L279.9,58.0 L291.5,61.5 L302.6,65.4 L313.3,69.9 L323.6,74.7 L333.3,80.0 L342.4,85.6 L351.0,91.5 L358.9,97.5 L366.1,103.7 L372.7,110.0 L378.7,116.3 L384.0,122.5 L388.7,128.5 L392.7,134.4 L396.1,140.0 L399.0,145.3 L401.3,150.1 L403.2,154.6 L404.6,158.5 L405.6,162.0 L406.3,164.8 L406.7,167.1 L406.9,168.7 L407.0,169.7 L407.0,170.0" fill="none" stroke="#c0392b" stroke-width="1.8"/>
+<circle cx="150.0" cy="110.0" r="60" fill="none" stroke="#2c5d8a" stroke-width="1.2"/>
+<line x1="150.0" y1="110" x2="95.44" y2="85.03" stroke="#2c5d8a" stroke-width="1.2"/>
+<line x1="150.0" y1="110" x2="150.0" y2="170" stroke="#2c5d8a" stroke-width="1.2" stroke-dasharray="5,4"/>
+<circle cx="150.0" cy="110" r="3" fill="#000"/>
+<circle cx="95.44" cy="85.03" r="3" fill="#000"/>
+<circle cx="150.0" cy="170" r="3" fill="#000"/>
+<text x="160.0" y="104" text-anchor="start" font-size="15" fill="#000">C</text>
+<text x="85.44" y="79.03" text-anchor="middle" font-size="16" fill="#000">P</text>
+<text x="154.0" y="188" text-anchor="middle" font-size="15" fill="#000">T</text>
+<text x="140.0" y="140" text-anchor="middle" font-size="15" font-style="italic" fill="#000">θ</text>
+<text x="407" y="188" text-anchor="middle" font-size="14" font-style="italic" fill="#000">2πa</text>
+<text x="300" y="30" text-anchor="middle" font-size="14" fill="#2c5d8a">OT = 弧PT = aθ</text>
+</svg>

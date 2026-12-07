@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220" font-family="Times New Roman, serif" font-size="18">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#000"/></marker>
+<marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#000"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#c0392b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<line x1="110" y1="50" x2="360" y2="110" stroke="#000" stroke-width="1.4"/>
+<line x1="50" y1="190" x2="110" y2="50" stroke="#000" stroke-width="1.8" marker-end="url(#ar)"/>
+<line x1="50" y1="190" x2="360" y2="110" stroke="#000" stroke-width="1.8" marker-end="url(#ar)"/>
+<line x1="50" y1="190" x2="260" y2="86" stroke="#c0392b" stroke-width="1.8" marker-end="url(#arr)"/>
+<circle cx="260" cy="86" r="3" fill="#000"/>
+<text x="40" y="210" text-anchor="middle">O</text>
+<text x="104" y="42" text-anchor="middle">A</text>
+<text x="370" y="112" text-anchor="middle">B</text>
+<text x="264" y="74" text-anchor="middle">P</text>
+<text x="62" y="125" text-anchor="middle" font-style="italic">a</text>
+<line x1="55.5" y1="109" x2="68.5" y2="109" stroke="#000" stroke-width="1" marker-end="url(#sa)"/>
+<text x="220" y="175" text-anchor="middle" font-style="italic">b</text>
+<line x1="213.5" y1="159" x2="226.5" y2="159" stroke="#000" stroke-width="1" marker-end="url(#sa)"/>
+<text x="180" y="135" text-anchor="middle" font-style="italic" fill="#c0392b">p</text>
+<line x1="173.5" y1="119" x2="186.5" y2="119" stroke="#c0392b" stroke-width="1" marker-end="url(#sa)"/>
+<text x="185" y="58" text-anchor="middle" font-style="italic">m</text>
+<text x="310" y="88" text-anchor="middle" font-style="italic">n</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 260" width="380" height="260" font-family="Times New Roman, serif" font-size="18">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#000"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<polygon points="70,200 217.7211629518312,173.95277334996044 156.03646545265693,77.12719335665125" fill="#eaf2fb" stroke="none"/>
+<line x1="70" y1="200" x2="217.7211629518312" y2="173.95277334996044" stroke="#000" stroke-width="1.6"/>
+<line x1="70" y1="200" x2="156.03646545265693" y2="77.12719335665125" stroke="#c0392b" stroke-width="1.6"/>
+<line x1="217.7211629518312" y1="173.95277334996044" x2="156.03646545265693" y2="77.12719335665125" stroke="#999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<circle cx="70" cy="200" r="3" fill="#000"/>
+<circle cx="217.7211629518312" cy="173.95277334996044" r="3" fill="#000"/>
+<circle cx="156.03646545265693" cy="77.12719335665125" r="3" fill="#000"/>
+<path d="M115.3,192.0 A46,46 0 0 0 96.4,162.3" fill="none" stroke="#000" stroke-width="1"/>
+<text x="128" y="166" text-anchor="middle" font-size="18" font-style="italic" fill="#000">θ</text>
+<text x="60" y="220" text-anchor="middle" font-size="18" fill="#000">A(α)</text>
+<text x="237.7211629518312" y="189.95277334996044" text-anchor="middle" font-size="18" fill="#000">B(β)</text>
+<text x="164.03646545265693" y="67.12719335665125" text-anchor="middle" font-size="18" fill="#c0392b">C(γ)</text>
+<text x="190" y="248" text-anchor="middle" font-size="14" fill="#000">AB を θ 回転して長さを k 倍すると AC</text>
+</svg>
