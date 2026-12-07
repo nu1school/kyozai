@@ -1,0 +1,207 @@
+'use strict';
+// 教科書と命題マップ。データは data/ に Notion から書き出したもの（tools/notion_export.py）。
+window.KyozaiBook=(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SYM={o:'○',t:'△',x:'×'};
+const MKEY='kyozai-marks';
+let toc=null,props=[],byId={},secs={},order=[],ready=null;
+let marks={};try{marks=JSON.parse(localStorage.getItem(MKEY)||'{}')}catch(e){}
+const saveMarks=()=>{try{localStorage.setItem(MKEY,JSON.stringify(marks))}catch(e){}};
+
+async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);return r.json()}
+function load(){
+  if(!ready)ready=Promise.all([getJSON('data/book/toc.json'),getJSON('data/props.json')]).then(([t,p])=>{
+    toc=t;props=p;byId={};p.forEach(x=>{byId[x.id]=x;x.kids=[]});
+    p.forEach(x=>x.par.forEach(q=>{if(byId[q])byId[q].kids.push(x.id)}));
+    order=[];secs={};
+    t.forEach(s=>s.chapters.forEach(c=>c.sections.forEach(sec=>{secs[sec.id]={...sec,subj:s,chap:c};order.push(sec.id)})));
+  }).catch(e=>{ready=null;throw e});
+  return ready;
+}
+
+// ---- 表示名 ----
+function label(p){
+  if(p.k==='入試定石'){const m=p.name.match(/^(入試定石\S+?)(（[^）]*）)?\s*(.*)$/);return m?{b:m[1]+(m[2]||''),t:m[3]}:{b:'入試定石',t:p.name}}
+  return {b:p.k+p.n,t:p.name.replace(/^(定義|定理|系|定石)\s*[\d.]+[a-z]?\s*/,'')};
+}
+const short=s=>s.replace('数学','');
+const chNum=t=>{const m=t.match(/第(\d+)章/);return m?+m[1]:(/序章/.test(t)?0:null)};
+
+// ---- ○△× ----
+const mkBtns=id=>`<span class="mk" data-id="${esc(id)}">${['o','t','x'].map(v=>`<button type="button" data-v="${v}" class="${marks[id]===v?'on':''}" aria-label="${SYM[v]}">${SYM[v]}</button>`).join('')}</span>`;
+function setMark(id,v){if(marks[id]===v)delete marks[id];else marks[id]=v;saveMarks();refreshMarks()}
+function refreshMarks(){
+  document.querySelectorAll('#book .mk').forEach(m=>m.querySelectorAll('button').forEach(b=>b.classList.toggle('on',marks[m.dataset.id]===b.dataset.v)));
+  if(map.on)mapApply();
+}
+
+// ---- 画面の枠 ----
+let cur='';
+function shell(tab,html){
+  $('book').hidden=false;
+  document.querySelectorAll('#book .tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
+  $('bkMain').innerHTML=html;
+}
+function msg(t){shell('',`<p class="bk-msg">${t}</p>`)}
+
+// ---- 目次 ----
+function viewIndex(){
+  map.on=false;
+  shell('t',`<div class="bk-index"><div class="bk-subj">${toc.map(s=>`<section class="bk-sbox"><div><h2>${esc(s.title)}</h2>${
+    s.chapters.map(c=>`<details><summary>${esc(c.title)}</summary><ol>${
+      c.sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title)}<span class="cnt">${(x.props||[]).length?(x.props.length+'命題'):''}</span></a></li>`).join('')
+    }</ol></details>`).join('')}</div></section>`).join('')}</div></div>`);
+  window.scrollTo(0,0);
+}
+
+// ---- 本文 ----
+function tocSide(subj,activeId){
+  return `<nav class="bk-toc">${subj.chapters.map(c=>`<b>${esc(c.title)}</b>${c.sections.map(x=>`<a href="#/t/${x.id}" class="${x.id===activeId?'on':''}">${esc(x.title)}</a>`).join('')}`).join('')}</nav>`;
+}
+function typeset(el){
+  const go=()=>window.renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  if(window.renderMathInElement)go();else window.addEventListener('load',()=>{if(window.renderMathInElement)go()},{once:true});
+  const mm=el.querySelectorAll('pre.mermaid');
+  if(mm.length){
+    const run=()=>{try{window.mermaid.initialize({startOnLoad:false,theme:'neutral'});window.mermaid.run({nodes:mm})}catch(e){}};
+    if(window.mermaid)run();else{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';s.onload=run;document.head.appendChild(s)}
+  }
+}
+async function viewSection(id,focus){
+  map.on=false;
+  const info=secs[id];
+  if(!info){
+    const ch=toc.flatMap(s=>s.chapters.map(c=>({s,c}))).find(x=>x.c.id===id);
+    if(ch)return viewChapter(ch.s,ch.c);
+    return msg('このページは見つかりませんでした。');
+  }
+  if(cur!==id||!document.querySelector('#book .sheet')){
+    shell('t',`<div class="bk-read">${tocSide(info.subj,id)}<article class="sheet"><p class="bk-msg" style="color:var(--ink2)">読み込み中…</p></article></div>`);
+    let d;
+    try{d=await getJSON('data/book/s/'+id+'.json')}catch(e){document.querySelector('#book .sheet').innerHTML='<p>読み込めませんでした。通信できる場所で開き直してください。</p>';return}
+    const i=order.indexOf(id),pv=order[i-1],nx=order[i+1];
+    const sheet=document.querySelector('#book .sheet');
+    sheet.innerHTML=`<div class="crumb"><a href="#/t">教科書</a> › ${esc(info.subj.title)} › <a href="#/t/${info.chap.id}">${esc(info.chap.title)}</a></div><h1>${esc(d.title)}</h1>${d.html}
+      <div class="bk-nav">${pv?`<a href="#/t/${pv}">← ${esc(secs[pv].title)}</a>`:'<span></span>'}${nx?`<a href="#/t/${nx}">${esc(secs[nx].title)} →</a>`:'<span></span>'}</div>`;
+    sheet.querySelectorAll('.prop[data-p]').forEach(el=>{
+      const p=byId[el.dataset.p];if(!p)return;
+      el.id='p-'+p.id;el.dataset.k=p.k;
+      const ph=el.querySelector('.ph');
+      if(ph)ph.insertAdjacentHTML('beforeend',`<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}`);
+    });
+    typeset(sheet);
+    cur=id;
+  }
+  if(focus){const el=document.getElementById('p-'+focus);if(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
+  else window.scrollTo(0,0);
+}
+function viewChapter(s,c){
+  cur=c.id;
+  shell('t',`<div class="bk-read">${tocSide(s,'')}<article class="sheet"><div class="crumb"><a href="#/t">教科書</a> › ${esc(s.title)}</div><h1>${esc(c.title)}</h1>${c.intro||''}<ul>${c.sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title)}</a></li>`).join('')}</ul></article></div>`);
+  typeset(document.querySelector('#book .sheet'));window.scrollTo(0,0);
+}
+
+// ---- 命題マップ ----
+const map={on:false,scope:'',sel:null,filter:'all'};
+function scopes(){
+  const out=[];
+  toc.forEach(s=>{
+    const ps=props.filter(p=>p.subj===s.title);
+    s.chapters.forEach(c=>{const n=chNum(c.title);if(ps.some(p=>p.k!=='入試定石'&&p.ch===n))out.push({key:s.title+'|c|'+n,subj:s.title,label:c.title,test:p=>p.subj===s.title&&p.k!=='入試定石'&&p.ch===n})});
+    [...new Set(ps.filter(p=>p.k==='入試定石').map(p=>p.field||'その他'))].forEach(f=>out.push({key:s.title+'|f|'+f,subj:s.title,label:'入試定石 '+f,test:p=>p.subj===s.title&&p.k==='入試定石'&&(p.field||'その他')===f}));
+  });
+  return out;
+}
+function scopeOf(p){const n=p.k==='入試定石'?p.subj+'|f|'+(p.field||'その他'):p.subj+'|c|'+p.ch;return n}
+function ancestors(id,acc=new Set()){(byId[id]?byId[id].par:[]).forEach(q=>{if(byId[q]&&!acc.has(q)){acc.add(q);ancestors(q,acc)}});return acc}
+function viewMap(sel){
+  const all=scopes();
+  if(sel&&byId[sel])map.scope=scopeOf(byId[sel]);
+  if(!all.some(x=>x.key===map.scope))map.scope=all[0]?all[0].key:'';
+  map.sel=sel&&byId[sel]?sel:null;
+  const sc=all.find(x=>x.key===map.scope);
+  const subjNames=[...new Set(all.map(x=>x.subj))];
+  shell('m',`<div class="mp"><div class="mp-bar">
+    <select id="mpSubj" aria-label="科目">${subjNames.map(s=>`<option${sc&&sc.subj===s?' selected':''}>${esc(s)}</option>`).join('')}</select>
+    <select id="mpScope" aria-label="章">${all.filter(x=>sc&&x.subj===sc.subj).map(x=>`<option value="${esc(x.key)}"${x.key===map.scope?' selected':''}>${esc(x.label)}</option>`).join('')}</select>
+    ${['all','x','t','none'].map(f=>`<button type="button" class="f${map.filter===f?' on':''}" data-f="${f}">${{all:'すべて',x:'×だけ',t:'△だけ',none:'まだ付けていない'}[f]}</button>`).join('')}
+    <span class="cnt" id="mpCnt"></span></div>
+    <div class="mp-wrap"><div class="mp-can" id="mpCan"><div style="position:relative;width:max-content" id="mpInner"><svg class="mp-edges" id="mpEdges"></svg><div class="mp-cols" id="mpCols"></div></div></div><aside class="mp-side" id="mpSide"></aside></div></div>`);
+  map.on=true;cur='';
+  $('mpSubj').onchange=e=>{const f=all.find(x=>x.subj===e.target.value);if(f){map.scope=f.key;location.hash='#/m'}};
+  $('mpScope').onchange=e=>{map.scope=e.target.value;if(location.hash==='#/m')viewMap();else location.hash='#/m'};
+  document.querySelector('#book .mp-bar').addEventListener('click',e=>{const b=e.target.closest('.f');if(!b)return;map.filter=b.dataset.f;document.querySelectorAll('#book .mp-bar .f').forEach(x=>x.classList.toggle('on',x===b));mapApply()});
+  if(!sc){$('mpCols').innerHTML='<p class="bk-msg">命題がまだありません。</p>';return}
+  const inS=props.filter(sc.test),inSet=new Set(inS.map(p=>p.id));
+  const ext=[...new Set(inS.flatMap(p=>p.par).filter(q=>byId[q]&&!inSet.has(q)))].map(q=>byId[q]);
+  const depth={};const dep=id=>{if(id in depth)return depth[id];depth[id]=0;const ps=byId[id].par.filter(q=>inSet.has(q));return depth[id]=ps.length?1+Math.max(...ps.map(dep)):0};
+  inS.forEach(p=>dep(p.id));
+  const off=ext.length?1:0,maxD=Math.max(0,...Object.values(depth));
+  const node=(p,out)=>{const l=label(p);return `<button type="button" class="nd${out?' out':''}" data-id="${p.id}" data-k="${esc(p.k)}"><b>${out&&p.subj!==sc.subj?esc(short(p.subj))+' ':''}${esc(l.b)}</b>${esc(l.t)}<span class="m"></span></button>`};
+  let cols='';
+  if(off)cols+=`<div class="mp-col"><h4>ほかの章・科目から</h4>${ext.map(p=>node(p,true)).join('')}</div>`;
+  for(let d=0;d<=maxD;d++)cols+=`<div class="mp-col"><h4>${d===0?'土台':d+'段目'}</h4>${inS.filter(p=>depth[p.id]===d).map(p=>node(p,false)).join('')}</div>`;
+  $('mpCols').innerHTML=cols;
+  map.edges=inS.flatMap(p=>p.par.filter(q=>byId[q]).map(q=>[q,p.id]));
+  $('mpCols').onclick=e=>{const d=e.target.closest('.nd');if(d){map.sel=d.dataset.id;history.replaceState(null,'','#/m/'+d.dataset.id);mapDraw();mapApply()}};
+  $('mpSide').onclick=e=>{const a=e.target.closest('[data-go]');if(!a)return;const p=byId[a.dataset.go];if(scopeOf(p)!==map.scope){location.hash='#/m/'+p.id;return}map.sel=p.id;history.replaceState(null,'','#/m/'+p.id);mapDraw();mapApply();const el=document.querySelector(`#mpCols .nd[data-id="${p.id}"]`);if(el)el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})};
+  requestAnimationFrame(()=>{mapDraw();mapApply();if(map.sel){const el=document.querySelector(`#mpCols .nd[data-id="${map.sel}"]`);if(el)el.scrollIntoView({block:'center',inline:'center'})}});
+}
+function mapDraw(){
+  const inner=$('mpInner'),svg=$('mpEdges');if(!inner)return;
+  const base=inner.getBoundingClientRect(),W=inner.scrollWidth,H=inner.scrollHeight;
+  svg.setAttribute('width',W);svg.setAttribute('height',H);
+  const box={};document.querySelectorAll('#mpCols .nd').forEach(el=>{const r=el.getBoundingClientRect();box[el.dataset.id]={x:r.left-base.left,y:r.top-base.top,w:r.width,h:r.height}});
+  let out='';
+  for(const [a,b] of map.edges){const A=box[a],B=box[b];if(!A||!B)continue;
+    const x1=A.x+A.w,y1=A.y+A.h/2,x2=B.x,y2=B.y+B.h/2,mx=(x1+x2)/2,s=map.sel;
+    const hot=s&&(a===s||b===s),col=!s?'rgba(238,235,224,.28)':b===s?'#72c8ff':a===s?'#ffd064':'rgba(238,235,224,.12)';
+    out+=`<path d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${hot?2.6:1.3}"/>`}
+  svg.innerHTML=out;
+}
+function mapApply(){
+  if(!$('mpCols'))return;
+  const weak=new Set();
+  document.querySelectorAll('#mpCols .nd').forEach(d=>{const m=marks[d.dataset.id];if(m==='x'||m==='t')ancestors(d.dataset.id).forEach(a=>{if(marks[a]!=='o')weak.add(a)})});
+  const c={o:0,t:0,x:0};let n=0;
+  document.querySelectorAll('#mpCols .nd').forEach(d=>{
+    const id=d.dataset.id,m=marks[id];
+    if(!d.classList.contains('out')){n++;if(m)c[m]++}
+    d.querySelector('.m').textContent=SYM[m]||'';d.querySelector('.m').style.color=m==='o'?'#86d6a4':m==='t'?'#ffd064':'#ff8466';
+    const show=map.filter==='all'||(map.filter==='none'?!m:m===map.filter);
+    d.classList.toggle('dim',!show);d.classList.toggle('pre',weak.has(id)&&!m);d.classList.toggle('sel',id===map.sel);
+  });
+  $('mpCnt').textContent=`○${c.o}　△${c.t}　×${c.x}　未${n-c.o-c.t-c.x}`;
+  mapSide();
+}
+function mapSide(){
+  const el=$('mpSide');if(!el)return;
+  const p=byId[map.sel];
+  if(!p){el.innerHTML='<h3>命題をえらぶ</h3><p class="hint">枠を押すと，その命題が使っているもの（青い線）と，その命題を使うもの（黄色い線）が光ります。×や△を付けると，まだ○でない前提の命題が黄色くなり，どこから見直せばよいかが分かります。</p>';return}
+  const l=label(p),weak=[...ancestors(p.id)].filter(a=>marks[a]!=='o');
+  const li=id=>{const q=byId[id];if(!q)return '';const L=label(q);return `<li><a data-go="${q.id}">${q.subj!==p.subj?esc(short(q.subj))+' ':''}${esc(L.b)} ${esc(L.t)}</a>${marks[q.id]?' '+SYM[marks[q.id]]:''}</li>`};
+  el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${mkBtns(p.id)}
+   ${p.scene?`<div class="kind">使う場面</div><div class="scene">${esc(p.scene)}</div>`:''}
+   ${p.at?`<a class="go" href="#/p/${p.id}">教科書で読む</a>`:''}
+   <div class="kind">この命題が使っているもの</div><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
+   <div class="kind">この命題を使うもの</div><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>
+   ${(marks[p.id]==='x'||marks[p.id]==='t')&&weak.length?`<p class="hint">まだ○でない前提が ${weak.length} 件あります（マップ上で黄色）。前提から見直すとつまずきが取れやすくなります。</p>`:''}`;
+  if(p.scene)typeset(el.querySelector('.scene'));
+}
+let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(map.on)mapDraw()},150)});
+
+// ---- 入口 ----
+document.addEventListener('click',e=>{const b=e.target.closest('#book .mk button');if(b){e.preventDefault();setMark(b.closest('.mk').dataset.id,b.dataset.v)}});
+const handles=h=>/^#\/(t|m|p)(\/|$)/.test(h);
+async function route(h){
+  $('book').hidden=false;
+  if(!toc){msg('読み込み中…');try{await load()}catch(e){msg('教科書のデータを読み込めませんでした。通信できる場所で開き直してください。');return}}
+  const [,kind,id]=h.match(/^#\/(t|m|p)\/?([^/]*)/)||[];
+  if(kind==='t')return id?viewSection(id):viewIndex();
+  if(kind==='m')return viewMap(id);
+  if(kind==='p'){const p=byId[id];if(!p)return msg('この命題は見つかりませんでした。');if(p.at)return viewSection(p.at,p.id);return (location.hash='#/m/'+p.id)}
+}
+function hide(){$('book').hidden=true;map.on=false;cur=''}
+return {handles,route,hide};
+})();

@@ -350,8 +350,14 @@ window.addEventListener('resize',()=>{if(!$('viewer').hidden)sizeInk()});
 // ---- 画面の切りかえ ----
 function route(){
   const h=location.hash||'#/';
+  if(window.KyozaiBook&&KyozaiBook.handles(h)){
+    if(!$('viewer').hidden)closeViewer();
+    $('library').hidden=true;KyozaiBook.route(h);return;
+  }
+  if(window.KyozaiBook)KyozaiBook.hide();
   if(h.startsWith('#/v/')){openItem(decodeURIComponent(h.slice(4)));return}
   if(!$('viewer').hidden)closeViewer();
+  $('library').hidden=false;
   cwd=h.startsWith('#/f/')?decodeURIComponent(h.slice(4)):'';
   render();
 }
