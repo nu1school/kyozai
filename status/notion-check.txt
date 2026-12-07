@@ -1,11 +1,4 @@
 NOTION_TOKEN: あり（50文字）
 鍵の確認: 200 教材棚
-途中でエラー: Traceback (most recent call last):
-  File "/home/runner/work/kyozai/kyozai/tools/notion_check.py", line 32, in <module>
-    main()
-    ~~~~^^
-  File "/home/runner/work/kyozai/kyozai/tools/notion_check.py", line 24, in main
-    t = "".join(x.get("plain_text","") for x in b["properties"]["title"]["title"])
-                                                ~~~~~~~~~~~~~~~^^^^^^^^^
-KeyError: 'title'
-
+教授用テキストのページ: 読めた（数学の教授用テキスト）
+配下のページ・DB: 10件 TeX共通プリアンブル / 数学Ⅰ / 数学A / 数学Ⅱ / 数学B / 数学Ⅲ / 数学C / セーブポイント（FG問題DB・命題付け・入試定石） / 命題DB / 入試定石の参考書
