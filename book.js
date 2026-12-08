@@ -24,14 +24,20 @@ async function body(d){
 const lockBar=d=>d&&d.enc&&!ckey?`<div class="lock">問題集の問題は，合言葉を入れると表示されます。<button type="button" class="unlock">合言葉を入れる</button></div>`:'';
 function askPass(){
   if(document.getElementById('passDlg'))return;
-  document.body.insertAdjacentHTML('beforeend',`<div id="passDlg" class="pass"><form><p>授業で伝えた合言葉を入れてください。</p><input type="password" autocomplete="off" aria-label="合言葉"><p class="err"></p><div><button type="button" class="no">やめる</button><button class="yes">開く</button></div></form></div>`);
+  document.body.insertAdjacentHTML('beforeend',`<div id="passDlg" class="pass"><form><p>授業で伝えた合言葉を入れてください。</p><input type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="合言葉"><p class="err"></p><div><button type="button" class="no">やめる</button><button class="yes">開く</button></div></form></div>`);
   const dlg=document.getElementById('passDlg'),f=dlg.querySelector('form'),inp=f.querySelector('input');inp.focus();
   dlg.querySelector('.no').onclick=()=>dlg.remove();
   f.onsubmit=async e=>{e.preventDefault();
     try{
-      const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(inp.value),'PBKDF2',false,['deriveKey']);
-      const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(cmeta.salt),iterations:cmeta.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);
-      await decrypt(cmeta.check,k);
+      // 打ったままの形のほか，大文字小文字や前後の空白の違いも試す
+      const v=inp.value,cands=[...new Set([v,v.trim(),v.trim().toLowerCase(),v.trim().toUpperCase(),v.trim().charAt(0).toUpperCase()+v.trim().slice(1).toLowerCase()])];
+      let k=null;
+      for(const c of cands){
+        const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']);
+        const t=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(cmeta.salt),iterations:cmeta.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);
+        try{await decrypt(cmeta.check,t);k=t;break}catch(e){}
+      }
+      if(!k)throw new Error('ng');
       const raw=new Uint8Array(await crypto.subtle.exportKey('raw',k));
       try{localStorage.setItem('kyozai-key',btoa(String.fromCharCode(...raw)))}catch(e){}
       ckey=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
