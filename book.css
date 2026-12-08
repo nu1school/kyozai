@@ -143,3 +143,7 @@
 .pass div{display:flex;gap:8px;justify-content:flex-end}
 .pass button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #cfc7b8;background:#fff;font-weight:700;cursor:pointer}
 .pass .yes{background:var(--board);color:var(--chalk);border-color:var(--board)}
+
+.sheet h3.jh{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.jh-r{display:inline-flex;align-items:center;gap:10px;margin-left:auto;font-size:13px;font-weight:400}
+.jh-r .mk{margin-left:0}

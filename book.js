@@ -144,6 +144,13 @@ async function viewSection(id,focus){
     sheet.innerHTML=lockBar(d)+`<div class="crumb"><a href="#/t">教科書</a> › ${info.subj.ref?esc(info.chap.title):`${esc(info.subj.title)} › <a href="#/t/${info.chap.id}">${esc(info.chap.title)}</a>`}</div><h1>${esc(d.title)}</h1>${html}
       <div class="bk-nav">${pv?`<a href="#/t/${pv}">← ${esc(secs[pv].title)}</a>`:'<span></span>'}${nx?`<a href="#/t/${nx}">${esc(secs[nx].title)} →</a>`:'<span></span>'}</div>`;
     decorate(sheet,false);
+    // 参考書：入試定石の見出しに○△×を付ける
+    Object.entries(d.refs||{}).forEach(([pid,anchor])=>{
+      const h=document.getElementById(anchor),p=byId[pid];
+      if(!h||!p||h.querySelector('.mk'))return;
+      h.classList.add('jh');
+      h.insertAdjacentHTML('beforeend',`<span class="jh-r">${p.ex?`<a class="tomap" href="#/q/${p.id}">命題</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}</span>`);
+    });
     typeset(sheet);
     cur=id;
   }
