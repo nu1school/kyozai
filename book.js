@@ -18,8 +18,26 @@ async function initKey(){
 }
 async function decrypt(s,k){const r=b64(s);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},k||ckey,r.slice(12)))}
 async function body(d){
-  if(d&&d.enc&&ckey){try{return await decrypt(d.enc)}catch(e){}}
-  return d&&d.html||'';
+  let h=d&&d.html||'';
+  if(d&&d.enc&&ckey){try{h=await decrypt(d.enc)}catch(e){}}
+  return foldAnswers(h);
+}
+// 例題の中で「解答」の段落から下がそのまま並んでいるものは，折りたたみにする
+function foldAnswers(h){
+  if(!/解答/.test(h))return h;
+  const t=document.createElement('div');t.innerHTML=h;
+  t.querySelectorAll('.ex,.note').forEach(box=>{
+    if(box.querySelector(':scope > details'))return;
+    const kids=[...box.children];
+    const i=kids.findIndex(el=>el.tagName==='P'&&/^\s*(解答|解)\s*$/.test(el.textContent));
+    if(i<1)return;
+    const det=document.createElement('details'),sm=document.createElement('summary');
+    sm.textContent='解答を見る';det.appendChild(sm);
+    kids.slice(i+1).forEach(el=>det.appendChild(el));
+    kids[i].replaceWith(det);
+  });
+  t.querySelectorAll('details>summary').forEach(sm=>{if(/^\s*解答\s*$/.test(sm.textContent))sm.textContent='解答を見る'});
+  return t.innerHTML;
 }
 const lockBar=d=>d&&d.enc&&!ckey?`<div class="lock">問題集の問題は，合言葉を入れると表示されます。<button type="button" class="unlock">合言葉を入れる</button></div>`:'';
 function askPass(){
@@ -269,7 +287,6 @@ async function showEx(id){
   const tmp=document.createElement('div');tmp.innerHTML=html;
   const st=tmp.querySelector('.prop'),ex=[...tmp.querySelectorAll('.ex')];
   if(st){const b=st.querySelector('.ph');if(b)b.remove()}
-  ex.forEach(e=>e.querySelectorAll('details>summary').forEach(sm=>{sm.textContent='解答を見る'}));
   box.innerHTML=lockBar(d)+(st?`<div class="mp-st">${st.innerHTML}</div>`:'')+(ex.length?ex.map(e=>e.outerHTML).join(''):(st?'':'<p class="hint">この命題の例題はまだありません。</p>'));
   typeset(box);
 }

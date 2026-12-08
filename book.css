@@ -60,7 +60,7 @@
 .sheet .eq{overflow-x:auto;overflow-y:hidden}
 .sheet .katex-display{overflow-x:auto;overflow-y:hidden;padding:3px 0;margin:.6em 0}
 .sheet details{margin:6px 0 4px}
-.sheet summary{cursor:pointer;font-family:var(--sans);font-weight:700;color:var(--ink2);min-height:36px;display:flex;align-items:center}
+.sheet summary{cursor:pointer;font-family:var(--sans);font-weight:700;color:var(--teigi);min-height:36px;display:flex;align-items:center}
 .sheet pre{overflow-x:auto;font-size:13px}
 .sheet pre.mermaid{background:transparent;text-align:center}
 .prop{border:1px solid var(--rule);border-radius:9px;background:#f1ece1;padding:12px 18px 4px;margin:18px 0 18px 1.2em;scroll-margin-top:76px}
