@@ -171,9 +171,18 @@ async function viewProp(id){
   const l=label(p);
   shell('m',`<div class="bk-one"><article class="sheet"><p class="bk-msg" style="color:var(--ink2)">読み込み中…</p></article></div>`);
   let d;try{d=await getJSON('data/p/'+id+'.json')}catch(e){d={html:''}}
+  if(cur!==''||!document.querySelector('#book .bk-one'))return;
   const li=q=>byId[q]?`<li><a href="#/q/${q}">${byId[q].subj!==p.subj?esc(short(byId[q].subj))+' ':''}${esc(label(byId[q]).b)} ${esc(label(byId[q]).t)}</a>${marks[q]?' '+SYM[marks[q]]:''}</li>`:'';
   const sheet=document.querySelector('#book .sheet');
-  const html=await body(d);
+  let html=await body(d);
+  if(p.k==='入試定石'&&p.ref){
+    try{
+      const rd=await getJSON('data/book/s/'+p.ref[0]+'.json');const t=document.createElement('div');t.innerHTML=await body(rd);
+      const h=t.querySelector('#'+CSS.escape(p.ref[1]));
+      if(h){const parts=[];let n=h.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)){parts.push(n.outerHTML);n=n.nextElementSibling}
+        html=statement(html)+parts.join('');if(rd.enc&&!ckey)d={...d,enc:rd.enc}}
+    }catch(e){}
+  }
   sheet.innerHTML=lockBar(d)+`<div class="crumb"><a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${p.adv?'・発展':''}</div>
     ${html||`<div class="prop" data-p="${p.id}"><p class="ph"><b>${esc(l.b)}　${esc(l.t)}</b></p></div>`}
     ${p.scene?`<h3>使う場面</h3><p>${esc(p.scene)}</p>`:''}
@@ -282,6 +291,8 @@ function mapSide(){
   showEx(p.id);
 }
 const pcache={};
+// 命題ページの先頭の枠（命題そのもの）を .prop として取り出す
+function statement(h){const t=document.createElement('div');t.innerHTML=h;const f=t.querySelector('.prop')||t.querySelector(':scope > .note');if(!f)return '';f.classList.remove('note');f.classList.add('prop');return f.outerHTML}
 async function showEx(id){
   const el=$('mpSide');if(!el)return;
   let box=el.querySelector('.mp-ex');
@@ -289,7 +300,22 @@ async function showEx(id){
   let d=pcache[id];
   if(!d){try{d=pcache[id]=await getJSON('data/p/'+id+'.json')}catch(e){d=null}}
   if(map.sel!==id||!box.isConnected)return;
-  const html=await body(d);
+  let html=await body(d);
+  // 入試定石は，参考書の例題・類題を正とする（直す場所を参考書の1か所にするため）
+  const p=byId[id];
+  if(p&&p.k==='入試定石'&&p.ref){
+    try{
+      const rk='ref:'+p.ref[0];let rd=pcache[rk];if(!rd)rd=pcache[rk]=await getJSON('data/book/s/'+p.ref[0]+'.json');
+      const t=document.createElement('div');t.innerHTML=await body(rd);
+      const h=t.querySelector('#'+CSS.escape(p.ref[1]));
+      if(h){
+        const parts=[];let n=h.nextElementSibling;
+        while(n&&!/^H[23]$/.test(n.tagName)){if(n.matches('.ex')||(n.matches('.note')&&/類題/.test(n.textContent.slice(0,20)))){n.classList.add('ex');parts.push(n.outerHTML)}n=n.nextElementSibling}
+        if(parts.length){html=statement(html)+parts.join('');if(rd.enc&&!ckey)d={...d,enc:rd.enc}}
+      }
+    }catch(e){}
+    if(map.sel!==id||!box.isConnected)return;
+  }
   if(map.sel!==id||!box.isConnected)return;
   const tmp=document.createElement('div');tmp.innerHTML=html;
   const st=tmp.querySelector('.prop'),ex=[...tmp.querySelectorAll('.ex')];
