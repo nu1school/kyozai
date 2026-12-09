@@ -20,7 +20,15 @@ async function decrypt(s,k){const r=b64(s);return new TextDecoder().decode(await
 async function body(d){
   let h=d&&d.html||'';
   if(d&&d.enc&&ckey){try{h=await decrypt(d.enc)}catch(e){}}
-  return foldAnswers(h);
+  return foldAnswers(dropSource(h));
+}
+// 引用元の問題集を示す文は出さない（「（問題集 例題10）」「類題：問題集 練習11…」など）
+function dropSource(h){
+  if(!/問題集/.test(h))return h;
+  h=h.replace(/<p>(?:(?!<\/p>)[\s\S])*?(類題|参考|関連)\s*[：:]\s*問題集(?:(?!<\/p>)[\s\S])*<\/p>/g,'');
+  h=h.replace(/（(?:[^（）]|（[^（）]*）)*?問題集(?:[^（）]|（[^（）]*）)*）/g,'').replace(/\([^()（）]*?問題集[^()（）]*\)/g,'');
+  h=h.replace(/[^。>]*問題集[^。<]*。/g,'');   // 「問題集の解答は…」のような文
+  return h;
 }
 // 例題の中で「解答」の段落から下がそのまま並んでいるものは，折りたたみにする
 function foldAnswers(h){
@@ -145,12 +153,26 @@ async function viewSection(id,focus){
       <div class="bk-nav">${pv?`<a href="#/t/${pv}">← ${esc(secs[pv].title)}</a>`:'<span></span>'}${nx?`<a href="#/t/${nx}">${esc(secs[nx].title)} →</a>`:'<span></span>'}</div>`;
     decorate(sheet,false);
     // 参考書：入試定石の見出しに○△×を付ける
-    Object.entries(d.refs||{}).forEach(([pid,anchor])=>{
-      const h=document.getElementById(anchor),p=byId[pid];
+    const markHead=(h,p)=>{
       if(!h||!p||h.querySelector('.mk'))return;
       h.classList.add('jh');
-      h.insertAdjacentHTML('beforeend',`<span class="jh-r">${p.ex?`<a class="tomap" href="#/q/${p.id}">命題</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}</span>`);
-    });
+      h.insertAdjacentHTML('beforeend',`<span class="jh-r"><a class="tomap" href="#/q/${p.id}">命題</a><a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}</span>`);
+    };
+    Object.entries(d.refs||{}).forEach(([pid,anchor])=>markHead(document.getElementById(anchor),byId[pid]));
+    // 章の初めの表（番号と命題DBの対応）から，残りの見出しにも付ける
+    const tb=sheet.querySelector('table');
+    if(tb&&info.subj.ref){
+      const subj=info.subj.title.replace('入試定石 ','');
+      const heads=[...sheet.querySelectorAll('h3')];
+      [...tb.rows].forEach(r=>{
+        const c=[...r.cells].map(x=>x.textContent.trim());if(c.length<2)return;
+        const num=c[0],db=c[c.length-1];
+        const m=db.match(/^(定義|定理|系|定石)\s*([\d.]+[a-z]?)/);
+        const p=m?props.find(x=>x.subj===subj&&x.k!=='入試定石'&&x.n===m[2]):props.find(x=>x.subj===subj&&x.k==='入試定石'&&x.n===db);
+        const h=heads.find(x=>x.textContent.replace(/\s+/g,' ').startsWith(num+' ')||x.textContent.startsWith(num+'　'));
+        markHead(h,p);
+      });
+    }
     typeset(sheet);
     cur=id;
   }

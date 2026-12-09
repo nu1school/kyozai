@@ -37,8 +37,8 @@ def split_fg(html_):
     """(誰でも見られる版, 合言葉つきの版) を返す"""
     pub = re.sub(re.escape(FG_OPEN) + r".*?" + re.escape(FG_CLOSE), "", html_, flags=re.S)
     full = html_.replace(FG_OPEN, "").replace(FG_CLOSE, "")
-    full = re.sub(r"[（(][^（）()]*?(Focus\s*Gold|フォーカスゴールド|ＦＧ)[^（）()]*[）)]", "", full)
-    full = re.sub(r"(Focus\s*Gold|フォーカスゴールド|ＦＧ)(\s*数学[^\s　<，、）)]*)?", "問題集", full)
+    full = re.sub(r"（[^（）]*?(Focus\s*Gold|フォーカスゴールド|ＦＧ)[^（）]*）", "", full)
+    full = re.sub(r"(Focus\s*Gold|フォーカスゴールド|ＦＧ)(\s*数学[^\s　<，、）)]*)?", "", full)
     return pub, full
 
 _key = [None]
@@ -263,8 +263,9 @@ def block_html(b, ctx, depth):
         if SKIP_PARA.search(txt.strip()):
             return ""
         s = tidy(rich(d["rich_text"], ctx))
-        out = ("<p>%s</p>" % s if s.strip() else "") + sub(b, ctx, depth)
-        return fg(out) if COPIED.search(txt) else out
+        if COPIED.search(txt):
+            return ""   # 「類題：Focus Gold…」のような引用元の案内は出さない
+        return ("<p>%s</p>" % s if s.strip() else "") + sub(b, ctx, depth)
     if t in ("heading_1", "heading_2", "heading_3"):
         txt = plain(d["rich_text"])
         if d.get("is_toggleable"):
