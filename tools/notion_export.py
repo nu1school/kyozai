@@ -23,7 +23,9 @@ FULL = "--full" in sys.argv
 # サイトに出さないもの
 SKIP_PARA = re.compile(r"参考にした教科書|^↑")
 SKIP_TOGGLE = re.compile(r"この節の問題|章末問題と使う命題|教科書の問題|^\s*TeX\s*$")
-VERSION = "5p" if os.environ.get("CLASS_PASSWORD") else 5
+# 問題集から引いた問題に合言葉をかけるか。False なら問題集名だけ消して誰でも読める形で出す
+LOCK = False
+VERSION = "6" if not LOCK else ("5p" if os.environ.get("CLASS_PASSWORD") else 5)
 # 市販の問題集から引いた問題：誰でも見られる版からは外し、合言葉つきの版にだけ入れる
 COPIED = re.compile(r"Focus\s*Gold|フォーカスゴールド|ＦＧ")
 FG_OPEN, FG_CLOSE = "<!--FG-->", "<!--/FG-->"
@@ -39,6 +41,8 @@ def split_fg(html_):
     full = html_.replace(FG_OPEN, "").replace(FG_CLOSE, "")
     full = re.sub(r"（[^（）]*?(Focus\s*Gold|フォーカスゴールド|ＦＧ)[^（）]*）", "", full)
     full = re.sub(r"(Focus\s*Gold|フォーカスゴールド|ＦＧ)(\s*数学[^\s　<，、）)]*)?", "", full)
+    if not LOCK:
+        pub = full
     return pub, full
 
 _key = [None]
