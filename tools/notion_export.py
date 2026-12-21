@@ -16,6 +16,7 @@ TOKEN = os.environ.get("NOTION_TOKEN", "")
 ROOT = "4231a8fe39d98112aa88ecb1996c2a5c"   # 数学の教授用テキスト
 PROP_DB = "4231a8fe39d9812ca077ca67131d508a"  # 命題DB
 REF_ROOT = "42c1a8fe39d9812bb96bed99e5ef00b5"  # 入試定石の参考書
+PROB_DB = "59906a9896c24759b6f3ea2295a85a7d"   # 問題データベース（公開にチェックしたものだけ類題として出す）
 SUBJECTS = ["数学Ⅰ", "数学A", "数学Ⅱ", "数学B", "数学Ⅲ", "数学C"]
 OUT = "data"
 FULL = "--full" in sys.argv
@@ -369,6 +370,121 @@ def download(name, url):
             time.sleep(2)
     print("図を取得できず:", name)
 
+# ---- 類題（問題データベース） ----
+PROB_TOKEN = re.compile(r"(数学[ⅠⅡⅢABC])?\s*(入試定石|定義|定理|系|定石)\s*([0-9ⅠⅡⅢABC][0-9ⅠⅡⅢABC.\-]*)")
+QHEAD = re.compile(r"<h([23])[^>]*>(.*?)</h\1>", re.S)
+FIG = re.compile(r"［図:image\d+］")
+
+def parse_map(text, subj):
+    """「A26 定義1.1.9，系1.1.10」の行を {番号: [(科目, 番号)…]} にする"""
+    out = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or " " not in line.replace("　", " "):
+            continue
+        num, rest = re.split(r"[ 　]+", line, 1)
+        out[num] = [(m.group(1) or subj, m.group(3)) for m in PROB_TOKEN.finditer(rest)]
+    return out
+
+def qkey(label):
+    t = re.sub(r"<[^>]+>", "", html.unescape(label)).strip()
+    return re.split(r"[（【(\s]", t, 1)[0], "発展" in t
+
+def split_problems(body):
+    """「## 問題」「## 解答」の下の「### 番号」ごとに切り分ける"""
+    q, a, part, cur = {}, {}, None, None
+    order = []
+    pos = 0
+    for m in list(QHEAD.finditer(body)) + [None]:
+        chunk = body[pos:m.start()] if m else body[pos:]
+        if cur and part is not None:
+            part[cur] = part.get(cur, "") + chunk
+        if m is None:
+            break
+        pos = m.end()
+        txt = re.sub(r"<[^>]+>", "", html.unescape(m.group(2))).strip()
+        if m.group(1) == "2":
+            part = q if txt.startswith("問題") else (a if txt.startswith("解答") else None)
+            cur = None
+        else:
+            cur, adv = qkey(m.group(2))
+            if part is q and cur not in order:
+                order.append(cur)
+                q.setdefault("_adv", {})[cur] = adv
+    adv = q.pop("_adv", {})
+    def clean(h):
+        h = re.sub(r"<blockquote>.*?</blockquote>", "", h or "", flags=re.S)
+        fig = bool(FIG.search(h))
+        h = re.sub(r"<p>\s*</p>", "", FIG.sub("", h)).strip()
+        return h + ('<p class="nofig">（図は準備中）</p>' if fig else "")
+    return [{"n": n, "adv": adv.get(n, False), "q": clean(q.get(n)), "a": clean(a.get(n))} for n in order]
+
+def export_problems(props, by_key, pages):
+    """公開にチェックした問題を，命題ごとの類題として data/q/<命題id>.json に書き出す"""
+    qdir = os.path.join(OUT, "q")
+    os.makedirs(os.path.join(qdir, "src"), exist_ok=True)
+    field_subj = {}
+    for p in props:
+        if p["field"]:
+            field_subj.setdefault(p["field"], p["subj"])
+    rows, cur = [], None
+    try:
+        while True:
+            body = {"page_size": 100, "filter": {"and": [
+                {"property": "公開", "checkbox": {"equals": True}},
+                {"property": "問題別の命題", "rich_text": {"is_not_empty": True}}]},
+                "sorts": [{"timestamp": "created_time", "direction": "ascending"}]}
+            if cur:
+                body["start_cursor"] = cur
+            r = api("POST", "databases/%s/query" % PROB_DB, body)
+            rows += r["results"]
+            if not r.get("has_more"):
+                break
+            cur = r["next_cursor"]
+    except RuntimeError as e:
+        print("問題データベースを読めず（連携の共有を確認）:", str(e)[:160])
+        return
+    per, keep_src, miss = {}, set(), []
+    for row in rows:
+        pid = nid(row["id"])
+        pr = row["properties"]
+        field = ((pr.get("分野") or {}).get("select") or {}).get("name", "")
+        subj = field_subj.get(field, "")
+        mp = parse_map(plain(pr["問題別の命題"]["rich_text"]), subj)
+        path = os.path.join(qdir, "src", pid + ".json")
+        keep_src.add(pid + ".json")
+        try:
+            old = json.load(open(path))
+        except Exception:
+            old = None
+        if old and old.get("edited") == row["last_edited_time"] and old.get("v") == VERSION and not FULL:
+            items = old["items"]
+        else:
+            ctx = Ctx(subj, {}, by_key, pages)
+            items = split_problems(blocks_html(children(row["id"]), ctx))
+            json.dump({"v": VERSION, "edited": row["last_edited_time"], "items": items}, open(path, "w"), ensure_ascii=False)
+            print("  類題:", plain(pr["問題"]["title"]), "%d問" % len(items))
+        for it in items:
+            for key in mp.get(it["n"], []):
+                p = by_key.get(key)
+                if not p:
+                    miss.append("%s %s" % (it["n"], "".join(key)))
+                    continue
+                per.setdefault(p["id"], []).append({"adv": it["adv"], "q": it["q"], "a": it["a"]})
+    for f in os.listdir(os.path.join(qdir, "src")):
+        if f not in keep_src:
+            os.remove(os.path.join(qdir, "src", f))
+    for f in os.listdir(qdir):
+        if f.endswith(".json") and f[:-5] not in per:
+            os.remove(os.path.join(qdir, f))
+    for k, v in per.items():
+        json.dump({"items": v}, open(os.path.join(qdir, k + ".json"), "w"), ensure_ascii=False)
+    for p in props:
+        p["nq"] = len(per.get(p["id"], []))
+    print("類題: %d件の問題ページから %d命題に書き出し" % (len(rows), len(per)))
+    for m in miss[:20]:
+        print("  命題が見つからない:", m)
+
 # ---- 本の構造 ----
 def child_pages(page_id):
     return [b for b in children(page_id) if b["type"] == "child_page"]
@@ -519,6 +635,8 @@ def main():
     for f in os.listdir(os.path.join(OUT, "book", "s")):
         if f not in keep:
             os.remove(os.path.join(OUT, "book", "s", f))
+
+    export_problems(props, by_key, pages)
 
     # 命題がどの節に載っているか
     where = {}

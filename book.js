@@ -179,12 +179,19 @@ async function viewSection(id,focus){
   if(focus){const el=document.getElementById('p-'+focus)||document.getElementById(focus);if(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
   else window.scrollTo(0,0);
 }
+// 類題（問題データベースで公開にしたもの）
+const qcache={};
+async function getQ(id){if(!byId[id]||!byId[id].nq)return [];if(!qcache[id]){try{qcache[id]=(await getJSON('data/q/'+id+'.json')).items||[]}catch(e){qcache[id]=[]}}return qcache[id]}
+function qHTML(items){
+  if(!items.length)return '';
+  return `<h3 class="qh">類題</h3>`+items.map((it,i)=>`<div class="ex qx"><p class="qn"><b>類題${i+1}</b>${it.adv?'<span class="qadv">発展</span>':''}</p>${it.q}${it.a?`<details><summary>解答を見る</summary>${it.a}</details>`:''}</div>`).join('');
+}
 function decorate(el,onPropPage){
   el.querySelectorAll('.prop[data-p]').forEach(box=>{
     const p=byId[box.dataset.p];if(!p)return;
     box.id='p-'+p.id;box.dataset.k=p.k;
     const ph=box.querySelector('.ph');
-    if(ph)ph.insertAdjacentHTML('beforeend',`${!onPropPage&&p.ex?`<a class="tomap" href="#/q/${p.id}">例題</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}`);
+    if(ph)ph.insertAdjacentHTML('beforeend',`${!onPropPage&&(p.ex||p.nq)?`<a class="tomap" href="#/q/${p.id}">例題</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}`);
   });
 }
 async function viewProp(id){
@@ -211,6 +218,8 @@ async function viewProp(id){
     <div class="bk-links">${p.at?`<a href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a href="#/r/${p.id}">参考書で読む</a>`:''}<a href="#/m/${p.id}">マップで見る</a></div>
     <h3>この命題が使っているもの</h3><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
     <h3>この命題を使うもの</h3><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>`;
+  const qs=await getQ(p.id);
+  if(qs.length&&sheet.isConnected){const h=sheet.querySelector('.bk-links');h.insertAdjacentHTML('afterend',qHTML(qs))}
   decorate(sheet,true);
   if(!sheet.querySelector('.prop .mk'))sheet.querySelector('.crumb').insertAdjacentHTML('afterend',`<p>${mkBtns(p.id)}</p>`);
   typeset(sheet);window.scrollTo(0,0);
@@ -305,7 +314,7 @@ function mapSide(){
   const li=id=>{const q=byId[id];if(!q)return '';const L=label(q);return `<li><a data-go="${q.id}">${q.subj!==p.subj?esc(short(q.subj))+' ':''}${esc(L.b)} ${esc(L.t)}</a>${marks[q.id]?' '+SYM[marks[q.id]]:''}</li>`};
   el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${mkBtns(p.id)}
    ${p.scene?`<div class="kind">使う場面</div><div class="scene">${esc(p.scene)}</div>`:''}
-   <a class="go" href="#/q/${p.id}">${p.ex?'解説と例題を見る':'解説を見る'}</a>${p.at?`<a class="go" href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a class="go" href="#/r/${p.id}">参考書で読む</a>`:''}
+   <a class="go" href="#/q/${p.id}">${p.ex||p.nq?'解説と例題を見る':'解説を見る'}</a>${p.at?`<a class="go" href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a class="go" href="#/r/${p.id}">参考書で読む</a>`:''}
    <div class="kind">この命題が使っているもの</div><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
    <div class="kind">この命題を使うもの</div><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>
    ${(marks[p.id]==='x'||marks[p.id]==='t')&&weak.length?`<p class="hint">まだ○でない前提が ${weak.length} 件あります（マップ上で黄色）。前提から見直すとつまずきが取れやすくなります。</p>`:''}`;
@@ -342,7 +351,9 @@ async function showEx(id){
   const tmp=document.createElement('div');tmp.innerHTML=html;
   const st=tmp.querySelector('.prop'),ex=[...tmp.querySelectorAll('.ex')];
   if(st){const b=st.querySelector('.ph');if(b)b.remove()}
-  box.innerHTML=lockBar(d)+(st?`<div class="mp-st">${st.innerHTML}</div>`:'')+(ex.length?ex.map(e=>e.outerHTML).join(''):(st?'':'<p class="hint">この命題の例題はまだありません。</p>'));
+  const qs=await getQ(id);
+  if(map.sel!==id||!box.isConnected)return;
+  box.innerHTML=lockBar(d)+(st?`<div class="mp-st">${st.innerHTML}</div>`:'')+(ex.length?ex.map(e=>e.outerHTML).join(''):(st||qs.length?'':'<p class="hint">この命題の例題はまだありません。</p>'))+qHTML(qs);
   typeset(box);
 }
 let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(map.on)mapDraw()},150)});
