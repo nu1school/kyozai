@@ -148,7 +148,12 @@
 .jh-r{display:inline-flex;align-items:center;gap:10px;margin-left:auto;font-size:13px;font-weight:400}
 .jh-r .mk{margin-left:0}
 
-.qh{margin-top:28px}
+.qbox{margin:28px 0 8px}
+.qbox>summary{cursor:pointer;font-family:var(--sans);font-weight:700;font-size:1.05em;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;list-style:none}
+.qbox>summary::-webkit-details-marker{display:none}
+.qbox>summary::after{content:"　開く";font-weight:400;font-size:.85em;color:var(--ink2)}
+.qbox[open]>summary::after{content:"　閉じる"}
+.qbox[open]>summary{margin-bottom:12px}
 .qx .qn{margin:0 0 6px;font-family:var(--sans)}
 .qx .qadv{margin-left:8px;font-size:.78em;padding:1px 7px;border:1px solid var(--rule);border-radius:9px;color:var(--ink2)}
 .qx details{margin:6px 0 10px}

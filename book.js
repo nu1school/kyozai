@@ -184,7 +184,7 @@ const qcache={};
 async function getQ(id){if(!byId[id]||!byId[id].nq)return [];if(!qcache[id]){try{qcache[id]=(await getJSON('data/q/'+id+'.json')).items||[]}catch(e){qcache[id]=[]}}return qcache[id]}
 function qHTML(items){
   if(!items.length)return '';
-  return `<h3 class="qh">類題</h3>`+items.map((it,i)=>`<div class="ex qx"><p class="qn"><b>類題${i+1}</b>${it.adv?'<span class="qadv">発展</span>':''}</p>${it.q}${it.a?`<details><summary>解答を見る</summary>${it.a}</details>`:''}</div>`).join('');
+  return `<details class="qbox"><summary>類題 ${items.length}問</summary>`+items.map((it,i)=>`<div class="ex qx"><p class="qn"><b>類題${i+1}</b>${it.adv?'<span class="qadv">発展</span>':''}</p>${it.q}${it.a?`<details><summary>解答を見る</summary>${it.a}</details>`:''}</div>`).join('')+`</details>`;
 }
 function decorate(el,onPropPage){
   el.querySelectorAll('.prop[data-p]').forEach(box=>{
