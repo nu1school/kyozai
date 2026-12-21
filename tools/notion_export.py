@@ -375,6 +375,8 @@ PROB_TOKEN = re.compile(r"(数学[ⅠⅡⅢABC])?\s*(入試定石|定義|定理|
 QHEAD = re.compile(r"<h([23])[^>]*>(.*?)</h\1>", re.S)
 FIG = re.compile(r"［図:image\d+］")
 
+JOSEKI_SUBJ = {"Ⅰ": "数学Ⅰ", "A": "数学A", "Ⅱ": "数学Ⅱ", "B": "数学B", "C": "数学C", "Ⅲ": "数学Ⅲ"}
+
 def parse_map(text, subj):
     """「A26 定義1.1.9，系1.1.10」の行を {番号: [(科目, 番号)…]} にする"""
     out = {}
@@ -383,7 +385,8 @@ def parse_map(text, subj):
         if not line or " " not in line.replace("　", " "):
             continue
         num, rest = re.split(r"[ 　]+", line, 1)
-        out[num] = [(m.group(1) or subj, m.group(3)) for m in PROB_TOKEN.finditer(rest)]
+        out[num] = [(m.group(1) or JOSEKI_SUBJ.get(m.group(3).split("-")[0] if m.group(2) == "入試定石" else "", subj), m.group(3))
+                    for m in PROB_TOKEN.finditer(rest)]
     return out
 
 def qkey(label):
