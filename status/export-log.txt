@@ -1,20 +1,17 @@
-/home/runner/work/kyozai/kyozai/tools/notion_export.py:385: DeprecationWarning: 'maxsplit' is passed as positional argument
+/home/runner/work/kyozai/kyozai/tools/notion_export.py:387: DeprecationWarning: 'maxsplit' is passed as positional argument
   num, rest = re.split(r"[ 　]+", line, 1)
-/home/runner/work/kyozai/kyozai/tools/notion_export.py:391: DeprecationWarning: 'maxsplit' is passed as positional argument
+/home/runner/work/kyozai/kyozai/tools/notion_export.py:394: DeprecationWarning: 'maxsplit' is passed as positional argument
   return re.split(r"[（【(\s]", t, 1)[0], "発展" in t
 命題DB: 1241件
 命題ページ: 0件を書き出し
-  類題: AD 1A 1章 §2 多項式の乗法（A11〜B25） 16問
-  類題: AD 1A 1章 §5 実数（A49〜B59） 12問
-  類題: AD 1A 1章 §3 因数分解（A26〜B40） 16問
-  類題: AD 1A 1章 §4 3次式の展開と因数分解【発展】（B41〜B48） 8問
-  類題: AD 1A 1章 §8 絶対値を含む方程式・不等式（A86〜B94） 12問
-  類題: AD 1A 1章 §6 根号を含む式の計算（A60〜B75） 18問
-  類題: AD 1A 1章 §7 1次不等式（A76〜B85） 12問
-  類題: AD 1A 1章 §1 多項式とその加法，減法（A1〜B10） 11問
-  類題: AD 1A 1章 チェック＆トライ（C&T95〜C&T113） 19問
-類題: 9件の問題ページから 41命題に書き出し
-完了: 節0件を書き出し（全84節）、命題1241件、本文に見つからない命題41件、29秒
+  類題: AD 1A 2章 §10 2次関数のグラフ（A125〜B144） 21問
+  類題: AD 1A 2章 §13 最大・最小の応用（B156〜B165） 15問
+  類題: AD 1A 2章 §14 2次方程式（A166〜B177） 15問
+  類題: AD 1A 2章 §9 関数（A114〜B124） 12問
+  類題: AD 1A 2章 §11 2次関数の決定（A145〜B148） 5問
+  類題: AD 1A 2章 §12 2次関数の最大・最小（A149〜B155） 7問
+類題: 15件の問題ページから 66命題に書き出し
+完了: 節0件を書き出し（全84節）、命題1241件、本文に見つからない命題41件、26秒
   本文になし: 数学A 定石 1.2.12a 定石1.2.12a 並ぶ順序が決まっているものは，同じ文字に置きかえて同じものを含む順列として数える
   本文になし: 数学A 定理 2.1.1a 定理2.1.1a 三角形の合同条件
   本文になし: 数学A 定理 2.1.1b 定理2.1.1b 三角形の相似条件
