@@ -419,6 +419,23 @@ def split_problems(body):
         return h + ('<p class="nofig">（図は準備中）</p>' if fig else "")
     return [{"n": n, "adv": adv.get(n, False), "q": clean(q.get(n)), "a": clean(a.get(n))} for n in order]
 
+QV = "q2"  # 類題の書き出し形式（変えると類題だけ作り直す）
+FIGMAP_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ad_figmap.json")
+
+def fill_figs(body, figs):
+    """［図:imageN］を出てくる順に原本の図（data/q/img）へ置きかえる"""
+    if not figs:
+        return body
+    it = iter(figs)
+    def rep(m):
+        f = next(it, None)
+        if not f:
+            return m.group(0)
+        h, w = f
+        st = ' style="width:%dpx"' % w if w else ""
+        return '<img class="qimg" src="data/q/img/%s.png"%s loading="lazy" alt="図">' % (h, st)
+    return FIG.sub(rep, body)
+
 def export_problems(props, by_key, pages):
     """公開にチェックした問題を，命題ごとの類題として data/q/<命題id>.json に書き出す"""
     qdir = os.path.join(OUT, "q")
@@ -444,6 +461,10 @@ def export_problems(props, by_key, pages):
     except RuntimeError as e:
         print("問題データベースを読めず（連携の共有を確認）:", str(e)[:160])
         return
+    try:
+        figmap = json.load(open(FIGMAP_PATH))
+    except Exception:
+        figmap = {}
     per, keep_src, miss = {}, set(), []
     for row in rows:
         pid = nid(row["id"])
@@ -457,12 +478,12 @@ def export_problems(props, by_key, pages):
             old = json.load(open(path))
         except Exception:
             old = None
-        if old and old.get("edited") == row["last_edited_time"] and old.get("v") == VERSION and not FULL:
+        if old and old.get("edited") == row["last_edited_time"] and old.get("v") == VERSION + QV and not FULL:
             items = old["items"]
         else:
             ctx = Ctx(subj, {}, by_key, pages)
-            items = split_problems(blocks_html(children(row["id"]), ctx))
-            json.dump({"v": VERSION, "edited": row["last_edited_time"], "items": items}, open(path, "w"), ensure_ascii=False)
+            items = split_problems(fill_figs(blocks_html(children(row["id"]), ctx), figmap.get(pid)))
+            json.dump({"v": VERSION + QV, "edited": row["last_edited_time"], "items": items}, open(path, "w"), ensure_ascii=False)
             print("  類題:", plain(pr["問題"]["title"]), "%d問" % len(items))
         for it in items:
             for key in mp.get(it["n"], []):
