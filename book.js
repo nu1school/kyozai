@@ -98,6 +98,7 @@ const mkBtns=id=>`<span class="mk" data-id="${esc(id)}">${['o','t','x'].map(v=>`
 function setMark(id,v){if(marks[id]===v)delete marks[id];else marks[id]=v;saveMarks();refreshMarks()}
 function refreshMarks(){
   document.querySelectorAll('#book .mk').forEach(m=>m.querySelectorAll('button').forEach(b=>b.classList.toggle('on',marks[m.dataset.id]===b.dataset.v)));
+  document.querySelectorAll('#book .qbox').forEach(q=>{const s=q.querySelector('.qcnt');if(!s)return;const c={o:0,t:0,x:0};q.querySelectorAll('.mk').forEach(m=>{const v=marks[m.dataset.id];if(v)c[v]++});s.textContent=`○${c.o}　△${c.t}　×${c.x}`});
   if(map.on)mapApply();
 }
 
@@ -182,19 +183,23 @@ async function viewSection(id,focus){
 // 類題（問題データベースで公開にしたもの）
 const qcache={};
 async function getQ(id){if(!byId[id]||!byId[id].nq)return [];if(!qcache[id]){try{qcache[id]=(await getJSON('data/q/'+id+'.json')).items||[]}catch(e){qcache[id]=[]}}return qcache[id]}
-function qHTML(items){
+function qCount(items){
+  const c={o:0,t:0,x:0};items.forEach(it=>{const m=marks['q:'+it.id];if(m)c[m]++});
+  return `○${c.o}　△${c.t}　×${c.x}`;
+}
+function qHTML(items,open){
   if(!items.length)return '';
-  return `<details class="qbox"><summary>類題 ${items.length}問</summary>`+items.map((it,i)=>`<div class="ex qx"><p class="qn"><b>類題${i+1}</b>${it.adv?'<span class="qadv">発展</span>':''}</p>${it.q}${it.a?`<details><summary>解答を見る</summary>${it.a}</details>`:''}</div>`).join('')+`</details>`;
+  return `<details class="qbox" id="ruidai"${open?' open':''}><summary>類題 ${items.length}問<span class="qcnt">${qCount(items)}</span></summary>`+items.map((it,i)=>`<div class="ex qx"><p class="qn"><b>類題${i+1}</b>${it.adv?'<span class="qadv">発展</span>':''}${it.id?mkBtns('q:'+it.id):''}</p>${it.q}${it.a?`<details><summary>解答を見る</summary>${it.a}</details>`:''}</div>`).join('')+`</details>`;
 }
 function decorate(el,onPropPage){
   el.querySelectorAll('.prop[data-p]').forEach(box=>{
     const p=byId[box.dataset.p];if(!p)return;
     box.id='p-'+p.id;box.dataset.k=p.k;
     const ph=box.querySelector('.ph');
-    if(ph)ph.insertAdjacentHTML('beforeend',`${!onPropPage&&(p.ex||p.nq)?`<a class="tomap" href="#/q/${p.id}">例題</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}`);
+    if(ph)ph.insertAdjacentHTML('beforeend',`${!onPropPage&&p.ex?`<a class="tomap" href="#/q/${p.id}">例題</a>`:''}${!onPropPage&&p.nq?`<a class="tomap" href="#/q/${p.id}/r">類題${p.nq}</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}`);
   });
 }
-async function viewProp(id){
+async function viewProp(id,openQ){
   map.on=false;cur='';
   const p=byId[id];if(!p)return msg('この命題は見つかりませんでした。');
   const l=label(p);
@@ -219,7 +224,7 @@ async function viewProp(id){
     <h3>この命題が使っているもの</h3><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
     <h3>この命題を使うもの</h3><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>`;
   const qs=await getQ(p.id);
-  if(qs.length&&sheet.isConnected){const h=sheet.querySelector('.bk-links');h.insertAdjacentHTML('afterend',qHTML(qs))}
+  if(qs.length&&sheet.isConnected){const h=sheet.querySelector('.bk-links');h.insertAdjacentHTML('afterend',qHTML(qs,openQ));if(openQ)setTimeout(()=>{const r=document.getElementById('ruidai');if(r)r.scrollIntoView({block:'start'})},80)}
   decorate(sheet,true);
   if(!sheet.querySelector('.prop .mk'))sheet.querySelector('.crumb').insertAdjacentHTML('afterend',`<p>${mkBtns(p.id)}</p>`);
   typeset(sheet);window.scrollTo(0,0);
@@ -364,8 +369,8 @@ const handles=h=>/^#\/(t|m|p|r|q)(\/|$)/.test(h);
 async function route(h){
   $('book').hidden=false;
   if(!toc){msg('読み込み中…');try{await load()}catch(e){msg('教科書のデータを読み込めませんでした。通信できる場所で開き直してください。');return}}
-  const [,kind,id]=h.match(/^#\/(t|m|p|r|q)\/?([^/]*)/)||[];
-  if(kind==='q')return viewProp(id);
+  const [,kind,id,sub]=h.match(/^#\/(t|m|p|r|q)\/?([^/]*)\/?([^/]*)/)||[];
+  if(kind==='q')return viewProp(id,sub==='r');
   if(kind==='r'){const p=byId[id];if(p&&p.ref)return viewSection(p.ref[0],p.ref[1]);return msg('参考書にまだ載っていません。')}
   if(kind==='t')return id?viewSection(id):viewIndex();
   if(kind==='m')return viewMap(id);

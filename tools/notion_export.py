@@ -494,7 +494,7 @@ def export_problems(props, by_key, pages):
                 if not p:
                     miss.append("%s %s" % (it["n"], "".join(key)))
                     continue
-                per.setdefault(p["id"], []).append({"adv": it["adv"], "q": it["q"], "a": it["a"]})
+                per.setdefault(p["id"], []).append({"id": pid[-8:] + "-" + it["n"], "adv": it["adv"], "q": it["q"], "a": it["a"]})
     for f in os.listdir(os.path.join(qdir, "src")):
         if f not in keep_src:
             os.remove(os.path.join(qdir, "src", f))
