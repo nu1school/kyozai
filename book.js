@@ -116,12 +116,23 @@ function shell(tab,html){
 }
 function msg(t){shell('',`<p class="bk-msg">${t}</p>`)}
 
+// ---- 確認テスト ----
+const ktKey=(s,c,x)=>window.KTest&&KTest.keyOf(s.title,c.title,x.title);
+const ktLink=(s,c,x)=>{const k=ktKey(s,c,x);if(!k||!KTest.get(k))return '';const d=KTest.done(k);return `<a class="kt-i" href="#/c/${x.id}">確認テスト${d.a?` ${d.a}/${d.b}`:''}</a>`};
+function viewTest(id){
+  map.on=false;cur='';const i=secs[id],k=i&&ktKey(i.subj,i.chap,i);
+  if(!k||!KTest.get(k))return msg('この節の確認テストはまだありません。');
+  shell('t',`<div class="bk-one"><article class="sheet"><div class="crumb"><a href="#/t">教科書</a> › ${esc(i.subj.title)} › <a href="#/t/${id}">${esc(i.title)}</a></div><h1>確認テスト　${esc(i.title.replace(/^第\d+節\s*/,''))}</h1><div id="kt"></div></article></div>`);
+  const nums={};props.forEach(p=>{if(p.subj===i.subj.title&&p.k!=='入試定石')nums[p.n]=p.id});
+  KTest.home($('kt'),k,{prop:n=>nums[n],typeset,tidy:wideMath});window.scrollTo(0,0);
+}
+
 // ---- 目次 ----
 function viewIndex(){
   map.on=false;
   shell('t',`<div class="bk-index"><div class="bk-subj">${toc.map(s=>`<section class="bk-sbox"><div><h2>${esc(s.title)}</h2>${
     s.chapters.map(c=>`<details><summary>${esc(c.title)}</summary><ol>${
-      c.sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title)}<span class="cnt">${(x.props||[]).length?(x.props.length+'命題'):''}</span></a></li>`).join('')
+      c.sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title)}<span class="cnt">${(x.props||[]).length?(x.props.length+'命題'):''}</span></a>${ktLink(s,c,x)}</li>`).join('')
     }</ol></details>`).join('')}</div></section>`).join('')}</div>
     ${ref.length?`<h2 class="bk-h">入試定石の参考書</h2><p class="bk-lead">教科書の章を学び終えたあとに読むものです。章の番号は教科書とそろえてあります。</p><div class="bk-subj">${ref.map(s=>`<section class="bk-sbox"><div><h2>${esc(s.title.replace('入試定石 ',''))}</h2><ol>${s.chapters[0].sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title.replace(/^数学\S+\s+/,''))}</a></li>`).join('')}</ol></div></section>`).join('')}</div>`:''}</div>`);
   window.scrollTo(0,0);
@@ -181,6 +192,7 @@ async function viewSection(id,focus){
     const sheet=document.querySelector('#book .sheet');
     const html=await body(d);
     sheet.innerHTML=lockBar(d)+`<div class="crumb"><a href="#/t">教科書</a> › ${info.subj.ref?esc(info.chap.title):`${esc(info.subj.title)} › <a href="#/t/${info.chap.id}">${esc(info.chap.title)}</a>`}</div><h1>${esc(d.title)}</h1>${html}
+      ${(()=>{const k=ktKey(info.subj,info.chap,info),t=k&&KTest.get(k);return t?`<a class="kt-link" href="#/c/${id}">確認テスト<span>暗記${t.memo.length}問${t.drill.length?`・計算${t.drill.length}種類`:''}</span></a>`:''})()}
       <div class="bk-nav">${pv?`<a href="#/t/${pv}">← ${esc(secs[pv].title)}</a>`:'<span></span>'}${nx?`<a href="#/t/${nx}">${esc(secs[nx].title)} →</a>`:'<span></span>'}</div>`;
     decorate(sheet,false);
     // 参考書：入試定石の見出しに○△×を付ける
@@ -398,12 +410,13 @@ let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>
 
 // ---- 入口 ----
 document.addEventListener('click',e=>{const b=e.target.closest('#book .mk button');if(b){e.preventDefault();setMark(b.closest('.mk').dataset.id,b.dataset.v)}});
-const handles=h=>/^#\/(t|m|p|r|q)(\/|$)/.test(h);
+const handles=h=>/^#\/(t|m|p|r|q|c)(\/|$)/.test(h);
 async function route(h){
   $('book').hidden=false;
   if(!toc){msg('読み込み中…');try{await load()}catch(e){msg('教科書のデータを読み込めませんでした。通信できる場所で開き直してください。');return}}
-  const [,kind,id,sub]=h.match(/^#\/(t|m|p|r|q)\/?([^/]*)\/?([^/]*)/)||[];
+  const [,kind,id,sub]=h.match(/^#\/(t|m|p|r|q|c)\/?([^/]*)\/?([^/]*)/)||[];
   if(kind==='q')return viewProp(id,sub==='r');
+  if(kind==='c')return viewTest(id);
   if(kind==='r'){const p=byId[id];if(p&&p.ref)return viewSection(p.ref[0],p.ref[1]);return msg('参考書にまだ載っていません。')}
   if(kind==='t')return id?viewSection(id):viewIndex();
   if(kind==='m')return viewMap(id);
