@@ -140,7 +140,7 @@ function viewTest(id,adv){
     if(!ktHas(p))return msg('この命題の確認テストはありません。類題で確かめてください。');
     if(adv&&!p.nqa)return msg('この命題には発展類題がありません。');ctx.adv=adv;
     const l=label(p),ps=i?ktSec(p.at):[],n=ps.findIndex(x=>x.id===p.id),nx=[...ps.slice(n+1),...ps.slice(0,Math.max(n,0))].find(x=>x.id!==p.id&&(adv?x.nqa:marks[x.id]!=='o'));
-    page(`<a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${i?` › <a href="#/c/${p.at}">${esc(i.title)}の確認テスト</a>`:''}`,`${adv?'発展の':''}確認テスト　${esc(l.b)}<br><small>${esc(l.t)}</small>`);
+    page(`<a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${i?` › <a href="#/c/${p.at}">${esc(i.title)}の確認テスト</a>`:''}`,`${adv?'発展の':''}確認テスト <span style="display:inline-block">${esc(l.b)}</span><br><small>${esc(l.t)}</small>`);
     if(nx)ctx.next={id:nx.id,...label(nx)};
     ctx.foot=`<div class="bk-links">${adv?`<a href="#/c/${p.id}">確認テスト</a>`:p.nqa?`<a href="#/c/${p.id}/a">発展の確認テスト</a>`:''}<a href="#/q/${p.id}">解説を見る</a><a href="#/m/${p.id}">マップで見る</a></div>`;
     KTest.prop($('kt'),ktP(p),ctx);
