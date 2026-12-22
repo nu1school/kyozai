@@ -463,6 +463,7 @@ def polish(h):
     """類題の表示を整える（Notion の本文はそのまま）"""
     h = re.sub(r"<p>[^<]*(?:アドバンスα|練磨).*", "", h, flags=re.S)   # 後ろに紛れた次の問題（問題集名つき）を落とす
     h = re.sub(r"<p>\s*A?問題[　 ]*\d+\s*</p>.*", "", h, flags=re.S)   # 参照先の問題がまるごと写っている部分
+    h = re.sub(r"<p>\s*(?:第\d+章)?[　 ]*チェック＆トライ\s*</p>", "", h)   # 次の見出しが混ざったもの
     h = MATH_SEG.sub(fix_math, h.replace("$$</p>", "</p>") if h.count("$$") % 2 else h)
     h = re.sub(r"[　 \u00a0]{3,}(?=[(（]\d+[)）])", "<br>", h)   # 空白を並べて横に置いた小問は改行する
     return h.replace("**", "")
