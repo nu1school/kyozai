@@ -93,7 +93,7 @@ function load(){
 
 // ---- 表示名 ----
 function label(p){
-  if(p.k==='入試定石'){const m=p.name.match(/^(入試定石[^\s（]+)(（[^）]*）)?\s*(.*)$/);return m?{b:m[1]+(m[2]||''),t:m[3]}:{b:'入試定石',t:p.name}}
+  if(p.k==='入試定石'){const m=p.name.match(/^(入試定石[^\s（]+)(（[^）]*）)?\s*(.*)$/);return m?{b:m[1]+(m[2]||''),t:p.short||m[3]}:{b:'入試定石',t:p.name}}
   return {b:p.k+p.n,t:p.name.replace(/^(定義|定理|系|定石)\s*[\d.]+[a-z]?\s*/,'')};
 }
 const short=s=>s.replace('数学','');
@@ -324,12 +324,15 @@ async function viewProp(id,openQ){
       const rd=await getJSON('data/book/s/'+p.ref[0]+'.json');const t=document.createElement('div');t.innerHTML=await body(rd);
       const h=t.querySelector('#'+CSS.escape(p.ref[1]));
       if(h){const parts=[];let n=h.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)){parts.push(n.outerHTML);n=n.nextElementSibling}
-        html=noDup(statement(html),parts.join(''))+parts.join('');if(rd.enc&&!ckey)d={...d,enc:rd.enc}}
+        const st=document.createElement('div');st.innerHTML=statement(html);const ph=st.querySelector('p');if(ph)ph.remove();
+        const more=st.textContent.trim()?`<details class="more"><summary>考え方をくわしく</summary>${st.innerHTML.replace('class="prop"','class="moreb"')}</details>`:'';
+        const hd=h.cloneNode(true);hd.querySelectorAll('.jh-r').forEach(x=>x.remove());
+        html=`<div class="prop" data-p="${p.id}"><p class="ph"><b>${esc(l.b)}</b><br><b class="jt">${hd.innerHTML.replace(/^\s*入試定石[\d.a-z]+[\s　]*/,'')}</b></p></div>`+parts.join('')+more;if(rd.enc&&!ckey)d={...d,enc:rd.enc}}
     }catch(e){}
   }
   sheet.innerHTML=lockBar(d)+`<div class="crumb"><a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${p.adv?'・発展':''}</div>
     ${html||`<div class="prop" data-p="${p.id}"><p class="ph"><b>${esc(l.b)}　${esc(l.t)}</b></p></div>`}
-    ${p.scene?`<h3>使う場面</h3><p>${esc(p.scene)}</p>`:''}
+    ${p.scene&&!p.ref?`<h3>使う場面</h3><p>${esc(p.scene)}</p>`:''}
     <div class="bk-links">${ktHas(p)?`<a href="#/c/${p.id}">確認テスト</a>${p.nqa?`<a href="#/c/${p.id}/a">発展の確認テスト</a>`:''}`:''}${p.at?`<a href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a href="#/r/${p.id}">参考書で読む</a>`:''}<a href="#/m/${p.id}">マップで見る</a></div>
     <h3>この命題が使っているもの</h3><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
     <h3>この命題を使うもの</h3><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>`;
@@ -448,12 +451,12 @@ function mapSide(){
   const l=label(p),weak=[...ancestors(p.id)].filter(a=>marks[a]!=='o');
   const li=id=>{const q=byId[id];if(!q)return '';const L=label(q);return `<li><a data-go="${q.id}">${q.subj!==p.subj?esc(short(q.subj))+' ':''}${esc(L.b)} ${esc(L.t)}</a>${marks[q.id]?' '+SYM[marks[q.id]]:''}</li>`};
   el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${ktHas(p)?(k=>`<a class="go kt" href="#/c/${p.id}">確認テスト${k?`<span>○${k[0]}/${k[1]}</span>`:''}</a>`)(ktDone(p)):''}${ktHas(p)&&p.nqa?(k=>`<a class="go kt" href="#/c/${p.id}/a">発展の確認テスト<span>${k?`○${k[0]}/${k[1]}`:p.nqa+'問'}</span></a>`)(KTest.done({id:p.id},true)):''}${mkBtns(p.id)}
-   ${p.scene?`<div class="kind">使う場面</div><div class="scene">${esc(p.scene)}</div>`:''}
+   ${p.cue?`<div class="kind">こんなとき</div><div class="scene">${esc(p.cue)}</div>`:p.scene?`<div class="kind">使う場面</div><div class="scene">${esc(p.scene)}</div>`:''}
    <a class="go" href="#/q/${p.id}">${p.ex||p.nq?'解説と例題を見る':'解説を見る'}</a>${p.at?`<a class="go" href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a class="go" href="#/r/${p.id}">参考書で読む</a>`:''}
    <div class="kind">この命題が使っているもの</div><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
    <div class="kind">この命題を使うもの</div><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>
    ${(marks[p.id]==='x'||marks[p.id]==='t')&&weak.length?`<p class="hint">まだ○でない前提が ${weak.length} 件あります（マップ上で黄色い枠）。前提から見直すとつまずきが取れやすくなります。</p>`:''}`;
-  if(p.scene)typeset(el.querySelector('.scene'));
+  if(p.scene||p.cue)typeset(el.querySelector('.scene'));
   showEx(p.id);
 }
 const pcache={};

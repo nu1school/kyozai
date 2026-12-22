@@ -671,6 +671,78 @@ def sync_props():
                 n += 1
     print("命題ページの枠を教科書にそろえた: %d件" % n)
 
+UNI = [None, (r"\\(?:mathrm|text|boldsymbol)\{([^{}]*)\}", r"\1")]
+SUP = str.maketrans("0123456789+-=()nxkabpi", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿˣᵏᵃᵇᵖⁱ")
+SUB = str.maketrans("0123456789+-=()nxkapijm", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₙₓₖₐₚᵢⱼₘ")
+SYM = {"alpha": "α", "beta": "β", "gamma": "γ", "theta": "θ", "pi": "π", "varphi": "φ", "leqq": "≦", "geqq": "≧", "times": "×", "cdot": "・", "cdots": "…",
+       "ldots": "…", "int": "∫", "infty": "∞", "to": "→", "pm": "±", "mp": "∓", "neq": "≠", "perp": "⊥", "displaystyle": "", "sin": "sin ", "cos": "cos ", "tan": "tan ", "log": "log ", "Delta": "Δ", "quad": " ", "left": "", "right": "", "lvert": "|", "rvert": "|", "parallel": "∥", "triangle": "△", "angle": "∠"}
+
+def plain_math(t):
+    """見出しの数式を，地図や一覧で読めるふつうの文字にする"""
+    def conv(s):
+        for a, b in UNI[1:]:
+            s = re.sub(a, b, s)
+        for _ in range(4):
+            s = re.sub(r"\\(?:overrightarrow|vec)\s*(?:\{([^{}]*)\}|(\w))", lambda m: m.group(1) or m.group(2), s)
+            s = re.sub(r"\\overline\s*(?:\{([^{}]*)\}|(\w))", lambda m: (m.group(1) or m.group(2)) + "の共役", s)
+            s = re.sub(r"\\sqrt\s*(?:\{([^{}]*)\}|(\w))", lambda m: "√" + (m.group(2) or (m.group(1) if len(m.group(1)) < 2 else "(" + m.group(1) + ")")), s)
+            s = re.sub(r"\\[dt]?frac\s*(\{[^{}]*\}|\\?\w)\s*(\{[^{}]*\}|\\[a-z]+|\w)", lambda m: "/".join(
+                (lambda z: z if re.fullmatch(r"\\?\w+", z) or re.fullmatch(r"\d*[a-z]?", z) else "(" + z + ")")(g.strip("{}")) for g in m.groups()), s)
+            s = re.sub(r"\^\s*(?:\{([^{}]*)\}|(\\[a-z]+|.))", lambda m: (lambda z: z.translate(SUP) if all(ord(c) in SUP for c in z) else "^(" + z + ")" if len(z) > 1 else "^" + z)(m.group(1) or m.group(2)), s)
+            s = re.sub(r"_\s*(?:\{([^{}]*)\}|(.))", lambda m: (m.group(1) or m.group(2)).translate(SUB), s)
+        s = re.sub(r"\\([A-Za-z]+)\s?", lambda m: SYM.get(m.group(1), m.group(1)), s)
+        s = re.sub(r"\\[ ,;!]", "", s).replace("\\{", "{").replace("\\}", "}")
+        return re.sub(r"[{}]", "", s).replace("-", "−").replace("'", "′")
+    t = html.unescape(re.sub(r"<[^>]+>", "", t))
+    return re.sub(r"\s+", " ", re.sub(r"\$([^$]*)\$", lambda m: conv(m.group(1)), t)).strip()
+
+def joseki_polish(props):
+    """入試定石：短い見出し・使う場面の一言（tools/joseki.json）・図を付け，制作用のメモを消す"""
+    try:
+        conf = json.load(open(os.path.join(os.path.dirname(FIGMAP_PATH), "joseki.json")))
+    except Exception:
+        conf = {}
+    page = {}
+    for p in props:
+        if p["k"] != "入試定石":
+            continue
+        c = conf.get(p["n"], {})
+        if c.get("cue"):
+            p["cue"] = c["cue"]
+        f = os.path.join(OUT, "p", p["id"] + ".json")
+        try:
+            d = json.load(open(f))
+            h = re.sub(r"[^。<>]*(?:python|sympy)[^。<>]*(?:。|(?=</p>))", "", d["html"], flags=re.I)
+            h = re.sub(r"<p>\s*(?:（検算）)?\s*</p>\n?", "", h)
+            if h != d["html"]:
+                d["html"] = h
+                json.dump(d, open(f, "w"), ensure_ascii=False)
+        except Exception:
+            pass
+        if not p.get("ref"):
+            continue
+        rid, anchor = p["ref"]
+        rf = os.path.join(OUT, "book", "s", rid + ".json")
+        d = page.get(rid) or page.setdefault(rid, json.load(open(rf)))
+        h = d.get("html", "")
+        i = h.find('id="' + anchor + '"')
+        if i < 0:
+            continue
+        e = h.find("</h3>", i) + 5
+        p["short"] = c.get("short") or plain_math(re.sub(r"^入試定石[\d.a-z]+[\s　]*", "", re.sub(r"<[^>]+>", "", h[h.find(">", i) + 1:e - 5])))
+        j = min([k for k in (h.find("<h3", e), h.find("<h2", e), len(h)) if k > 0])
+        s = re.sub(r'<p class="cue">.*?</p>\n?|<figure class="jf">.*?</figure>\n?', "", h[e:j], flags=re.S)
+        if c.get("cue"):
+            s = '\n<p class="cue"><b>こんなとき</b>%s</p>\n' % html.escape(c["cue"]) + s.lstrip("\n")
+        if c.get("fig"):
+            fg = '<figure class="jf"><img src="figs/ref/%s.svg" alt="" loading="lazy"><figcaption>%s</figcaption></figure>\n' % (c["fig"], html.escape(c["cap"]))
+            k = s.find("<b>使う場面</b>")
+            k = s.rfind("<div", 0, k) if k > 0 else -1
+            s = s[:k] + fg + s[k:] if k > 0 else s + fg
+        d["html"] = h[:e] + s + h[j:]
+    for rid, d in page.items():
+        json.dump(d, open(os.path.join(OUT, "book", "s", rid + ".json"), "w"), ensure_ascii=False)
+
 def main():
     if not TOKEN:
         sys.exit("NOTION_TOKEN がありません")
@@ -838,6 +910,7 @@ def main():
         p.pop("order", None)
         p.pop("_ch", None)
         p.pop("edited", None)
+    joseki_polish(props)
     json.dump(props, open(os.path.join(OUT, "props.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(toc, open(os.path.join(OUT, "book", "toc.json"), "w"), ensure_ascii=False, indent=1)
     miss = [p for p in props if p["k"] != "入試定石" and not p["at"]]

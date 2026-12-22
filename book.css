@@ -256,3 +256,10 @@ li[data-v="x"] button[data-r="x"]{background:var(--batsu);color:#fff;border-colo
 .kt-top b{white-space:nowrap;font-size:15px}
 #kt h2{border-bottom:0;padding-bottom:0}
 .nxj{margin:14px 0}.nxj ul{margin:4px 0 0}
+
+/* 入試定石：使う場面の一言と図 */
+.cue{font-family:var(--sans);font-size:16px;line-height:1.7;margin:10px 0 18px}
+.cue b{display:block;font-size:13px;color:var(--ink2);font-weight:600}
+.jf{margin:20px 0;text-align:center}.jf img{max-width:100%;height:auto;background:#fff}.jf figcaption{font-family:var(--sans);font-size:14px;color:var(--ink2);margin-top:6px;line-height:1.6}
+.more{margin:22px 0}.more>summary{cursor:pointer;font-family:var(--sans);font-size:15px;color:#2b5c94}.moreb{margin:12px 0}
+.v2 .prop .jt{display:inline-block;margin-top:4px;font-size:20px}
