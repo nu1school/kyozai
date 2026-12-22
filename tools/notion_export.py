@@ -26,7 +26,8 @@ SKIP_PARA = re.compile(r"参考にした教科書|^↑")
 SKIP_TOGGLE = re.compile(r"この節の問題|章末問題と使う命題|教科書の問題|^\s*TeX\s*$")
 # 問題集から引いた問題に合言葉をかけるか。False なら問題集名だけ消して誰でも読める形で出す
 LOCK = False
-VERSION = "7" if not LOCK else ("5p" if os.environ.get("CLASS_PASSWORD") else 5)
+VERSION = "6" if not LOCK else ("5p" if os.environ.get("CLASS_PASSWORD") else 5)
+REFV = "r2"   # 参考書のページだけを読み直すときに変える
 # 市販の問題集から引いた問題：誰でも見られる版からは外し、合言葉つきの版にだけ入れる
 COPIED = re.compile(r"Focus\s*Gold|フォーカスゴールド|ＦＧ")
 FG_OPEN, FG_CLOSE = "<!--FG-->", "<!--/FG-->"
@@ -591,7 +592,7 @@ def export_problems(props, by_key, pages):
                 if not p:
                     miss.append("%s %s" % (it["n"], "".join(key)))
                     continue
-                per.setdefault(p["id"], []).append({"id": pid[-8:] + "-" + it["n"], "adv": it["adv"] or (p["k"] != "入試定石" and it["n"] in rmadv.get(pid[-8:], [])), "q": polish(it["q"]), "a": polish(it["a"])})
+                per.setdefault(p["id"], []).append({"id": pid[-8:] + "-" + it["n"], "adv": p["k"] != "入試定石" and it["n"] in rmadv.get(pid[-8:], []), "q": polish(it["q"]), "a": polish(it["a"])})
     level_fix(per, props)
     for f in os.listdir(os.path.join(qdir, "src")):
         if f not in keep_src:
@@ -735,7 +736,7 @@ def main():
                 old = json.load(open(path))
             except Exception:
                 old = None
-            if old and old.get("edited") == c["edited"] and old.get("v") == VERSION and not FULL:
+            if old and old.get("edited") == c["edited"] and old.get("v") == VERSION + REFV and not FULL:
                 for k, a in old.get("refs", {}).items():
                     ref_of.setdefault(k, [c["id"], a])
                 continue
@@ -745,7 +746,7 @@ def main():
                 download(name, url)
             for k, a in ctx.refs.items():
                 ref_of.setdefault(k, [c["id"], a])
-            json.dump(pack({"v": VERSION, "id": c["id"], "title": c["title"], "subj": s["title"], "chapter": "入試定石の参考書",
+            json.dump(pack({"v": VERSION + REFV, "id": c["id"], "title": c["title"], "subj": s["title"], "chapter": "入試定石の参考書",
                        "edited": c["edited"], "props": [], "refs": ctx.refs}, body),
                       open(path, "w"), ensure_ascii=False)
             n_new += 1
