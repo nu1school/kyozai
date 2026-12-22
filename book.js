@@ -118,10 +118,12 @@ function shell(tab,html){
 function msg(t){shell('',`<p class="bk-msg">${t}</p>`)}
 
 // ---- 確認テスト ----
-const ktP=p=>({id:p.id,key:p.subj+p.n,na:p.nqa||0,...label(p)});
-const ktHas=p=>!!window.KTest&&p.k!=='入試定石'&&KTest.has(p.subj+p.n);
+const ktP=p=>({id:p.id,key:p.subj+p.n,na:p.nqa||0,j:p.k==='入試定石',...label(p)});
+const ktHas=p=>!!window.KTest&&(p.k==='入試定石'?!!(p.ex||p.nq||p.ref):KTest.has(p.subj+p.n));
+// テストの一覧を置くページ（教科書の節，入試定石は参考書の章）
+const ktAt=p=>p.at||(p.ref?p.ref[0]:null);
 // 節にある命題（教科書に出てくる順）
-const ktSec=id=>((secs[id]&&secs[id].props)||[]).map(x=>byId[x.id||x]).filter(p=>p&&ktHas(p));
+const ktSec=id=>(secs[id]&&secs[id].subj&&secs[id].subj.ref?props.filter(p=>p.k==='入試定石'&&p.ref&&p.ref[0]===id):(secs[id]&&secs[id].props)||[]).map(x=>byId[x.id||x]).filter(p=>p&&ktHas(p));
 const ktDone=p=>ktHas(p)?KTest.done({id:p.id,key:p.subj+p.n}):null;
 const ktLink=id=>{const ps=ktSec(id);if(!ps.length)return '';const o=ps.filter(p=>marks[p.id]==='o').length;return `<a class="kt-i" href="#/c/${id}">確認テスト${o?` ○${o}/${ps.length}`:''}</a>`};
 // 命題の例題と類題を，1問ずつの形にする（解答のないものは出さない）
@@ -129,18 +131,39 @@ async function ktLoad(id){
   const p=byId[id],out=[];let h='';try{h=await body(pcache[id]||(pcache[id]=await getJSON('data/p/'+id+'.json')))}catch(e){}
   const t=document.createElement('div');t.innerHTML=h;
   [...t.querySelectorAll('.ex')].forEach((x,i)=>{const d=x.querySelector('details');if(!d)return;d.remove();const s=d.querySelector('summary');if(s)s.remove();const b=x.querySelector('b');if(b&&/^例題\d*$/.test(b.textContent.trim())){const n=b.nextSibling;b.remove();if(n&&n.nodeType===3)n.data=n.data.replace(/^[\s　]+/,'')}out.push({key:(i?'e'+i+':':'e:')+id,name:'例題'+(i?i+1:''),q:x.innerHTML,a:d.innerHTML,html:true})});
+  // 入試定石は，参考書の例題と類題を先に出す
+  if(p.k==='入試定石'&&p.ref){try{
+    const r=document.createElement('div');r.innerHTML=await body(await getJSON('data/book/s/'+p.ref[0]+'.json'));
+    const tx=e=>e.textContent.replace(/[\s　]/g,''),was=out.splice(0),h=r.querySelector('#'+CSS.escape(p.ref[1]));
+    const cut=x=>{const b=x.querySelector('b');if(b&&/^(例題|類題)[\d.]*$/.test(b.textContent.trim())){const n=b.nextSibling;b.remove();if(n&&n.nodeType===3)n.data=n.data.replace(/^[\s　]+/,'')}return x.innerHTML};
+    for(let n=h&&h.nextElementSibling;n&&!/^H[23]$/.test(n.tagName);n=n.nextElementSibling){
+      const b=n.querySelector('b'),t=b?b.textContent.trim():'';
+      if(/^例題/.test(t)){
+        const a=document.createElement('div'),s=[...n.children].find(e=>tx(e)==='解答'),d=n.querySelector('details');
+        if(d){d.remove();const u=d.querySelector('summary');if(u)u.remove();a.append(...d.childNodes)}
+        else if(s){while(s.nextSibling)a.append(s.nextSibling);s.remove()}
+        if(a.childNodes.length)out.push({key:'e:'+id,name:'例題',q:cut(n),a:a.innerHTML,html:true});
+      }else if(/^類題/.test(t)){
+        const d=n.querySelector('details');if(!d)continue;d.remove();const u=d.querySelector('summary');if(u)u.remove();
+        out.push({key:'r:'+id,name:'類題',q:cut(n),a:d.innerHTML,html:true});
+      }
+    }
+    // 命題のページの例題が，参考書の例題の数値ちがいなら出さない
+    const k=q=>{const e=document.createElement('div');e.innerHTML=q;return tx(e).replace(/[\d−+-]/g,'').slice(0,40)},have=out.map(x=>k(x.q));
+    was.forEach((x,i)=>{if(!have.includes(k(x.q)))out.push({...x,key:'f'+i+':'+id})});
+  }catch(e){}}
   (await getQ(id)).forEach((x,i)=>{if(x.a&&x.id)out.push({key:'q:'+x.id,name:'類題',adv:!!x.adv,q:x.q,a:x.a,html:true})});
   return out;
 }
 function viewTest(id,adv){
   map.on=false;cur='';
-  const p=byId[id],i=secs[p?p.at:id],ctx={load:ktLoad,typeset,tidy:wideMath,get:x=>marks[x],mark(x,v){if(marks[x]!==v){marks[x]=v;saveMarks()}}};
+  const p=byId[id],i=secs[p?ktAt(p):id],ctx={load:ktLoad,typeset,tidy:wideMath,get:x=>marks[x],mark(x,v){if(marks[x]!==v){marks[x]=v;saveMarks()}}};
   const page=(crumb,h)=>shell('t',`<div class="bk-one"><article class="sheet"><div class="crumb">${crumb}</div><h1>${h}</h1><div id="kt"></div></article></div>`);
   if(p){
     if(!ktHas(p))return msg('この命題の確認テストはありません。類題で確かめてください。');
     if(adv&&!p.nqa)return msg('この命題には発展類題がありません。');ctx.adv=adv;
-    const l=label(p),ps=i?ktSec(p.at):[],n=ps.findIndex(x=>x.id===p.id),nx=[...ps.slice(n+1),...ps.slice(0,Math.max(n,0))].find(x=>x.id!==p.id&&(adv?x.nqa:marks[x.id]!=='o'));
-    page(`<a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${i?` › <a href="#/c/${p.at}">${esc(i.title)}の確認テスト</a>`:''}`,`${adv?'発展の':''}確認テスト <span style="display:inline-block">${esc(l.b)}</span><br><small>${esc(l.t)}</small>`);
+    const l=label(p),ps=i?ktSec(ktAt(p)):[],n=ps.findIndex(x=>x.id===p.id),nx=[...ps.slice(n+1),...ps.slice(0,Math.max(n,0))].find(x=>x.id!==p.id&&(adv?x.nqa:marks[x.id]!=='o'));
+    page(`<a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${i?` › <a href="#/c/${ktAt(p)}">${esc(i.title)}の確認テスト</a>`:''}`,`${adv?'発展の':''}確認テスト <span style="display:inline-block">${esc(l.b)}</span><br><small>${esc(l.t)}</small>`);
     if(nx)ctx.next={id:nx.id,...label(nx)};
     ctx.foot=`<div class="bk-links">${adv?`<a href="#/c/${p.id}">確認テスト</a>`:p.nqa?`<a href="#/c/${p.id}/a">発展の確認テスト</a>`:''}<a href="#/q/${p.id}">解説を見る</a><a href="#/m/${p.id}">マップで見る</a></div>`;
     KTest.prop($('kt'),ktP(p),ctx);
@@ -224,7 +247,7 @@ async function viewSection(id,focus){
     const markHead=(h,p)=>{
       if(!h||!p||h.querySelector('.mk'))return;
       h.classList.add('jh');
-      h.insertAdjacentHTML('beforeend',`<span class="jh-r"><a class="tomap" href="#/q/${p.id}">命題</a><a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}</span>`);
+      h.insertAdjacentHTML('beforeend',`<span class="jh-r">${ktHas(p)?`<a class="tomap" href="#/c/${p.id}">確認テスト</a>`:''}<a class="tomap" href="#/q/${p.id}">命題</a><a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}</span>`);
     };
     Object.entries(d.refs||{}).forEach(([pid,anchor])=>markHead(document.getElementById(anchor),byId[pid]));
     // 章の初めの表（番号と命題DBの対応）から，残りの見出しにも付ける

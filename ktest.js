@@ -259,7 +259,7 @@ async function prop(el,p,ctx,fresh){
 }
 // 節：命題の一覧と，まぜたテスト。ps は [{id,key,b,t}]
 function section(el,ps,ctx){
-  ps=ps.filter(p=>has(p.key));
+  ps=ps.filter(p=>p.j||has(p.key));
   const row=p=>{const d=done(p),m=ctx.get(p.id);return `<li><a href="#/c/${p.id}"><i data-v="${m||''}">${S[m]||''}</i><span><b>${esc(p.b)}</b>${esc(p.t)}</span><em>${d?`${d[0]}/${d[1]}`:''}</em></a></li>`};
   const home=()=>section(el,ps,ctx),at=id=>ps.find(p=>p.id===id);
   // 20問。△×がついた問題とまだの問題を先に選ぶ
