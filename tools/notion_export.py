@@ -468,6 +468,36 @@ def polish(h):
     h = re.sub(r"[　 \u00a0]{3,}(?=[(（]\d+[)）])", "<br>", h)   # 空白を並べて横に置いた小問は改行する
     return h.replace("**", "")
 
+LEVEL = {"数学Ⅰ": 1, "数学A": 1, "数学Ⅱ": 2, "数学B": 2, "数学C": 3, "数学Ⅲ": 4}
+
+def level_fix(per, props):
+    """先の科目を使う問題は，その科目の命題だけに置く（数学Ⅰの類題に2倍角の問題が出ないようにする）。
+    例外は tools/q_level.json：keep＝前の科目にも残す，move＝割り当てを移す"""
+    try:
+        conf = json.load(open(os.path.join(os.path.dirname(FIGMAP_PATH), "q_level.json")))
+    except Exception:
+        conf = {}
+    lv = {p["id"]: LEVEL.get(p["subj"], 1) for p in props}
+    at = {(p["subj"], p["n"]): p["id"] for p in props if p["k"] != "入試定石"}
+    for q, key in conf.get("move", {}).items():
+        it = next((i for v in per.values() for i in v if i["id"] == q), None)
+        if it and tuple(key) in at:
+            for k in per:
+                per[k] = [i for i in per[k] if i["id"] != q]
+            per.setdefault(at[tuple(key)], []).append(it)
+    top, keep, n = {}, set(conf.get("keep", [])), 0
+    for k, v in per.items():
+        for i in v:
+            top[i["id"]] = max(top.get(i["id"], 0), lv[k])
+    for k in list(per):
+        w = [i for i in per[k] if i["id"] in keep or lv[k] == top[i["id"]]]
+        n += len(per[k]) - len(w)
+        if w:
+            per[k] = w
+        else:
+            del per[k]
+    print("先の科目を使うので外した類題: %d" % n)
+
 def export_problems(props, by_key, pages):
     """公開にチェックした問題を，命題ごとの類題として data/q/<命題id>.json に書き出す"""
     qdir = os.path.join(OUT, "q")
@@ -497,6 +527,10 @@ def export_problems(props, by_key, pages):
         figmap = json.load(open(FIGMAP_PATH))
     except Exception:
         figmap = {}
+    try:  # 発展の扱いにする練磨の問題 {ページidの末尾8字: [番号]}
+        rmadv = json.load(open(os.path.join(os.path.dirname(FIGMAP_PATH), "rm_adv.json")))
+    except Exception:
+        rmadv = {}
     per, keep_src, miss = {}, set(), []
     for row in rows:
         pid = nid(row["id"])
@@ -523,7 +557,8 @@ def export_problems(props, by_key, pages):
                 if not p:
                     miss.append("%s %s" % (it["n"], "".join(key)))
                     continue
-                per.setdefault(p["id"], []).append({"id": pid[-8:] + "-" + it["n"], "adv": it["adv"], "q": polish(it["q"]), "a": polish(it["a"])})
+                per.setdefault(p["id"], []).append({"id": pid[-8:] + "-" + it["n"], "adv": it["adv"] or (p["k"] != "入試定石" and it["n"] in rmadv.get(pid[-8:], [])), "q": polish(it["q"]), "a": polish(it["a"])})
+    level_fix(per, props)
     for f in os.listdir(os.path.join(qdir, "src")):
         if f not in keep_src:
             os.remove(os.path.join(qdir, "src", f))
@@ -534,6 +569,7 @@ def export_problems(props, by_key, pages):
         json.dump({"items": v}, open(os.path.join(qdir, k + ".json"), "w"), ensure_ascii=False)
     for p in props:
         p["nq"] = len(per.get(p["id"], []))
+        p["nqa"] = sum(1 for q in per.get(p["id"], []) if q["adv"])
     print("類題: %d件の問題ページから %d命題に書き出し" % (len(rows), len(per)))
     for m in miss[:20]:
         print("  命題が見つからない:", m)

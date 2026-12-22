@@ -118,7 +118,7 @@ function shell(tab,html){
 function msg(t){shell('',`<p class="bk-msg">${t}</p>`)}
 
 // ---- 確認テスト ----
-const ktP=p=>({id:p.id,key:p.subj+p.n,...label(p)});
+const ktP=p=>({id:p.id,key:p.subj+p.n,na:p.nqa||0,...label(p)});
 const ktHas=p=>!!window.KTest&&p.k!=='入試定石'&&KTest.has(p.subj+p.n);
 // 節にある命題（教科書に出てくる順）
 const ktSec=id=>((secs[id]&&secs[id].props)||[]).map(x=>byId[x.id||x]).filter(p=>p&&ktHas(p));
@@ -129,19 +129,20 @@ async function ktLoad(id){
   const p=byId[id],out=[];let h='';try{h=await body(pcache[id]||(pcache[id]=await getJSON('data/p/'+id+'.json')))}catch(e){}
   const t=document.createElement('div');t.innerHTML=h;
   [...t.querySelectorAll('.ex')].forEach((x,i)=>{const d=x.querySelector('details');if(!d)return;d.remove();const s=d.querySelector('summary');if(s)s.remove();const b=x.querySelector('b');if(b&&/^例題\d*$/.test(b.textContent.trim())){const n=b.nextSibling;b.remove();if(n&&n.nodeType===3)n.data=n.data.replace(/^[\s　]+/,'')}out.push({key:(i?'e'+i+':':'e:')+id,name:'例題'+(i?i+1:''),q:x.innerHTML,a:d.innerHTML,html:true})});
-  (await getQ(id)).forEach((x,i)=>{if(x.a&&x.id)out.push({key:'q:'+x.id,name:'類題'+(i+1),adv:!!x.adv,q:x.q,a:x.a,html:true})});
+  (await getQ(id)).forEach((x,i)=>{if(x.a&&x.id)out.push({key:'q:'+x.id,name:'類題',adv:!!x.adv,q:x.q,a:x.a,html:true})});
   return out;
 }
-function viewTest(id){
+function viewTest(id,adv){
   map.on=false;cur='';
   const p=byId[id],i=secs[p?p.at:id],ctx={load:ktLoad,typeset,tidy:wideMath,get:x=>marks[x],mark(x,v){if(marks[x]!==v){marks[x]=v;saveMarks()}}};
   const page=(crumb,h)=>shell('t',`<div class="bk-one"><article class="sheet"><div class="crumb">${crumb}</div><h1>${h}</h1><div id="kt"></div></article></div>`);
   if(p){
     if(!ktHas(p))return msg('この命題の確認テストはありません。類題で確かめてください。');
-    const l=label(p),ps=i?ktSec(p.at):[],n=ps.findIndex(x=>x.id===p.id),nx=[...ps.slice(n+1),...ps.slice(0,Math.max(n,0))].find(x=>marks[x.id]!=='o'&&x.id!==p.id);
-    page(`<a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${i?` › <a href="#/c/${p.at}">${esc(i.title)}の確認テスト</a>`:''}`,`確認テスト　${esc(l.b)}<br><small>${esc(l.t)}</small>`);
+    if(adv&&!p.nqa)return msg('この命題には発展類題がありません。');ctx.adv=adv;
+    const l=label(p),ps=i?ktSec(p.at):[],n=ps.findIndex(x=>x.id===p.id),nx=[...ps.slice(n+1),...ps.slice(0,Math.max(n,0))].find(x=>x.id!==p.id&&(adv?x.nqa:marks[x.id]!=='o'));
+    page(`<a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${i?` › <a href="#/c/${p.at}">${esc(i.title)}の確認テスト</a>`:''}`,`${adv?'発展の':''}確認テスト　${esc(l.b)}<br><small>${esc(l.t)}</small>`);
     if(nx)ctx.next={id:nx.id,...label(nx)};
-    ctx.foot=`<div class="bk-links"><a href="#/q/${p.id}">解説を見る</a><a href="#/m/${p.id}">マップで見る</a></div>`;
+    ctx.foot=`<div class="bk-links">${adv?`<a href="#/c/${p.id}">確認テスト</a>`:p.nqa?`<a href="#/c/${p.id}/a">発展の確認テスト</a>`:''}<a href="#/q/${p.id}">解説を見る</a><a href="#/m/${p.id}">マップで見る</a></div>`;
     KTest.prop($('kt'),ktP(p),ctx);
   }else{
     const ps=ktSec(id);if(!ps.length)return msg('この節の確認テストはまだありません。');
@@ -256,8 +257,9 @@ function qCount(items){
   return `○${c.o}　△${c.t}　×${c.x}`;
 }
 function qHTML(items,open){
-  if(!items.length)return '';
-  return `<details class="qbox" id="ruidai"${open?' open':''}><summary>類題 ${items.length}問<span class="qcnt">${qCount(items)}</span></summary>`+items.map((it,i)=>`<div class="ex qx"><p class="qn"><b>類題${i+1}</b>${it.adv?'<span class="qadv">発展</span>':''}${it.id?mkBtns('q:'+it.id):''}</p>${it.q}${it.a?`<details><summary>解答を見る</summary>${it.a}</details>`:''}</div>`).join('')+`</details>`;
+  const box=(L,t,id,op)=>L.length?`<details class="qbox" id="${id}"${op?' open':''}><summary>${t} ${L.length}問<span class="qcnt">${qCount(L)}</span></summary>`+L.map((it,i)=>`<div class="ex qx"><p class="qn"><b>${t}${i+1}</b>${it.id?mkBtns('q:'+it.id):''}</p>${it.q}${it.a?`<details><summary>解答を見る</summary>${it.a}</details>`:''}</div>`).join('')+`</details>`:'';
+  const A=items.filter(x=>x.adv),B=items.filter(x=>!x.adv);
+  return box(B,'類題','ruidai',open)+box(A,'発展類題',B.length?'hatten':'ruidai',open&&!B.length);
 }
 function decorate(el,onPropPage){
   el.querySelectorAll('.prop[data-p]').forEach(box=>{
@@ -288,7 +290,7 @@ async function viewProp(id,openQ){
   sheet.innerHTML=lockBar(d)+`<div class="crumb"><a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${p.adv?'・発展':''}</div>
     ${html||`<div class="prop" data-p="${p.id}"><p class="ph"><b>${esc(l.b)}　${esc(l.t)}</b></p></div>`}
     ${p.scene?`<h3>使う場面</h3><p>${esc(p.scene)}</p>`:''}
-    <div class="bk-links">${ktHas(p)?`<a href="#/c/${p.id}">確認テスト</a>`:''}${p.at?`<a href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a href="#/r/${p.id}">参考書で読む</a>`:''}<a href="#/m/${p.id}">マップで見る</a></div>
+    <div class="bk-links">${ktHas(p)?`<a href="#/c/${p.id}">確認テスト</a>${p.nqa?`<a href="#/c/${p.id}/a">発展の確認テスト</a>`:''}`:''}${p.at?`<a href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a href="#/r/${p.id}">参考書で読む</a>`:''}<a href="#/m/${p.id}">マップで見る</a></div>
     <h3>この命題が使っているもの</h3><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
     <h3>この命題を使うもの</h3><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>`;
   const qs=await getQ(p.id);
@@ -404,7 +406,7 @@ function mapSide(){
   if(!p){el.innerHTML='<h3>命題をえらぶ</h3><p class="hint">枠を押すと，その命題が使っているもの（青い線）と，その命題を使うもの（黄色い線）が光ります。「確認テスト」を解くと，結果が○△×になって枠の色に出ます。×や△の命題があると，まだ○でない前提の命題が黄色い枠になり，どこから見直せばよいかが分かります。</p>';return}
   const l=label(p),weak=[...ancestors(p.id)].filter(a=>marks[a]!=='o');
   const li=id=>{const q=byId[id];if(!q)return '';const L=label(q);return `<li><a data-go="${q.id}">${q.subj!==p.subj?esc(short(q.subj))+' ':''}${esc(L.b)} ${esc(L.t)}</a>${marks[q.id]?' '+SYM[marks[q.id]]:''}</li>`};
-  el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${ktHas(p)?(k=>`<a class="go kt" href="#/c/${p.id}">確認テスト${k?`<span>○${k[0]}/${k[1]}</span>`:''}</a>`)(ktDone(p)):''}${mkBtns(p.id)}
+  el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${ktHas(p)?(k=>`<a class="go kt" href="#/c/${p.id}">確認テスト${k?`<span>○${k[0]}/${k[1]}</span>`:''}</a>`)(ktDone(p)):''}${ktHas(p)&&p.nqa?(k=>`<a class="go kt" href="#/c/${p.id}/a">発展の確認テスト<span>${k?`○${k[0]}/${k[1]}`:p.nqa+'問'}</span></a>`)(KTest.done({id:p.id},true)):''}${mkBtns(p.id)}
    ${p.scene?`<div class="kind">使う場面</div><div class="scene">${esc(p.scene)}</div>`:''}
    <a class="go" href="#/q/${p.id}">${p.ex||p.nq?'解説と例題を見る':'解説を見る'}</a>${p.at?`<a class="go" href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a class="go" href="#/r/${p.id}">参考書で読む</a>`:''}
    <div class="kind">この命題が使っているもの</div><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
@@ -458,7 +460,7 @@ async function route(h){
   if(!toc){msg('読み込み中…');try{await load()}catch(e){msg('教科書のデータを読み込めませんでした。通信できる場所で開き直してください。');return}}
   const [,kind,id,sub]=h.match(/^#\/(t|m|p|r|q|c)\/?([^/]*)\/?([^/]*)/)||[];
   if(kind==='q')return viewProp(id,sub==='r');
-  if(kind==='c')return viewTest(id);
+  if(kind==='c')return viewTest(id,sub==='a');
   if(kind==='r'){const p=byId[id];if(p&&p.ref)return viewSection(p.ref[0],p.ref[1]);return msg('参考書にまだ載っていません。')}
   if(kind==='t')return id?viewSection(id):viewIndex();
   if(kind==='m')return viewMap(id);

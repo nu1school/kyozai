@@ -204,13 +204,15 @@ function items(key){
 // st[命題id]={k:{短い問題の名前:'o'|'t'|'x'}, p:[○の数,全部の数]}。例題・類題は ctx.get / ctx.mark（e:命題id，q:類題id）で類題のページと共通
 const KEY='kyozai-ktest4';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const done=p=>(st[p.id]&&st[p.id].p)||null;
-const all=async(p,ctx)=>[...await ctx.load(p.id),...items(p.key)].map(x=>({...x,id:p.id}));
+const done=(p,adv)=>(st[p.id]&&st[p.id][adv?'a':'p'])||null;
+function judgeAdv(p,L,ctx){(st[p.id]=st[p.id]||{}).a=[L.filter(x=>val(x,ctx)==='o').length,L.length];save()}
+// 発展類題は別のテストにする（adv=true）
+const all=async(p,ctx,adv)=>{const L=await ctx.load(p.id);return (adv?L.filter(x=>x.adv):[...L.filter(x=>!x.adv),...items(p.key)]).map(x=>({...x,id:p.id}))};
 const val=(x,ctx)=>x.html?ctx.get(x.key):((st[x.id]||{}).k||{})[x.k];
 function put(x,v,ctx){if(x.html)return ctx.mark(x.key,v);const s=st[x.id]=st[x.id]||{};(s.k=s.k||{})[x.k]=v;save()}
-// 発展を除いて全部○なら○。例題が×なら×。ほかは，できた割合が半分以上で△，半分未満で×
+// 全部○なら○（発展は入れない）。例題が×なら×。ほかは，できた割合が半分以上で△，半分未満で×
 function judge(p,L,ctx){
-  const v=L.filter(x=>!x.adv).map(x=>({o:1,t:.5,x:0})[val(x,ctx)]),d=v.filter(x=>x!=null),o=v.filter(x=>x===1).length;
+  const v=L.map(x=>({o:1,t:.5,x:0})[val(x,ctx)]),d=v.filter(x=>x!=null),o=v.filter(x=>x===1).length;
   (st[p.id]=st[p.id]||{}).p=[o,v.length];save();
   const m=ctx.get('e:'+p.id)==='x'?'x':o===v.length?'o':d.some(x=>x<1)?(d.reduce((a,b)=>a+b,0)*2>=d.length?'t':'x'):null;
   if(m)ctx.mark(p.id,m);return m;
@@ -224,7 +226,7 @@ const S={o:'○',t:'△',x:'×'};
 function sheet(el,o,ctx){
   const its=o.items,res=its.map(x=>o.resume&&val(x,ctx)||null),Q=x=>x.html?x.q:tx(x.q),A=x=>x.html?x.a:tx(x.a);
   el.innerHTML=`<div class="kt-top">${o.back?'<button type="button" class="kt-back">もどる</button>':''}<b>${esc(o.name||'')}</b><button type="button" class="kt-only" aria-pressed="false" hidden>○をかくす</button><span class="kt-s"></span></div>
-  <ol class="kt-l">${its.map((x,i)=>`<li data-i="${i}"${res[i]?` data-v="${res[i]}"`:''}${x.html?' class="pb"':''}><div class="kq">${x.adv?'<span class="qadv">発展</span>':''}${Q(x)}</div><button type="button" class="ka-b">答え</button><div class="ka" hidden><div>${A(x)}</div><div class="kr">${['o','t','x'].map(v=>`<button type="button" data-r="${v}" aria-label="${S[v]}">${S[v]}</button>`).join('')}${o.one?'':`<a href="#/q/${x.id}">命題を見る</a>`}</div></div></li>`).join('')}</ol>
+  <ol class="kt-l">${its.map((x,i)=>`<li data-i="${i}"${res[i]?` data-v="${res[i]}"`:''}${x.html?' class="pb"':''}><div class="kq">${Q(x)}</div><button type="button" class="ka-b">答え</button><div class="ka" hidden><div>${A(x)}</div><div class="kr">${['o','t','x'].map(v=>`<button type="button" data-r="${v}" aria-label="${S[v]}">${S[v]}</button>`).join('')}${o.one?'':`<a href="#/q/${x.id}">命題を見る</a>`}</div></div></li>`).join('')}</ol>
   <div class="kt-end"></div>${o.foot||''}<div class="kt-g kt-pr"><button type="button" class="kt-b" data-p="1"><b>印刷する</b><span>問題と答え</span></button></div>
   <div class="kt-ans"><h2>答え</h2><ol>${its.map(x=>`<li>${A(x)}</li>`).join('')}</ol></div>`;
   ctx.typeset(el);if(ctx.tidy)ctx.tidy(el);scrollTo(0,0);
@@ -233,7 +235,7 @@ function sheet(el,o,ctx){
     const c=v=>res.filter(x=>x===v).length,y=c('o'),d=res.filter(Boolean).length,e=el.querySelector('.kt-end'),ok=y===its.length;
     el.querySelector('.kt-s').textContent=`${d}/${its.length}`;only.hidden=!y||ok;
     const more=o.end&&(!first||d)?o.end(res,its):{};if(d<its.length){e.innerHTML='';return}
-    e.innerHTML=`<p class="kt-r">${ok?'すべて○でした。':`○${y}　△${c('t')}　×${c('x')}`}</p>${more.top||''}<div class="kt-g">${more.next||''}${ok?'':`<button type="button" class="kt-b bad" data-x="1"><b>△×を解き直す</b><span>${its.length-y}問</span></button>`}<button type="button" class="kt-b" data-n="1"><b>${o.renew?'もう1回':'全部もう一度'}</b><span>${o.renew||'数字を変えて'}</span></button></div>`;
+    e.innerHTML=`<p class="kt-r">${ok?'すべて○でした。':`○${y}　△${c('t')}　×${c('x')}`}</p>${more.top||''}<div class="kt-g">${more.next||''}${ok?'':`<button type="button" class="kt-b bad" data-x="1"><b>△×を解き直す</b><span>${its.length-y}問</span></button>`}<button type="button" class="kt-b" data-n="1"><b>${o.renew?'もう1回':'全部もう一度'}</b><span>${o.renew||(its.some(x=>!x.html)?'数字を変えて':'はじめから')}</span></button></div>`;
   };
   end(true);
   el.onclick=e=>{
@@ -250,9 +252,9 @@ function sheet(el,o,ctx){
 // 命題1つのテスト。前回の続きから始まる。ctx.next は同じ節の次の命題 {id,b,t}
 async function prop(el,p,ctx,fresh){
   el.innerHTML='<p>読み込み中…</p>';el.onclick=null;
-  const L=await all(p,ctx);if(!el.isConnected)return;
+  const L=await all(p,ctx,ctx.adv);if(!el.isConnected)return;
   sheet(el,{items:L,one:true,resume:!fresh,foot:ctx.foot,again:()=>prop(el,p,ctx,true),
-    end(){const m=judge(p,L,ctx);
+    end(){if(ctx.adv){judgeAdv(p,L,ctx);return {next:ctx.next?`<a class="kt-b" href="#/c/${ctx.next.id}/a"><b>次の発展へ</b><span>${esc(ctx.next.b)}</span></a>`:''}}const m=judge(p,L,ctx);
       return {top:m?`<p>この命題は，マップで${S[m]}になりました。${m==='o'?'':'全部○になると，○になります。'}</p>`:'',next:m==='o'&&ctx.next?`<a class="kt-b" href="#/c/${ctx.next.id}"><b>次の命題へ</b><span>${esc(ctx.next.b)}</span></a>`:''}}},ctx);
 }
 // 節：命題の一覧と，まぜたテスト。ps は [{id,key,b,t}]
@@ -261,16 +263,18 @@ function section(el,ps,ctx){
   const row=p=>{const d=done(p),m=ctx.get(p.id);return `<li><a href="#/c/${p.id}"><i data-v="${m||''}">${S[m]||''}</i><span><b>${esc(p.b)}</b>${esc(p.t)}</span><em>${d?`${d[0]}/${d[1]}`:''}</em></a></li>`};
   const home=()=>section(el,ps,ctx),at=id=>ps.find(p=>p.id===id);
   // 20問。△×がついた問題とまだの問題を先に選ぶ
-  const mix=async(list,name)=>{
-    el.innerHTML='<p>読み込み中…</p>';const M={};await Promise.all(list.map(async p=>{M[p.id]=await all(p,ctx)}));if(!el.isConnected)return;
-    const rk=x=>({t:0,x:0,o:2}[val(x,ctx)]??1),its=any().sh(any().sh(list.flatMap(p=>M[p.id].filter(x=>!x.adv))).sort((a,b)=>rk(a)-rk(b)).slice(0,20));
-    sheet(el,{name,items:its,back:home,again:()=>mix(list,name),renew:'問題を変えて',
-      end(res,its){const ids=[...new Set(its.filter((_,i)=>res[i]).map(x=>x.id))];ids.forEach(id=>judge(at(id),M[id],ctx));return {top:`<p>解いた問題の命題です。</p><ul class="kt-p">${ids.map(id=>row(at(id))).join('')}</ul>`}}},ctx);
+  const mix=async(list,name,adv)=>{
+    el.innerHTML='<p>読み込み中…</p>';const M={};await Promise.all(list.map(async p=>{M[p.id]=await all(p,ctx,adv)}));if(!el.isConnected)return;
+    const rk=x=>({t:0,x:0,o:2}[val(x,ctx)]??1),its=any().sh(any().sh(list.flatMap(p=>M[p.id])).sort((a,b)=>rk(a)-rk(b)).slice(0,20));
+    sheet(el,{name,items:its,back:home,again:()=>mix(list,name,adv),renew:'問題を変えて',
+      end(res,its){const ids=[...new Set(its.filter((_,i)=>res[i]).map(x=>x.id))];ids.forEach(id=>(adv?judgeAdv:judge)(at(id),M[id],ctx));if(adv)return {};return {top:`<p>解いた問題の命題です。</p><ul class="kt-p">${ids.map(id=>row(at(id))).join('')}</ul>`}}},ctx);
   };
+  const A=ps.filter(p=>p.na);
   const weak=ps.filter(p=>/[tx]/.test(ctx.get(p.id)||'-'));
   el.innerHTML=`<ul class="kt-p">${ps.map(row).join('')}</ul>
-  <div class="kt-g"><button type="button" class="kt-b" data-w="all"><b>まぜて20問</b><span>この節の全部から</span></button>${weak.length?`<button type="button" class="kt-b bad" data-w="weak"><b>△と×の命題から20問</b><span>${weak.length}命題</span></button>`:''}</div>`;
-  ctx.typeset(el);el.onclick=e=>{const b=e.target.closest('button[data-w]');if(b)b.dataset.w==='all'?mix(ps,'まぜて20問'):mix(weak,'△×から20問')};
+  <div class="kt-g"><button type="button" class="kt-b" data-w="all"><b>まぜて20問</b><span>この節の全部から</span></button>${weak.length?`<button type="button" class="kt-b bad" data-w="weak"><b>△と×の命題から20問</b><span>${weak.length}命題</span></button>`:''}</div>
+  ${A.length?`<h2>発展</h2><ul class="kt-p">${A.map(p=>{const d=done(p,true);return `<li><a href="#/c/${p.id}/a"><span><b>${esc(p.b)}</b>${esc(p.t)}</span><em>${d?`○${d[0]}/${d[1]}`:p.na+'問'}</em></a></li>`}).join('')}</ul><div class="kt-g"><button type="button" class="kt-b" data-w="adv"><b>発展をまぜて</b><span>20問まで</span></button></div>`:''}`;
+  ctx.typeset(el);el.onclick=e=>{const b=e.target.closest('button[data-w]');if(b)b.dataset.w==='adv'?mix(A,'発展をまぜて',true):b.dataset.w==='all'?mix(ps,'まぜて20問'):mix(weak,'△×から20問')};
 }
 return {add,more,has,items,done,prop,section,index,h,D,drillItems,mac};
 })();

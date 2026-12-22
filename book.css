@@ -254,3 +254,4 @@ li[data-v="x"] button[data-r="x"]{background:var(--batsu);color:#fff;border-colo
 @media (max-width:860px){.mp-cols{gap:44px}}
 .kt-l .fig svg,.kt-l img{max-width:100%;height:auto}
 .kt-top b{white-space:nowrap;font-size:15px}
+#kt h2{border-bottom:0;padding-bottom:0}
