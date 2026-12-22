@@ -541,6 +541,35 @@ def export_problems(props, by_key, pages):
 def child_pages(page_id):
     return [b for b in children(page_id) if b["type"] == "child_page"]
 
+def prop_spans(h):
+    """<div class="prop" data-p="…">…</div> の範囲を，入れ子の div を数えて切り出す"""
+    out = {}
+    for m in re.finditer(r'<div class="prop" data-p="([0-9a-f]+)">', h):
+        depth = 0
+        for t in re.finditer(r"<div\b|</div>", h[m.start():]):
+            depth += 1 if t.group(0) != "</div>" else -1
+            if depth == 0:
+                out.setdefault(m.group(1), (m.start(), m.start() + t.end()))
+                break
+    return out
+
+def sync_props():
+    """教科書の側で命題の文を直しても命題ページの更新日時は変わらないので，枠の中身を教科書からそろえる"""
+    sdir, pdir, n = os.path.join(OUT, "book", "s"), os.path.join(OUT, "p"), 0
+    for f in sorted(os.listdir(sdir)):
+        h = json.load(open(os.path.join(sdir, f))).get("html", "")
+        for pid, (a, b) in prop_spans(h).items():
+            path = os.path.join(pdir, pid + ".json")
+            if not os.path.exists(path):
+                continue
+            d = json.load(open(path))
+            sp = prop_spans(d.get("html", "")).get(pid)
+            if sp and d["html"][sp[0]:sp[1]] != h[a:b]:
+                d["html"] = d["html"][:sp[0]] + h[a:b] + d["html"][sp[1]:]
+                json.dump(d, open(path, "w"), ensure_ascii=False)
+                n += 1
+    print("命題ページの枠を教科書にそろえた: %d件" % n)
+
 def main():
     if not TOKEN:
         sys.exit("NOTION_TOKEN がありません")
@@ -713,3 +742,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    sync_props()
