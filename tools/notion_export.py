@@ -474,7 +474,9 @@ def polish(h):
     h = re.sub(r"[　 \u00a0]{3,}(?=[(（]\d+[)）])", "<br>", h)   # 空白を並べて横に置いた小問は改行する
     return h.replace("**", "")
 
-LEVEL = {"数学Ⅰ": 1, "数学A": 1, "数学Ⅱ": 2, "数学B": 2, "数学C": 3, "数学Ⅲ": 4}
+LEVEL = {"数学Ⅰ": 1, "数学A": 1, "数学Ⅱ": 2, "数学B": 3, "数学C": 4, "数学Ⅲ": 5}
+
+SUM_NOTE = r"<p>（記号 $\sum$ は数学Bで習う和の記号で，$\displaystyle\sum_{k=1}^{n}a_k$ は $a_1+a_2+\cdots+a_n$ のことである。）</p>"
 
 def level_fix(per, props):
     """先の科目を使う問題は，その科目の命題だけに置く（数学Ⅰの類題に2倍角の問題が出ないようにする）。
@@ -483,6 +485,10 @@ def level_fix(per, props):
         conf = json.load(open(os.path.join(os.path.dirname(FIGMAP_PATH), "q_level.json")))
     except Exception:
         conf = {}
+    for k in per:                                          # 同じ問題が2回入っているもの，別の問題集と重なるものを省く
+        ids = set(conf.get("drop", []))
+        per[k] = [i for i in per[k] if not (i["id"] in ids or ids.add(i["id"]))]
+    num = {p["n"]: p["id"] for p in props if p["k"] == "入試定石"}
     lv = {p["id"]: LEVEL.get(p["subj"], 1) for p in props}
     at = {(p["subj"], p["n"]): p["id"] for p in props if p["k"] != "入試定石"}
     for q, key in conf.get("move", {}).items():
@@ -493,6 +499,11 @@ def level_fix(per, props):
                 if k not in joseki:
                     per[k] = [i for i in per[k] if i["id"] != q]
             per.setdefault(at[tuple(key)], []).append(it)
+    src = {i["id"]: i for v in per.values() for i in v}
+    for q, nums in conf.get("del", {}).items():            # 入試定石の内容と合わない割り当てを外す
+        for k in (num.get(m) for m in nums):
+            if k in per:
+                per[k] = [i for i in per[k] if i["id"] != q]
     top, keep, n = {}, set(conf.get("keep", [])), 0
     v0 = {k: list(v) for k, v in per.items()}
     for k, v in per.items():
@@ -520,12 +531,12 @@ def level_fix(per, props):
         per[k] = [i for i in w if not late(k, i)] or w     # 節の違いだけなら，類題が0問になるときは残す
         n += len(v0[k]) - len(per[k])
     for q, nums in conf.get("add", {}).items():            # 入試定石への追加の割り当て
-        it = next((i for v in v0.values() for i in v if i["id"] == q), None)
+        it = src.get(q)
         for num in nums:
             k = next((p["id"] for p in props if p["k"] == "入試定石" and p["n"] == num), None)
             if it and k and all(i["id"] != q for i in per.get(k, [])):
                 per.setdefault(k, []).append({**it, "adv": False})
-                top[q] = max(top[q], lv[k])
+                top[q] = max(top.get(q, 0), lv[k])
     for k in list(per):
         w = [i for i in per[k] if i["id"] in keep or lv[k] == top[i["id"]]]
         n += len(per[k]) - len(w)
@@ -533,6 +544,12 @@ def level_fix(per, props):
             per[k] = w
         else:
             del per[k]
+    for p in props:                                        # 数学Bの前に Σ が出てくる解答には意味を添える
+        if p["subj"] in ("数学Ⅰ", "数学A", "数学Ⅱ"):
+            per_p = per.get(p["id"], [])
+            for j, i in enumerate(per_p):
+                if "\\sum" in i["a"] or "\\sum" in i["q"]:
+                    per_p[j] = {**i, "a": SUM_NOTE + i["a"]}
     print("先の科目を使うので外した類題: %d" % n)
 
 def export_problems(props, by_key, pages):
