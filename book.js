@@ -261,6 +261,13 @@ function qHTML(items,open){
   const A=items.filter(x=>x.adv),B=items.filter(x=>!x.adv);
   return box(B,'類題','ruidai',open)+box(A,'発展類題',B.length?'hatten':'ruidai',open&&!B.length);
 }
+// 囲みの説明が下の「使う場面・手順」と同じ文なら，囲みには定石の文だけを残す
+function noDup(st,rest){
+  const a=document.createElement('div'),r=document.createElement('div');a.innerHTML=st;r.innerHTML=rest;
+  const ps=[...a.querySelectorAll('p')];
+  if(ps.length>1&&r.textContent.includes(ps[1].textContent.trim())){ps.slice(1).forEach(x=>x.remove());return a.innerHTML}
+  return st;
+}
 // 入試定石：同じ考え方を先の科目・章で使う入試定石への案内
 function nextJ(p){return p.k==='入試定石'?p.kids.map(q=>byId[q]).filter(q=>q&&q.k==='入試定石'&&(q.subj!==p.subj||q.field!==p.field)):[]}
 function addNext(el){
@@ -268,7 +275,7 @@ function addNext(el){
     if(!x.textContent.includes('命題DB：'))return;
     const a=[...x.querySelectorAll('a.ref')].pop(),p=a&&byId[(a.getAttribute('href')||'').split('/').pop()];
     const L=p?nextJ(p):[];if(!L.length)return;
-    x.insertAdjacentHTML('afterend',`<div class="nxj"><p><b>先の単元でこの考え方を使うもの</b></p><ul>${L.map(q=>`<li><a class="ref" href="#/q/${q.id}">${esc(short(q.subj))} ${esc(label(q).b)} ${esc(label(q).t)}</a></li>`).join('')}</ul></div>`);
+    x.insertAdjacentHTML('afterend',`<div class="nxj"><p><b>先の単元でこの考え方を使うもの</b></p><ul>${L.map(q=>`<li><a class="ref" href="#/q/${q.id}">${esc(label(q).b)} ${esc(label(q).t)}</a></li>`).join('')}</ul></div>`);
   });
 }
 function decorate(el,onPropPage){
@@ -294,7 +301,7 @@ async function viewProp(id,openQ){
       const rd=await getJSON('data/book/s/'+p.ref[0]+'.json');const t=document.createElement('div');t.innerHTML=await body(rd);
       const h=t.querySelector('#'+CSS.escape(p.ref[1]));
       if(h){const parts=[];let n=h.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)){parts.push(n.outerHTML);n=n.nextElementSibling}
-        html=statement(html)+parts.join('');if(rd.enc&&!ckey)d={...d,enc:rd.enc}}
+        html=noDup(statement(html),parts.join(''))+parts.join('');if(rd.enc&&!ckey)d={...d,enc:rd.enc}}
     }catch(e){}
   }
   sheet.innerHTML=lockBar(d)+`<div class="crumb"><a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${p.adv?'・発展':''}</div>
@@ -447,7 +454,7 @@ async function showEx(id){
       if(h){
         const parts=[];let n=h.nextElementSibling;
         while(n&&!/^H[23]$/.test(n.tagName)){if(n.matches('.ex')||(n.matches('.note')&&/類題/.test(n.textContent.slice(0,20)))){n.classList.add('ex');parts.push(n.outerHTML)}n=n.nextElementSibling}
-        if(parts.length){html=statement(html)+parts.join('');if(rd.enc&&!ckey)d={...d,enc:rd.enc}}
+        if(parts.length){html=noDup(statement(html),parts.join(''))+parts.join('');if(rd.enc&&!ckey)d={...d,enc:rd.enc}}
       }
     }catch(e){}
     if(map.sel!==id||!box.isConnected)return;
