@@ -16,13 +16,15 @@ function G(v,H){
     seg(a,b,e,f,col,w,dash){o.push(`<path d="M${c(a,b)}L${c(e,f)}" stroke="${col||INK}" stroke-width="${w||2}" fill="none"${dash?` stroke-dasharray="${dash}"`:''}/>`)},
     arr(a,b,e,f,col,w){g.seg(a,b,e,f,col,w||2.5);const p=[X(a),Y(b)],q=[X(e),Y(f)],L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<8)return;const u=[(q[0]-p[0])/L,(q[1]-p[1])/L],m=(k)=>`${(q[0]-11*u[0]+k*5*u[1]).toFixed(1)},${(q[1]-11*u[1]-k*5*u[0]).toFixed(1)}`;o.push(`<path d="M${q[0].toFixed(1)},${q[1].toFixed(1)}L${m(1)}L${m(-1)}Z" fill="${col||INK}"/>`)},
     poly(ps,fill,op){o.push(`<path d="M${ps.map(p=>c(p[0],p[1])).join('L')}Z" fill="${fill}" fill-opacity="${op||.18}"/>`)},
+    bar(x,h,w,col,t){g.poly([[x-w/2,0],[x-w/2,h],[x+w/2,h],[x+w/2,0]],col||BLUE,.75);if(t)g.tx(x,h,t,0,-5)},
     cir(x,y,r,col,w,dash){o.push(`<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${r/(x1-x0)*W}" ry="${r/(y1-y0)*H}" fill="none" stroke="${col||INK}" stroke-width="${w||2}"${dash?` stroke-dasharray="${dash}"`:''}/>`)},
     pt(x,y,t,col,dx,dy){o.push(`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="${col||INK}"/>`);if(t)g.tx(x,y,t,dx==null?0:dx,dy==null?-11:dy,col)},
     tx(x,y,t,dx,dy,col){o.push(`<text x="${Math.max(8,Math.min(W-8,X(x)+(dx||0)))}" y="${Math.max(14,Math.min(H-5,Y(y)+(dy||0)))}" text-anchor="middle"${col?` style="fill:${col};font-weight:700"`:''}>${t}</text>`)}};
   return g;
 }
 function make(f){
-  const d=document.createElement('div'),H=f.H||280,vals={};d.className='mv';
+  f={s:[],...f};
+  const d=document.createElement('div'),H=f.H||(f.eq?Math.round(390*(f.v[3]-f.v[2])/(f.v[1]-f.v[0])):280),vals={};d.className='mv';
   d.innerHTML='<div></div>'+f.s.map((s,i)=>`<label><span>$${s.n||s.k}$</span><input type="range" data-i="${i}" min="${s.min}" max="${s.max}" step="${s.st||.1}" value="${s.v}" aria-label="${s.k}の値"><output></output></label>`).join('')+'<p></p>';
   const tex=()=>{if(d.isConnected&&window.renderMathInElement)renderMathInElement(d.lastElementChild,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false});if(d.isConnected&&window.KyozaiTidy)window.KyozaiTidy(d.lastElementChild)};
   const up=()=>{
@@ -113,8 +115,15 @@ const F={
 };
 const go=(sheet,id)=>{(F[id]||[]).forEach(f=>{
   const h=[...sheet.querySelectorAll('h2,h3')].find(h=>h.textContent.trim().startsWith(f.h));if(!h)return console.warn('図の見出しがない',f.h);
-  let e=h;while(e.nextElementSibling&&e.nextElementSibling.tagName==='P'&&e.nextElementSibling.textContent.trim()&&e===h)e=e.nextElementSibling;
+  // 例題の枠があればその後ろ，なければ最初の文が終わった所に置く
+  let e=h,x=h.nextElementSibling;
+  if(x&&x.classList.contains('ex'))e=x;
+  else for(;x&&(x.tagName==='P'||x.classList.contains('eq'));x=x.nextElementSibling){const s=x.textContent.trim();if(!s)break;if(x.tagName==='P'&&/[。．）]$/.test(s)){e=x;break}}
+  if(e===h&&h.nextElementSibling&&h.nextElementSibling.tagName==='P'&&h.nextElementSibling.textContent.trim())e=h.nextElementSibling;
+  while(e.nextElementSibling&&e.nextElementSibling.classList.contains('mv'))e=e.nextElementSibling;
   e.after(make(f));
 })};
-go.F=F;return go;
+go.F=F;const ex=(x,p)=>Math.abs(x*p-Math.round(x*p))<1e-7,ap=x=>(ex(x,100)?'=':'\\fallingdotseq')+n1(x),yk=x=>(ex(x,100)?'':'約 ')+`$${n1(x)}$`,cf=a=>near(a,1)?'':near(a,-1)?'-':n1(a);
+go.k={ap,yk,cf,S,DEG,R,near,n1,sg,cnt,RED,BLUE,INK,SUB,PALE};
+go.add=(id,a)=>{F[id]=(F[id]||[]).concat(a)};return go;
 })();
