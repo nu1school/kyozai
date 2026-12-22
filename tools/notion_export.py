@@ -352,9 +352,9 @@ def block_html(b, ctx, depth):
     return ""
 
 def tidy(s):
-    s = re.sub(r"（[，、\s]*）", "", s)
-    s = re.sub(r"（[，、\s]+", "（", s)
-    s = re.sub(r"[，、\s]+）", "）", s)
+    s = re.sub(r"（[，、 \n\t]*）", "", s)  # 全角空白の「（　）」は本文なので残す
+    s = re.sub(r"（(?!　）)[，、\s]+", "（", s)
+    s = re.sub(r"(?<!（)(?<!（　)[，、\s]+）", "）", s)
     return s.replace("（自作）", "")
 
 def download(name, url):
