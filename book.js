@@ -124,9 +124,17 @@ const ktHas=p=>!!window.KTest&&p.k!=='入試定石'&&KTest.has(p.subj+p.n);
 const ktSec=id=>((secs[id]&&secs[id].props)||[]).map(x=>byId[x.id||x]).filter(p=>p&&ktHas(p));
 const ktDone=p=>ktHas(p)?KTest.done({id:p.id,key:p.subj+p.n}):null;
 const ktLink=id=>{const ps=ktSec(id);if(!ps.length)return '';const o=ps.filter(p=>marks[p.id]==='o').length;return `<a class="kt-i" href="#/c/${id}">確認テスト${o?` ○${o}/${ps.length}`:''}</a>`};
+// 命題の例題と類題を，1問ずつの形にする（解答のないものは出さない）
+async function ktLoad(id){
+  const p=byId[id],out=[];let h='';try{h=await body(pcache[id]||(pcache[id]=await getJSON('data/p/'+id+'.json')))}catch(e){}
+  const t=document.createElement('div');t.innerHTML=h;
+  [...t.querySelectorAll('.ex')].forEach((x,i)=>{const d=x.querySelector('details');if(!d)return;d.remove();const s=d.querySelector('summary');if(s)s.remove();const b=x.querySelector('b');if(b&&/^例題\d*$/.test(b.textContent.trim())){const n=b.nextSibling;b.remove();if(n&&n.nodeType===3)n.data=n.data.replace(/^[\s　]+/,'')}out.push({key:(i?'e'+i+':':'e:')+id,name:'例題'+(i?i+1:''),q:x.innerHTML,a:d.innerHTML,html:true})});
+  (await getQ(id)).forEach((x,i)=>{if(x.a&&x.id)out.push({key:'q:'+x.id,name:'類題'+(i+1),adv:!!x.adv,q:x.q,a:x.a,html:true})});
+  return out;
+}
 function viewTest(id){
   map.on=false;cur='';
-  const p=byId[id],i=secs[p?p.at:id],ctx={typeset,tidy:wideMath,get:x=>marks[x],mark(x,v){if(marks[x]!==v){marks[x]=v;saveMarks()}}};
+  const p=byId[id],i=secs[p?p.at:id],ctx={load:ktLoad,typeset,tidy:wideMath,get:x=>marks[x],mark(x,v){if(marks[x]!==v){marks[x]=v;saveMarks()}}};
   const page=(crumb,h)=>shell('t',`<div class="bk-one"><article class="sheet"><div class="crumb">${crumb}</div><h1>${h}</h1><div id="kt"></div></article></div>`);
   if(p){
     if(!ktHas(p))return msg('この命題の確認テストはありません。類題で確かめてください。');
@@ -188,7 +196,7 @@ function wideMath(el){
   el.querySelectorAll('.katex').forEach(k=>{
     if(k.closest('.katex-display')||k.classList.contains('wide'))return;
     const box=k.closest('p,li,td,h1,h2,h3,figcaption,div');if(!box||!box.clientWidth)return;
-    const w=box.clientWidth;for(const b of k.querySelectorAll('.katex-html>.base'))if(b.offsetWidth>w){hit.push(k);break}
+    const w=box.clientWidth,R=box.getBoundingClientRect().right+2;for(const b of k.querySelectorAll('.katex-html>.base'))if(b.offsetWidth>w||b.getBoundingClientRect().right>R){hit.push(k);break}
   });
   hit.forEach(k=>k.classList.add('wide'));
 }
@@ -297,7 +305,10 @@ function viewChapter(s,c){
 }
 
 // ---- 命題マップ ----
-const map={on:false,scope:'',sel:null,filter:'all'};
+const map={on:false,scope:'',sel:null,filter:'all',by:'book'};try{if(localStorage.getItem('kyozai-map')==='dep')map.by='dep'}catch(e){}
+// 命題番号の順（教科書に出てくる順）
+const numKey=n=>n.split(/[.-]/).map(x=>{const m=x.match(/^(\d+)([a-z]?)$/);return m?(+m[1])*100+(m[2]?m[2].charCodeAt(0)-96:0):0});
+const byNum=(a,b)=>{const x=numKey(a.n),y=numKey(b.n);for(let i=0;i<Math.max(x.length,y.length);i++)if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0);return 0};
 function scopes(){
   const out=[];
   toc.forEach(s=>{
@@ -322,23 +333,33 @@ function viewMap(sel){
   shell('m',`<div class="mp"><div class="mp-bar">
     <select id="mpSubj" aria-label="科目">${subjNames.map(s=>`<option${sc&&sc.subj===s?' selected':''}>${esc(s)}</option>`).join('')}</select>
     <select id="mpScope" aria-label="章">${all.filter(x=>sc&&x.subj===sc.subj).map(x=>`<option value="${esc(x.key)}"${x.key===map.scope?' selected':''}>${esc(x.label)}</option>`).join('')}</select>
+    <select id="mpBy" aria-label="並べ方"><option value="book"${map.by==='book'?' selected':''}>教科書の順</option><option value="dep"${map.by==='dep'?' selected':''}>前提の順</option></select>
     ${['all','x','t','none'].map(f=>`<button type="button" class="f${map.filter===f?' on':''}" data-f="${f}">${{all:'すべて',x:'×だけ',t:'△だけ',none:'まだ付けていない'}[f]}</button>`).join('')}
     <span class="cnt" id="mpCnt"></span></div>
     <div class="mp-wrap"><div class="mp-can" id="mpCan"><div style="position:relative;width:max-content" id="mpInner"><svg class="mp-edges" id="mpEdges"></svg><div class="mp-cols" id="mpCols"></div></div></div><aside class="mp-side" id="mpSide"></aside></div></div>`);
   map.on=true;cur='';
   $('mpSubj').onchange=e=>{const f=all.find(x=>x.subj===e.target.value);if(!f)return;map.scope=f.key;if(location.hash==='#/m')viewMap();else location.hash='#/m'};
+  $('mpBy').onchange=e=>{map.by=e.target.value;try{localStorage.setItem('kyozai-map',map.by)}catch(x){}viewMap(map.sel)};
   $('mpScope').onchange=e=>{map.scope=e.target.value;if(location.hash==='#/m')viewMap();else location.hash='#/m'};
   document.querySelector('#book .mp-bar').addEventListener('click',e=>{const b=e.target.closest('.f');if(!b)return;map.filter=b.dataset.f;document.querySelectorAll('#book .mp-bar .f').forEach(x=>x.classList.toggle('on',x===b));mapApply()});
   if(!sc){$('mpCols').innerHTML='<p class="bk-msg">命題がまだありません。</p>';return}
   const inS=props.filter(sc.test),inSet=new Set(inS.map(p=>p.id));
   const ext=[...new Set(inS.flatMap(p=>p.par).filter(q=>byId[q]&&!inSet.has(q)))].map(q=>byId[q]);
+  const so=[...new Set(props.map(p=>p.subj))];if(map.by==='book')ext.sort((a,b)=>(b.subj===sc.subj)-(a.subj===sc.subj)||so.indexOf(a.subj)-so.indexOf(b.subj)||(a.k==='入試定石')-(b.k==='入試定石')||byNum(a,b));
   const depth={};const dep=id=>{if(id in depth)return depth[id];depth[id]=0;const ps=byId[id].par.filter(q=>inSet.has(q));return depth[id]=ps.length?1+Math.max(...ps.map(dep)):0};
   inS.forEach(p=>dep(p.id));
   const off=ext.length?1:0,maxD=Math.max(0,...Object.values(depth));
   const node=(p,out)=>{const l=label(p);return `<button type="button" class="nd${out?' out':''}" data-id="${p.id}" data-k="${esc(p.k)}"><b>${out&&p.subj!==sc.subj?esc(short(p.subj))+' ':''}${esc(l.b)}</b>${esc(l.t)}<span class="m"></span>${ktHas(p)?'<span class="q"></span>':''}</button>`};
-  let cols='';
-  if(off)cols+=`<div class="mp-col"><h4>ほかの章・科目から</h4>${ext.map(p=>node(p,true)).join('')}</div>`;
-  for(let d=0;d<=maxD;d++)cols+=`<div class="mp-col"><h4>${d===0?'土台':d+'段目'}</h4>${inS.filter(p=>depth[p.id]===d).map(p=>node(p,false)).join('')}</div>`;
+  let cols='';const col=(t,ps,out)=>`<div class="mp-col"><h4>${esc(t)}</h4>${ps.map(p=>node(p,out)).join('')}</div>`;
+  if(map.by==='book'){
+    const L=[...inS].sort(byNum),g=[];
+    L.forEach(p=>{const last=g[g.length-1];if(last&&(p.sec?last.t===p.sec:last.ps.length<12))last.ps.push(p);else g.push({t:p.sec||'',ps:[p]})});
+    g.forEach(x=>{if(!x.t)x.t=x.ps.length>1?`${x.ps[0].n}〜${x.ps[x.ps.length-1].n}`:x.ps[0].n});
+    cols=g.map(x=>col(x.t,x.ps,false)).join('')+(ext.length?col('ほかの章・科目から',ext,true):'');
+  }else{
+    if(off)cols+=col('ほかの章・科目から',ext,true);
+    for(let d=0;d<=maxD;d++)cols+=col(d===0?'土台':d+'段目',inS.filter(p=>depth[p.id]===d),false);
+  }
   $('mpCols').innerHTML=cols;
   map.edges=inS.flatMap(p=>p.par.filter(q=>byId[q]).map(q=>[q,p.id]));
   $('mpCols').onclick=e=>{const d=e.target.closest('.nd');if(d){map.sel=d.dataset.id;history.replaceState(null,'','#/m/'+d.dataset.id);mapDraw();mapApply();if(innerWidth<=860)$('mpSide').scrollIntoView({behavior:'smooth',block:'start'})}};
@@ -352,6 +373,10 @@ function mapDraw(){
   const box={};document.querySelectorAll('#mpCols .nd').forEach(el=>{const r=el.getBoundingClientRect();box[el.dataset.id]={x:r.left-base.left,y:r.top-base.top,w:r.width,h:r.height}});
   let out='';
   for(const [a,b] of map.edges){const A=box[a],B=box[b];if(!A||!B)continue;
+    const s0=map.sel;if(map.by==='book'){ // 教科書の順では，えらんだ命題の線だけをかく
+      if(!s0||(a!==s0&&b!==s0))continue;
+      const y1=A.y+A.h/2,y2=B.y+B.h/2,same=Math.abs(A.x-B.x)<2,l2r=B.x>A.x,x1=same?A.x:l2r?A.x+A.w:A.x,x2=same?B.x:l2r?B.x:B.x+B.w,k=same?-26:(x2-x1)/2;
+      out+=`<path d="M${x1} ${y1}C${x1+k} ${y1} ${x2+(same?k:-k)} ${y2} ${x2} ${y2}" fill="none" stroke="${b===s0?'#72c8ff':'#ffd064'}" stroke-width="2.4"/>`;continue}
     const x1=A.x+A.w,y1=A.y+A.h/2,x2=B.x,y2=B.y+B.h/2,mx=(x1+x2)/2,s=map.sel;
     const hot=s&&(a===s||b===s),col=!s?'rgba(238,235,224,.28)':b===s?'#72c8ff':a===s?'#ffd064':'rgba(238,235,224,.12)';
     out+=`<path d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${hot?2.6:1.3}"/>`}
@@ -367,7 +392,7 @@ function mapApply(){
     if(!d.classList.contains('out')){n++;if(m)c[m]++}
     d.querySelector('.m').textContent=SYM[m]||'';d.querySelector('.m').style.color=m==='o'?'#86d6a4':m==='t'?'#ffd064':'#ff8466';
     const show=map.filter==='all'||(map.filter==='none'?!m:m===map.filter);
-    const q=d.querySelector('.q'),k=q&&ktDone(byId[id]);if(q)q.textContent=k.n?`テスト ${k.a}/${k.b}枚`:'';
+    const q=d.querySelector('.q'),k=q&&ktDone(byId[id]);if(q)q.textContent=k?`テスト ${k[0]}/${k[1]}`:'';
     d.dataset.v=m||'';d.classList.toggle('dim',!show);d.classList.toggle('pre',weak.has(id)&&!m);d.classList.toggle('sel',id===map.sel);
   });
   $('mpCnt').textContent=`○${c.o}　△${c.t}　×${c.x}　未${n-c.o-c.t-c.x}`;
@@ -379,7 +404,7 @@ function mapSide(){
   if(!p){el.innerHTML='<h3>命題をえらぶ</h3><p class="hint">枠を押すと，その命題が使っているもの（青い線）と，その命題を使うもの（黄色い線）が光ります。「確認テスト」を解くと，結果が○△×になって枠の色に出ます。×や△の命題があると，まだ○でない前提の命題が黄色い枠になり，どこから見直せばよいかが分かります。</p>';return}
   const l=label(p),weak=[...ancestors(p.id)].filter(a=>marks[a]!=='o');
   const li=id=>{const q=byId[id];if(!q)return '';const L=label(q);return `<li><a data-go="${q.id}">${q.subj!==p.subj?esc(short(q.subj))+' ':''}${esc(L.b)} ${esc(L.t)}</a>${marks[q.id]?' '+SYM[marks[q.id]]:''}</li>`};
-  el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${ktHas(p)?(k=>`<a class="go kt" href="#/c/${p.id}">確認テスト<span>${k.n?`${k.a}/${k.b}枚 合格`:KTest.count(p.subj+p.n)+'問'}</span></a>`)(ktDone(p)):''}${mkBtns(p.id)}
+  el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${ktHas(p)?(k=>`<a class="go kt" href="#/c/${p.id}">確認テスト<span>${k?`○${k[0]}/${k[1]}`:p.nq?`例題と類題${p.nq}問`:'例題'}</span></a>`)(ktDone(p)):''}${mkBtns(p.id)}
    ${p.scene?`<div class="kind">使う場面</div><div class="scene">${esc(p.scene)}</div>`:''}
    <a class="go" href="#/q/${p.id}">${p.ex||p.nq?'解説と例題を見る':'解説を見る'}</a>${p.at?`<a class="go" href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a class="go" href="#/r/${p.id}">参考書で読む</a>`:''}
    <div class="kind">この命題が使っているもの</div><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>

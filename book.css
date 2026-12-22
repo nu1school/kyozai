@@ -91,7 +91,7 @@
 .mp-bar .cnt{margin-left:auto;font-size:14px;color:var(--dim)}
 .mp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;max-width:1280px;margin:0 auto}
 .mp-can{position:relative;overflow:auto;background:radial-gradient(ellipse at 40% 30%,var(--board2),var(--board) 75%);border:6px solid var(--frame);border-radius:4px;height:min(74dvh,780px)}
-.mp-cols{position:relative;z-index:1;display:flex;gap:54px;padding:16px 20px;width:max-content}
+.mp-cols{position:relative;z-index:1;display:flex;gap:54px;padding:16px 34px;width:max-content}
 .mp-col{display:flex;flex-direction:column;gap:8px;width:196px}
 .mp-col h4{margin:0 0 2px;font-size:12.5px;color:var(--dim);font-weight:600}
 .mp-edges{position:absolute;left:0;top:0;pointer-events:none;z-index:0}
@@ -157,10 +157,10 @@
 .qbox[open]>summary::after{content:"　閉じる"}
 .qbox[open]>summary{margin-bottom:12px}
 .qx .qn{margin:0 0 6px;font-family:var(--sans)}
-.qx .qadv{margin-left:8px;font-size:.78em;padding:1px 7px;border:1px solid var(--rule);border-radius:9px;color:var(--ink2)}
+.qx .qadv,.kn .qadv{margin-left:8px;font-size:.78em;padding:1px 7px;border:1px solid var(--rule);border-radius:9px;color:var(--ink2)}
 .qx details{margin:6px 0 10px}
 .nofig{color:var(--ink2);font-size:.9em}
-.qx .qimg{display:block;max-width:100%;height:auto;margin:8px 0;background:#fff;border-radius:4px}
+.qx .qimg,.kt-l .qimg,.kt-ans .qimg{display:block;max-width:100%;height:auto;margin:8px 0;background:#fff;border-radius:4px}
 .qbox .qcnt{margin-left:12px;font-weight:400;font-size:.85em;color:var(--ink2)}
 .qx .qn{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .qx .qn .mk{margin-left:auto}
@@ -209,6 +209,9 @@
 .kt-p i{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #cfc7b8;font-style:normal;font-weight:700;display:grid;place-items:center;font-size:16px}
 .kt-p i[data-v="o"]{background:var(--maru);border-color:var(--maru);color:#fff}.kt-p i[data-v="t"]{background:var(--sankaku);border-color:var(--sankaku);color:#fff}.kt-p i[data-v="x"]{background:var(--batsu);border-color:var(--batsu);color:#fff}
 .kt-p span{flex:1;min-width:0}.kt-p b{margin-right:.7em}.kt-p em{flex:none;font-style:normal;font-size:13px;color:var(--ink2)}
+.kn{font-family:var(--sans);font-weight:700;margin:0 0 4px!important}.kn .qadv{margin-left:8px}
+.kt-l.pb>li{padding-left:0}.kt-l.pb>li::before{display:none}.kt-l.pb .ka>div:first-child{color:inherit;border-top:1px dashed var(--rule);padding-top:8px}
+#kt h2{margin-top:24px}
 a.kt-b{text-decoration:none}.sheet a.kt-b{color:var(--ink)}
 .mp-side .go.kt span{font-weight:400;font-size:13px;margin-left:10px}
 .kt-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:10px 0 14px;font-family:var(--sans)}
@@ -226,8 +229,9 @@ a.kt-b{text-decoration:none}.sheet a.kt-b{color:var(--ink)}
 .kr{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:14px}
 .kr button{width:46px;height:46px;border-radius:50%;border:1px solid #cfc7b8;background:#fff;font-size:20px;font-weight:700;color:#444;cursor:pointer}
 .kr a{margin-left:auto}
-li[data-v="1"] button[data-r="1"]{background:var(--maru);color:#fff;border-color:var(--maru)}
-li[data-v="0"] button[data-r="0"]{background:var(--batsu);color:#fff;border-color:var(--batsu)}
+li[data-v="o"] button[data-r="o"]{background:var(--maru);color:#fff;border-color:var(--maru)}
+li[data-v="t"] button[data-r="t"]{background:var(--sankaku);color:#fff;border-color:var(--sankaku)}
+li[data-v="x"] button[data-r="x"]{background:var(--batsu);color:#fff;border-color:var(--batsu)}
 .kt-r{font-family:var(--sans);font-weight:700;font-size:20px;margin:20px 0 6px!important}
 .kt-ans{display:none}
 .kt-link{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;margin:30px 0 0;padding:8px 18px;border-radius:8px;background:var(--board);font-family:var(--sans);text-decoration:none}
@@ -240,3 +244,6 @@ li[data-v="0"] button[data-r="0"]{background:var(--batsu);color:#fff;border-colo
 }
 @media print{.kt-ans li{margin-bottom:4mm;line-height:2.1;break-inside:avoid}}
 .bk-sbox .cnt{white-space:nowrap}
+@media print{.kt-l.pb,.kt-ans.pb ol{columns:1}.kt-l.pb>li{padding-bottom:45mm}.kr{display:none}}
+@media (max-width:860px){.mp-cols{gap:44px}}
+.kt-l .fig svg,.kt-l img{max-width:100%;height:auto}
