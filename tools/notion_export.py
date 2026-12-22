@@ -377,7 +377,7 @@ def download(name, url):
     print("図を取得できず:", name)
 
 # ---- 類題（問題データベース） ----
-PROB_TOKEN = re.compile(r"(数学[ⅠⅡⅢABC])?\s*(入試定石|定義|定理|系|定石)\s*([0-9ⅠⅡⅢABC][0-9ⅠⅡⅢABC.\-]*)")
+PROB_TOKEN = re.compile(r"(数学[ⅠⅡⅢABC])?\s*(入試定石|定義|定理|系|定石)\s*([0-9ⅠⅡⅢABC][0-9ⅠⅡⅢABC.\-]*[a-z]?)")
 QHEAD = re.compile(r"<h([23])[^>]*>(.*?)</h\1>", re.S)
 FIG = re.compile(r"［図:image\d+］")
 
@@ -401,7 +401,7 @@ def qkey(label):
 
 def split_problems(body):
     """「## 問題」「## 解答」の下の「### 番号」ごとに切り分ける"""
-    q, a, part, cur = {}, {}, None, None
+    q, a, part, cur, to = {}, {}, None, None, {}
     order = []
     pos = 0
     for m in list(QHEAD.finditer(body)) + [None]:
@@ -420,13 +420,15 @@ def split_problems(body):
             if part is q and cur not in order:
                 order.append(cur)
                 q.setdefault("_adv", {})[cur] = adv
+                if PROB_TOKEN.search(txt):          # 「### 3（数学A定義1.2.1）」のように見出しに命題を書いたもの
+                    to[cur] = txt
     adv = q.pop("_adv", {})
     def clean(h):
         h = re.sub(r"<blockquote>.*?</blockquote>", "", h or "", flags=re.S)
         fig = bool(FIG.search(h))
         h = re.sub(r"<p>\s*</p>", "", FIG.sub("", h)).strip()
         return h + ('<p class="nofig">（図は準備中）</p>' if fig else "")
-    return [{"n": n, "adv": adv.get(n, False), "q": clean(q.get(n)), "a": clean(a.get(n))} for n in order]
+    return [{"n": n, "adv": adv.get(n, False), "q": clean(q.get(n)), "a": clean(a.get(n)), **({"to": to[n]} if n in to else {})} for n in order]
 
 QV = "q2"  # 類題の書き出し形式（変えると類題だけ作り直す）
 FIGMAP_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ad_figmap.json")
@@ -436,6 +438,7 @@ FIGBOOK = {"A本": "Ap", "A解": "Aa", "C本": "Cp", "C解": "Ca"}
 
 def fill_figs(body, figs):
     """［図:imageN］を出てくる順に原本の図（data/q/img）へ，［図:A本-p010-1］の形は data/q/img/rm へ置きかえる"""
+    body = re.sub(r"［図:o-([a-z0-9]+)］", r'<img class="qimg" src="data/q/img/o/\1.svg" loading="lazy" alt="図">', body)
     body = FIGNAME.sub(lambda m: '<img class="qimg" src="data/q/img/rm/%s%s-%s.png" loading="lazy" alt="図">' % (
         FIGBOOK[m.group(1)], m.group(2), m.group(3)), body)
     if not figs:
@@ -606,7 +609,7 @@ def export_problems(props, by_key, pages):
             json.dump({"v": VERSION + QV, "edited": row["last_edited_time"], "items": items}, open(path, "w"), ensure_ascii=False)
             print("  類題:", plain(pr["問題"]["title"]), "%d問" % len(items))
         for it in items:
-            for key in mp.get(it["n"], []):
+            for key in mp.get(it["n"]) or [(m.group(1), m.group(3)) for m in PROB_TOKEN.finditer(it.get("to", ""))]:
                 p = by_key.get(key)
                 if not p:
                     miss.append("%s %s" % (it["n"], "".join(key)))
