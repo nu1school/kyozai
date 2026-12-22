@@ -444,6 +444,29 @@ def fill_figs(body, figs):
         return '<img class="qimg" src="data/q/img/%s.png"%s loading="lazy" alt="図">' % (h, st)
     return FIG.sub(rep, body)
 
+MATH_SEG = re.compile(r"\$\$.+?\$\$|\$[^$\n]+?\$", re.S)
+SCRIPT2 = re.compile(r"([_^])\s*\{([^{}]*)\}\s*\1\s*\{([^{}]*)\}")
+SUBSUPSUB = re.compile(r"_\{([^{}]*)\}\^\{([^{}]*)\}_\{([^{}]*)\}")
+
+def fix_math(m):
+    """a_{n}_{+1} のように添え字が2つ続く式と \\text{≠} を，KaTeX で読める形にする"""
+    t = m.group(0).replace("\\text{≠}", "\\neq ").replace("´", "'")
+    t = re.sub(r"\\text\{(si|co|ta|lo)\}\s*\\text\{([nsg])\}", r"\\text{\1\2}", t)
+    t = re.sub(r"\\text\{\s*(\d*)(log|sin|cos|tan)\s*(\d*)\s*\}", r"\1\\\2 \3", t)
+    t = re.sub(r"(?<![\\\\A-Za-z])(?<!text\{)(?<!mathrm\{)(log|sin|cos|tan)(?=[^a-z]|[a-z](?![a-z]))", r"\\\1 ", t)
+    while SCRIPT2.search(t):
+        t = SCRIPT2.sub(lambda k: "%s{%s%s}" % k.groups(), t)
+    t = SUBSUPSUB.sub(lambda k: "_{%s}^{%s}" % (k.group(1) if k.group(1) == k.group(3) else k.group(1) + k.group(3), k.group(2)), t)
+    return t
+
+def polish(h):
+    """類題の表示を整える（Notion の本文はそのまま）"""
+    h = re.sub(r"<p>[^<]*(?:アドバンスα|練磨).*", "", h, flags=re.S)   # 後ろに紛れた次の問題（問題集名つき）を落とす
+    h = re.sub(r"<p>\s*A?問題[　 ]*\d+\s*</p>.*", "", h, flags=re.S)   # 参照先の問題がまるごと写っている部分
+    h = MATH_SEG.sub(fix_math, h.replace("$$</p>", "</p>") if h.count("$$") % 2 else h)
+    h = re.sub(r"[　 \u00a0]{3,}(?=[(（]\d+[)）])", "<br>", h)   # 空白を並べて横に置いた小問は改行する
+    return h.replace("**", "")
+
 def export_problems(props, by_key, pages):
     """公開にチェックした問題を，命題ごとの類題として data/q/<命題id>.json に書き出す"""
     qdir = os.path.join(OUT, "q")
@@ -499,7 +522,7 @@ def export_problems(props, by_key, pages):
                 if not p:
                     miss.append("%s %s" % (it["n"], "".join(key)))
                     continue
-                per.setdefault(p["id"], []).append({"id": pid[-8:] + "-" + it["n"], "adv": it["adv"], "q": it["q"], "a": it["a"]})
+                per.setdefault(p["id"], []).append({"id": pid[-8:] + "-" + it["n"], "adv": it["adv"], "q": polish(it["q"]), "a": polish(it["a"])})
     for f in os.listdir(os.path.join(qdir, "src")):
         if f not in keep_src:
             os.remove(os.path.join(qdir, "src", f))

@@ -44,6 +44,11 @@ function foldAnswers(h){
     kids.slice(i+1).forEach(el=>det.appendChild(el));
     kids[i].replaceWith(det);
   });
+  // 解答の文が見出しの側に入っているものは，中へ移す
+  t.querySelectorAll('details>summary').forEach(sm=>{
+    const br=sm.querySelector(':scope > br');if(!br||!/^\s*解答?/.test(sm.textContent))return;
+    const p=document.createElement('p');while(br.nextSibling)p.appendChild(br.nextSibling);br.remove();sm.after(p);
+  });
   t.querySelectorAll('details>summary').forEach(sm=>{if(/^\s*解答\s*$/.test(sm.textContent))sm.textContent='解答を見る'});
   return t.innerHTML;
 }
@@ -128,12 +133,36 @@ function tocSide(subj,activeId){
 }
 function typeset(el){
   const go=()=>window.renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
-  if(window.renderMathInElement)go();else window.addEventListener('load',()=>{if(window.renderMathInElement)go()},{once:true});
+  const go2=()=>{go();tidyMath(el)};
+  if(window.renderMathInElement)go2();else window.addEventListener('load',()=>{if(window.renderMathInElement)go2()},{once:true});
   const mm=el.querySelectorAll('pre.mermaid');
   if(mm.length){
     const run=()=>{try{window.mermaid.initialize({startOnLoad:false,theme:'neutral'});window.mermaid.run({nodes:mm})}catch(e){}};
     if(window.mermaid)run();else{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';s.onload=run;document.head.appendChild(s)}
   }
+}
+// 式の直後の句読点・閉じ括弧が行の頭に，直前の開き括弧が行の終わりに来ないようにする
+function tidyMath(el){
+  el.querySelectorAll('.katex').forEach(k=>{
+    if(k.closest('.katex-display'))return;
+    const bs=k.querySelectorAll('.katex-html>.base');if(!bs.length)return;
+    const nx=k.nextSibling||(k.parentElement.matches('.katex-wrap,span')?k.parentElement.nextSibling:null);
+    if(nx&&nx.nodeType===3){const m=nx.data.match(/^[，。、．）」』]+/);if(m){nx.data=nx.data.slice(m[0].length);bs[bs.length-1].insertAdjacentHTML('beforeend',`<span class="kp">${m[0]}</span>`)}}
+    const pv=k.previousSibling||(k.parentElement.matches('span')?k.parentElement.previousSibling:null);
+    if(pv&&pv.nodeType===3){const m=pv.data.match(/[（「『]+$/);if(m){pv.data=pv.data.slice(0,-m[0].length);bs[0].insertAdjacentHTML('afterbegin',`<span class="kp">${m[0]}</span>`)}}
+  });
+  wideMath(el);
+  el.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)wideMath(d)}));
+}
+// 折り返せない長い式は，その式だけ横に動かせるようにする
+function wideMath(el){
+  const hit=[];
+  el.querySelectorAll('.katex').forEach(k=>{
+    if(k.closest('.katex-display')||k.classList.contains('wide'))return;
+    const box=k.closest('p,li,td,h1,h2,h3,figcaption,div');if(!box||!box.clientWidth)return;
+    const w=box.clientWidth;for(const b of k.querySelectorAll('.katex-html>.base'))if(b.offsetWidth>w){hit.push(k);break}
+  });
+  hit.forEach(k=>k.classList.add('wide'));
 }
 async function viewSection(id,focus){
   map.on=false;
@@ -174,7 +203,9 @@ async function viewSection(id,focus){
         markHead(h,p);
       });
     }
+    if(window.KyozaiFigs)window.KyozaiFigs(sheet,d);
     typeset(sheet);
+    const on=document.querySelector('#book .bk-toc a.on');if(on)on.parentElement.scrollLeft=on.offsetLeft-on.parentElement.offsetLeft-12;
     cur=id;
   }
   if(focus){const el=document.getElementById('p-'+focus)||document.getElementById(focus);if(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
