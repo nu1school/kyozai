@@ -8,23 +8,23 @@ const L=R`\displaystyle\lim`,I=R`\displaystyle\int`+' ';
 const red=(n,d)=>{const g=gcd(n,d)||1;return [n/g,d/g]};
 
 A('数学Ⅲ',1,1,R`
-1.1.2|$\{a_n\}$ が $\alpha$ に収束することを記号でかけ。|$\displaystyle\lim_{n\to\infty}a_n=\alpha$
-1.1.3|発散の3つの種類は？|正の無限大に発散，負の無限大に発散，振動
-1.1.5|不定形を4つ|$\infty-\infty,\ \infty\times0,\ \dfrac\infty\infty,\ \dfrac00$
-1.1.5|$a_n\to\infty$ のとき $\dfrac1{a_n}\to\ ?$|$0$
-1.1.4|$a_n\to\alpha,\ b_n\to\beta$ のとき $a_nb_n\to\ ?$|$\alpha\beta$
-1.1.4|$a_n\to\alpha,\ b_n\to\beta$ のとき $\dfrac{a_n}{b_n}\to\ ?$|$\dfrac\alpha\beta$（$\beta\neq0$）
+1.1.2|$\{a_n\}$ が $\alpha$ に収束することを記号で書け。|$\displaystyle\lim_{n\to\infty}a_n=\alpha$
+1.1.3|数列の発散のしかたを3つ答えよ。|正の無限大に発散，負の無限大に発散，振動
+1.1.5|数列の極限で出てくる不定形を4つ答えよ。|$\infty-\infty,\ \infty\times0,\ \dfrac\infty\infty,\ \dfrac00$
+1.1.5|$a_n\to\infty$ のとき，$\dfrac1{a_n}$ の極限値は？|$0$
+1.1.4|$a_n\to\alpha,\ b_n\to\beta$ のとき，$a_nb_n$ の極限値は？|$\alpha\beta$
+1.1.4|$a_n\to\alpha,\ b_n\to\beta\ (\beta\neq0)$ のとき，$\dfrac{a_n}{b_n}$ の極限値は？|$\dfrac\alpha\beta$（$\beta\neq0$）
 1.1.6|分数式の極限（$n\to\infty$）は，まずどうするか。|分母の最高次の項で，分母・分子を割る
 1.1.6|多項式の極限（$n\to\infty$）は，まずどうするか。|最高次の項でくくる
 1.1.7|$\sqrt{\ \ }$ を含む $\infty-\infty$ は，まずどうするか。|有理化する
-1.1.8|はさみうちの原理は？|$a_n\leqq c_n\leqq b_n$ で $a_n\to\alpha,\ b_n\to\alpha$ ならば $c_n\to\alpha$
-1.1.10|$r>1$ のとき $\displaystyle\lim_{n\to\infty}r^n=\ ?$|$\infty$
-1.1.10|$r=1$ のとき $\displaystyle\lim_{n\to\infty}r^n=\ ?$|$1$
-1.1.10|$\abs{r}<1$ のとき $\displaystyle\lim_{n\to\infty}r^n=\ ?$|$0$
-1.1.10|$r\leqq-1$ のとき $\{r^n\}$ は？|振動する（極限はない）
+1.1.8|数列のはさみうちの原理を書け。|$a_n\leqq c_n\leqq b_n$ で $a_n\to\alpha,\ b_n\to\alpha$ ならば $c_n\to\alpha$
+1.1.10|$r>1$ のとき，$\displaystyle\lim_{n\to\infty}r^n$ を求めよ。|$\infty$
+1.1.10|$r=1$ のとき，$\displaystyle\lim_{n\to\infty}r^n$ を求めよ。|$1$
+1.1.10|$\abs{r}<1$ のとき，$\displaystyle\lim_{n\to\infty}r^n$ を求めよ。|$0$
+1.1.10|$r\leqq-1$ のとき，数列 $\{r^n\}$ の極限はどうなるか。|振動する（極限はない）
 1.1.11|$\{r^n\}$ が収束する条件は？|$-1<r\leqq1$
 1.1.11|$\{ar^{n-1}\}$ が収束する条件は？|$a=0$ または $-1<r\leqq1$
-1.1.12|$r^n$ を含む分数式は，何で割るか。|底の絶対値が最も大きい累乗
+1.1.12|$r^n$ を含む分数式の極限を求めるとき，分母・分子を何で割るか。|底の絶対値が最も大きい累乗
 1.1.14|$\abs{a_{n+1}-\alpha}\leqq k\abs{a_n-\alpha}$（$0<k<1$）から何がいえるか。|$\abs{a_n-\alpha}\leqq k^{n-1}\abs{a_1-\alpha}$ なので $a_n\to\alpha$
 `,[
 ['1.1.6','分数式の極限',r=>{const a=r.nz(-5,5),k=r(1,5),v=r(0,2),b=r(-5,5),d=r(-5,5),e=r.nz(-5,5);const T=[[poly([a,b,d],'n'),poly([k,e,1],'n'),fr(a,k)],[lin(a,b,'n'),poly([k,e,d],'n'),'0'],[poly([a,b,d],'n'),lin(k,e,'n'),a>0?R`\infty`:R`-\infty`]][v];return [`$${L}_{n\\to\\infty}\\dfrac{${T[0]}}{${T[1]}}$`,`$${T[2]}$`]}],
@@ -38,14 +38,14 @@ A('数学Ⅲ',1,2,R`
 1.2.1|無限級数の和とは？|部分和 $S_n$ の極限値
 1.2.3|無限等比級数 $\displaystyle\sum_{n=1}^\infty ar^{n-1}$ の和は？（$\abs{r}<1$）|$\dfrac a{1-r}$
 1.2.3|無限等比級数 $\displaystyle\sum_{n=1}^\infty ar^{n-1}$ が収束する条件は？|$a=0$ または $\abs{r}<1$
-1.2.3|$a\neq0,\ \abs{r}\geqq1$ のとき，無限等比級数は？|発散する
-1.2.7|$\displaystyle\sum a_n$ が収束するとき，$\displaystyle\lim_{n\to\infty}a_n=\ ?$|$0$
-1.2.7|$\{a_n\}$ が $0$ に収束しないとき，$\displaystyle\sum a_n$ は？|発散する
+1.2.3|$a\neq0,\ \abs{r}\geqq1$ のとき，無限等比級数 $\displaystyle\sum_{n=1}^\infty ar^{n-1}$ は収束するか，発散するか。|発散する
+1.2.7|$\displaystyle\sum a_n$ が収束するとき，$\displaystyle\lim_{n\to\infty}a_n$ を求めよ。|$0$
+1.2.7|$\{a_n\}$ が $0$ に収束しないとき，無限級数 $\displaystyle\sum a_n$ は収束するか，発散するか。|発散する
 1.2.7|$\displaystyle\lim_{n\to\infty}a_n=0$ ならば $\displaystyle\sum a_n$ は収束するか。|収束するとは限らない（例 $\displaystyle\sum\dfrac1n$）
 1.2.2|無限級数の和を求める手順は？|部分和 $S_n$ を求め，$n\to\infty$ とする
-1.2.6|$\displaystyle\sum a_n=S,\ \sum b_n=T$ のとき $\displaystyle\sum(ka_n+lb_n)=\ ?$|$kS+lT$
-1.2.8|括弧のない級数で，$S_{2n}$ と $S_{2n-1}$ の極限が一致しないときは？|発散する
-1.2.9|$r>1$ のとき $\displaystyle\lim_{n\to\infty}\dfrac n{r^n}=\ ?$|$0$
+1.2.6|$\displaystyle\sum a_n=S,\ \sum b_n=T$ のとき，$\displaystyle\sum(ka_n+lb_n)$ を $S,\ T$ で表せ。|$kS+lT$
+1.2.8|無限級数の部分和で，$S_{2n}$ と $S_{2n-1}$ の極限が一致しないとき，級数は収束するか，発散するか。|発散する
+1.2.9|$r>1$ のとき，$\displaystyle\lim_{n\to\infty}\dfrac n{r^n}$ を求めよ。|$0$
 `,[
 ['1.2.3','無限等比級数の和',r=>{const a=r.nz(-6,6),[n,d]=r.of([[1,2],[1,3],[2,3],[1,4],[3,4],[-1,2],[-1,3],[-2,3],[2,5],[-3,4],[3,2],[-4,3]]);const conv=Math.abs(n)<d;return [`初項 $${a}$，公比 $${fr(n,d)}$ の無限等比級数`,conv?`収束し，和は $${fr(a*d,d-n)}$`:'発散する']}],
 ['1.2.2','部分和を求めて極限',r=>{const a=r(1,4),d=r(1,3);return [`$\\displaystyle\\sum_{n=1}^\\infty\\dfrac1{(${lin(d,a-d,'n')})(${lin(d,a,'n')})}$`.replace(/\(n\)/g,'n'),`$${fr(1,a*d)}$`]}],
@@ -64,9 +64,9 @@ A('数学Ⅲ',2,1,R`
 2.1.10|逆関数を求める手順は？|値域を確かめる → $x$ について解く → $x$ と $y$ を入れかえる
 2.1.11|$y=f(x)$ と $y=f^{-1}(x)$ のグラフの関係は？|直線 $y=x$ に関して対称
 2.1.11|逆関数の定義域と値域は，もとの関数の何か。|定義域はもとの値域，値域はもとの定義域
-2.1.11|$b=f(a)$ のとき $f^{-1}(b)=\ ?$|$a$
-2.1.12|$(g\circ f)(x)=\ ?$|$g(f(x))$
-2.1.13|$(f^{-1}\circ f)(x)=\ ?$|$x$
+2.1.11|$b=f(a)$ のとき，$f^{-1}(b)$ の値は？|$a$
+2.1.12|合成関数 $(g\circ f)(x)$ を，$f$ と $g$ を使って表せ。|$g(f(x))$
+2.1.13|$(f^{-1}\circ f)(x)$ を簡単にせよ。|$x$
 2.1.12|$g\circ f$ と $f\circ g$ は等しいか。|一般には等しくない
 2.1.9|逆関数をもつのは，どんな関数か。|値域のどの $y$ にも，$x$ がただ1つ対応する関数
 `,[
@@ -78,11 +78,11 @@ A('数学Ⅲ',2,1,R`
 ]);
 
 A('数学Ⅲ',2,2,R`
-2.2.18|$\displaystyle\lim_{x\to0}\dfrac{\sin x}x=\ ?$|$1$
-2.2.18|$\displaystyle\lim_{x\to0}\dfrac x{\sin x}=\ ?$|$1$
-2.2.19|$\displaystyle\lim_{x\to0}\dfrac{\tan x}x=\ ?$|$1$
-2.2.19|$\displaystyle\lim_{x\to0}\dfrac{1-\cos x}{x^2}=\ ?$|$\dfrac12$
-2.2.19|$\displaystyle\lim_{x\to0}\dfrac{1-\cos x}x=\ ?$|$0$
+2.2.18|$\displaystyle\lim_{x\to0}\dfrac{\sin x}x$ を求めよ。|$1$
+2.2.18|$\displaystyle\lim_{x\to0}\dfrac x{\sin x}$ を求めよ。|$1$
+2.2.19|$\displaystyle\lim_{x\to0}\dfrac{\tan x}x$ を求めよ。|$1$
+2.2.19|$\displaystyle\lim_{x\to0}\dfrac{1-\cos x}{x^2}$ を求めよ。|$\dfrac12$
+2.2.19|$\displaystyle\lim_{x\to0}\dfrac{1-\cos x}x$ を求めよ。|$0$
 2.2.10|$\displaystyle\lim_{x\to a}f(x)=\alpha$ となる条件を，片側極限でいうと？|右側極限と左側極限がともに $\alpha$
 2.2.14|$a>1$ のとき $\displaystyle\lim_{x\to\infty}a^x,\ \lim_{x\to-\infty}a^x$ は？|順に $\infty,\ 0$
 2.2.14|$0<a<1$ のとき $\displaystyle\lim_{x\to\infty}a^x,\ \lim_{x\to-\infty}a^x$ は？|順に $0,\ \infty$
@@ -90,13 +90,13 @@ A('数学Ⅲ',2,2,R`
 2.2.8|$\displaystyle\lim_{x\to+0}\dfrac1x,\ \lim_{x\to-0}\dfrac1x$ は？|順に $\infty,\ -\infty$
 2.2.6|$\displaystyle\lim_{x\to a}\dfrac{f(x)}{g(x)}=\alpha$ で $g(x)\to0$ のとき，必要な条件は？|$\displaystyle\lim_{x\to a}f(x)=0$
 2.2.13|$x\to-\infty$ の極限で，まちがいを防ぐ置き換えは？|$x=-t$ とおき，$t\to\infty$ にする
-2.2.13|$x<0$ のとき $\sqrt{x^2}=\ ?$|$-x$
+2.2.13|$x<0$ のとき，$\sqrt{x^2}$ を，根号を使わずに表せ。|$-x$
 2.2.22|$f(x)$ が $x=a$ で連続である条件は？|$\displaystyle\lim_{x\to a}f(x)=f(a)$
 2.2.23|ガウス記号 $[x]$ の意味は？|$x$ を超えない最大の整数
 2.2.23|$[x]$ と $x$ の大小関係を不等式で表せ。|$x-1<[x]\leqq x$
 2.2.29|中間値の定理は？|閉区間 $[a,\ b]$ で連続で $f(a)\neq f(b)$ ならば，$f(a)$ と $f(b)$ の間の任意の値 $k$ に対し $f(c)=k$ となる $c$ が $a<c<b$ にある
-2.2.30|方程式 $f(x)=0$ が $a<x<b$ に解をもつことを示す条件は？|$[a,\ b]$ で連続で，$f(a)$ と $f(b)$ が異符号
-2.2.27|$x^{2n}$ の極限で場合分けする境目は？|$\abs{x}<1,\ \abs{x}=1,\ \abs{x}>1$
+2.2.30|方程式 $f(x)=0$ が $a<x<b$ に解をもつことを中間値の定理で示すとき，確かめる条件は？|$[a,\ b]$ で連続で，$f(a)$ と $f(b)$ が異符号
+2.2.27|$n\to\infty$ のときの $x^{2n}$ の極限で，$x$ の場合分けの境目は？|$\abs{x}<1,\ \abs{x}=1,\ \abs{x}>1$
 2.2.28|閉区間で連続な関数について，必ずいえることは？|最大値と最小値をもつ
 `,[
 ['2.2.4','因数分解する $\\dfrac00$',r=>{const [a,b]=r.two(-5,5),k=r(-5,5);if(k===a||k===b)return null;return [`$${L}_{x\\to${a}}\\dfrac{${poly([1,-a-b,a*b])}}{${poly([1,-a-k,a*k])}}$`,`$${fr(a-b,a-k)}$`]}],
@@ -112,20 +112,20 @@ A('数学Ⅲ',3,1,R`
 3.1.6|導関数 $f'(x)$ の定義は？|$\displaystyle\lim_{h\to0}\dfrac{f(x+h)-f(x)}h$
 3.1.2|$f(x)$ が $x=a$ で微分可能ならば，$x=a$ で何がいえるか。|連続である
 3.1.2|連続ならば微分可能といえるか。|いえない（例 $y=\abs{x}$ の $x=0$）
-~3.1.10|\{f(x)g(x)\}'|f'(x)g(x)+f(x)g'(x)
-~3.1.11|\left\{\dfrac{f(x)}{g(x)}\right\}'|\dfrac{f'(x)g(x)-f(x)g'(x)}{\{g(x)\}^2}
-~3.1.11|\left\{\dfrac1{g(x)}\right\}'|-\dfrac{g'(x)}{\{g(x)\}^2}
-3.1.13|合成関数の微分 $\{f(g(x))\}'=\ ?$|$f'(g(x))\,g'(x)$
-3.1.13|$y=f(u),\ u=g(x)$ のとき $\dfrac{dy}{dx}=\ ?$|$\dfrac{dy}{du}\cdot\dfrac{du}{dx}$
-3.1.15|逆関数の微分 $\dfrac{dy}{dx}=\ ?$|$\dfrac1{\ \frac{dx}{dy}\ }$
-3.1.16|$(x^r)'=\ ?$（$r$ は有理数）|$rx^{r-1}$
-3.1.16|$(\sqrt x)'=\ ?$|$\dfrac1{2\sqrt x}$
-3.1.12|$\left(\dfrac1x\right)'=\ ?$|$-\dfrac1{x^2}$
-3.1.12|$\left(\dfrac1{x^n}\right)'=\ ?$|$-\dfrac n{x^{n+1}}$
-3.1.14|$[\{f(x)\}^n]'=\ ?$|$n\{f(x)\}^{n-1}f'(x)$
-3.1.14|$\{f(ax+b)\}'=\ ?$|$af'(ax+b)$
-3.1.14|$(\sqrt{f(x)})'=\ ?$|$\dfrac{f'(x)}{2\sqrt{f(x)}}$
-3.1.3|$x=a$ で微分可能か調べるには？|$h\to+0$ と $h\to-0$ のときの平均変化率の極限が一致するか比べる
+3.1.10|$\{f(x)g(x)\}'$ を求めよ。|$f'(x)g(x)+f(x)g'(x)$
+3.1.11|$\left\{\dfrac{f(x)}{g(x)}\right\}'$ を求めよ。|$\dfrac{f'(x)g(x)-f(x)g'(x)}{\{g(x)\}^2}$
+3.1.11|$\left\{\dfrac1{g(x)}\right\}'$ を求めよ。|$-\dfrac{g'(x)}{\{g(x)\}^2}$
+3.1.13|合成関数 $f(g(x))$ の導関数を書け。|$f'(g(x))\,g'(x)$
+3.1.13|$y=f(u),\ u=g(x)$ のとき，$\dfrac{dy}{dx}$ を $\dfrac{dy}{du}$ と $\dfrac{du}{dx}$ で表せ。|$\dfrac{dy}{du}\cdot\dfrac{du}{dx}$
+3.1.15|逆関数の微分で，$\dfrac{dy}{dx}$ を $\dfrac{dx}{dy}$ で表せ。|$\dfrac1{\ \frac{dx}{dy}\ }$
+3.1.16|$r$ が有理数のとき，$(x^r)'$ を求めよ。|$rx^{r-1}$
+3.1.16|$(\sqrt x)'$ を求めよ。|$\dfrac1{2\sqrt x}$
+3.1.12|$\left(\dfrac1x\right)'$ を求めよ。|$-\dfrac1{x^2}$
+3.1.12|$\left(\dfrac1{x^n}\right)'$ を求めよ。|$-\dfrac n{x^{n+1}}$
+3.1.14|$[\{f(x)\}^n]'$ を計算せよ。|$n\{f(x)\}^{n-1}f'(x)$
+3.1.14|$\{f(ax+b)\}'$ を求めよ。|$af'(ax+b)$
+3.1.14|$(\sqrt{f(x)})'$ を求めよ。|$\dfrac{f'(x)}{2\sqrt{f(x)}}$
+3.1.3|$f(x)$ が $x=a$ で微分可能かどうかは，何を比べて調べるか。|$h\to+0$ と $h\to-0$ のときの平均変化率の極限が一致するか比べる
 `,[
 ['3.1.10','積の微分',r=>{const [a,b,k,d]=[r(1,4),r.nz(-4,4),r(1,3),r.nz(-4,4)];return [`$y=(${lin(a,b)})(${poly([k,0,d])})$`,`$y'=${poly([3*a*k,2*b*k,a*d])}$`]}],
 ['3.1.11','商の微分',r=>{const [a,b,k,d]=[r(-4,4),r(-4,4),r(1,3),r.nz(-4,4)];if(!a&&!b||a*d-b*k===0)return null;if(r(0,1))return [`$y=\\dfrac{${lin(a,b)}}{${lin(k,d)}}$`,`$y'=${a*d-b*k<0?'-':''}\\dfrac{${Math.abs(a*d-b*k)}}{(${lin(k,d)})^2}$`];const e=r(1,5);if(!a)return null;return [`$y=\\dfrac{${c(a,'x')}}{x^2+${e}}$`,`$y'=\\dfrac{${poly([-a,0,a*e])}}{(x^2+${e})^2}$`]}],
@@ -135,24 +135,24 @@ A('数学Ⅲ',3,1,R`
 ]);
 
 A('数学Ⅲ',3,2,R`
-~3.2.1|(\sin x)'|\cos x
-~3.2.1|(\cos x)'|-\sin x
-~3.2.1|(\tan x)'|\dfrac1{\cos^2x}
-~3.2.3|(\log x)'|\dfrac1x
-~3.2.3|(\log_ax)'|\dfrac1{x\log a}
-~3.2.7|(e^x)'|e^x
-~3.2.7|(a^x)'|a^x\log a
-3.2.4|$(\log\abs{x})'=\ ?$|$\dfrac1x$
-3.2.4|$\{\log\abs{f(x)}\}'=\ ?$|$\dfrac{f'(x)}{f(x)}$
-3.2.6|$(x^\alpha)'=\ ?$（$\alpha$ は実数）|$\alpha x^{\alpha-1}$
+3.2.1|$(\sin x)'$ を求めよ。|$\cos x$
+3.2.1|$(\cos x)'$ を求めよ。|$-\sin x$
+3.2.1|$(\tan x)'$ を求めよ。|$\dfrac1{\cos^2x}$
+3.2.3|$(\log x)'$ を求めよ。|$\dfrac1x$
+3.2.3|$(\log_ax)'$ を求めよ。|$\dfrac1{x\log a}$
+3.2.7|$(e^x)'$ を求めよ。|$e^x$
+3.2.7|$(a^x)'$ を求めよ。|$a^x\log a$
+3.2.4|$(\log\abs{x})'$ を求めよ。|$\dfrac1x$
+3.2.4|$\{\log\abs{f(x)}\}'$ を求めよ。|$\dfrac{f'(x)}{f(x)}$
+3.2.6|$\alpha$ が実数のとき，$(x^\alpha)'$ を求めよ。|$\alpha x^{\alpha-1}$
 3.2.2|$e$ の定義（$h\to0$ の形）は？|$e=\displaystyle\lim_{h\to0}(1+h)^{\frac1h}$
-3.2.2|$\displaystyle\lim_{n\to\infty}\left(1+\dfrac1n\right)^n=\ ?$|$e$
-3.2.8|$\displaystyle\lim_{x\to0}\dfrac{e^x-1}x=\ ?$|$1$
-3.2.8|$\displaystyle\lim_{x\to0}\dfrac{\log(1+x)}x=\ ?$|$1$
+3.2.2|$\displaystyle\lim_{n\to\infty}\left(1+\dfrac1n\right)^n$ を求めよ。|$e$
+3.2.8|$\displaystyle\lim_{x\to0}\dfrac{e^x-1}x$ を求めよ。|$1$
+3.2.8|$\displaystyle\lim_{x\to0}\dfrac{\log(1+x)}x$ を求めよ。|$1$
 3.2.2|$e$ の値はおよそいくつか。|$2.718$
 3.2.5|$y=x^x$ のような関数は，どう微分するか。|両辺の自然対数をとって微分する（対数微分法）
-3.2.10|$x^2+y^2=r^2$ から $\dfrac{dy}{dx}$ を求めると？|$-\dfrac xy$（$y\neq0$）
-3.2.10|$y^2$ を $x$ で微分すると？|$2y\dfrac{dy}{dx}$
+3.2.10|$x^2+y^2=r^2$ から，$\dfrac{dy}{dx}$ を $x,\ y$ で表せ。|$-\dfrac xy$（$y\neq0$）
+3.2.10|$y$ が $x$ の関数のとき，$y^2$ を $x$ で微分せよ。|$2y\dfrac{dy}{dx}$
 3.2.11|$y=\sin x$ の第 $n$ 次導関数は？|$\sin\left(x+\dfrac{n\pi}2\right)$
 3.2.11|$y=\cos x$ の第 $n$ 次導関数は？|$\cos\left(x+\dfrac{n\pi}2\right)$
 3.2.11|$y=e^{ax}$ の第 $n$ 次導関数は？|$a^ne^{ax}$
@@ -167,23 +167,23 @@ A('数学Ⅲ',3,2,R`
 ]);
 
 A('数学Ⅲ',3,3,R`
-3.3.1|点 $(a,\ f(a))$ における接線は？|$y-f(a)=f'(a)(x-a)$
-3.3.2|点 $(a,\ f(a))$ における法線は？（$f'(a)\neq0$）|$y-f(a)=-\dfrac1{f'(a)}(x-a)$
-3.3.5|平均値の定理の結論は？|$\dfrac{f(b)-f(a)}{b-a}=f'(c),\ a<c<b$ を満たす $c$ がある
-3.3.5|平均値の定理の条件は？|$[a,\ b]$ で連続，$(a,\ b)$ で微分可能
-3.3.14|$f''(x)>0$ の区間で，グラフは？|下に凸
-3.3.14|$f''(x)<0$ の区間で，グラフは？|上に凸
+3.3.1|曲線 $y=f(x)$ 上の点 $(a,\ f(a))$ における接線の方程式を書け。|$y-f(a)=f'(a)(x-a)$
+3.3.2|曲線 $y=f(x)$ 上の点 $(a,\ f(a))$ における法線の方程式を書け。（$f'(a)\neq0$）|$y-f(a)=-\dfrac1{f'(a)}(x-a)$
+3.3.5|平均値の定理で，$a<c<b$ の $c$ について成り立つ式を書け。|$\dfrac{f(b)-f(a)}{b-a}=f'(c),\ a<c<b$ を満たす $c$ がある
+3.3.5|平均値の定理が使えるための，$f(x)$ の条件を答えよ。|$[a,\ b]$ で連続，$(a,\ b)$ で微分可能
+3.3.14|$f''(x)>0$ の区間で，$y=f(x)$ のグラフは上に凸か，下に凸か。|下に凸
+3.3.14|$f''(x)<0$ の区間で，$y=f(x)$ のグラフは上に凸か，下に凸か。|上に凸
 3.3.15|変曲点とは？|凹凸が入れかわる境目の点
 3.3.15|$f''(a)=0$ ならば必ず変曲点か。|限らない。前後で $f''(x)$ の符号が変わることが必要
-3.3.19|$f'(a)=0,\ f''(a)>0$ のとき $f(a)$ は？|極小値
-3.3.19|$f'(a)=0,\ f''(a)<0$ のとき $f(a)$ は？|極大値
-3.3.10|$x=a$ で微分可能で極値をとるとき，$f'(a)=\ ?$|$0$
-3.3.11|極値の候補は，$f'(x)=0$ の点と，もう1つは？|微分可能でない点
-3.3.16|$x=p$ が漸近線になる条件は？|$x\to p+0$ または $x\to p-0$ で $f(x)\to\infty$ か $-\infty$
-3.3.16|$y=ax+b$ が漸近線になる条件は？|$x\to\infty$ または $x\to-\infty$ で $f(x)-(ax+b)\to0$
-3.3.16|漸近線 $y=ax+b$ の $a,\ b$ の求め方は？|$a=\displaystyle\lim\dfrac{f(x)}x,\ b=\lim\{f(x)-ax\}$
-3.3.17|グラフの概形をかくとき調べることは？|定義域，対称性，増減と極値，凹凸と変曲点，漸近線，座標軸との交点
-3.3.7|つねに $f'(x)=0$ の区間で，$f(x)$ は？|定数
+3.3.19|$f'(a)=0,\ f''(a)>0$ のとき，$f(a)$ は極大値か，極小値か。|極小値
+3.3.19|$f'(a)=0,\ f''(a)<0$ のとき，$f(a)$ は極大値か，極小値か。|極大値
+3.3.10|$x=a$ で微分可能で極値をとるとき，$f'(a)$ を求めよ。|$0$
+3.3.11|関数が極値をとる $x$ の候補は，$f'(x)=0$ となる点のほかに，どんな点か。|微分可能でない点
+3.3.16|直線 $x=p$ が曲線 $y=f(x)$ の漸近線になる条件は？|$x\to p+0$ または $x\to p-0$ で $f(x)\to\infty$ か $-\infty$
+3.3.16|直線 $y=ax+b$ が曲線 $y=f(x)$ の漸近線になる条件は？|$x\to\infty$ または $x\to-\infty$ で $f(x)-(ax+b)\to0$
+3.3.16|$x\to\infty$ での漸近線 $y=ax+b$ の $a,\ b$ を求める式を書け。|$a=\displaystyle\lim\dfrac{f(x)}x,\ b=\lim\{f(x)-ax\}$
+3.3.17|グラフの概形をかくとき，調べることを答えよ。|定義域，対称性，増減と極値，凹凸と変曲点，漸近線，座標軸との交点
+3.3.7|つねに $f'(x)=0$ の区間で，$f(x)$ はどんな関数か。|定数
 3.3.4|楕円 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 上の点 $(x_1,\ y_1)$ における接線は？|$\dfrac{x_1x}{a^2}+\dfrac{y_1y}{b^2}=1$
 `,[
 ['3.3.1','接線と法線',r=>{const v=r(0,3),k=r(1,4);const T=[[`$y=e^{x}$ の $x=${k}$ の点における接線`,`$y=e${k===1?'':'^'+k}x${k===1?'':`-${k-1===1?'':k-1}e^${k}`}$`],[`$y=\\log x$ の $x=e${k===1?'':'^'+k}$ の点における接線`,`$y=\\dfrac x{e${k===1?'':'^'+k}}${s(k-1)}$`],[`$y=\\sqrt x$ の $x=${k*k}$ の点における接線`,`$y=\\dfrac1{${2*k}}x+${fr(k,2)}$`],[`$y=\\dfrac1x$ の $x=${k}$ の点における法線`,`$y=${c(k*k,'x')}${sf(1-k**4,k)}$`]];return T[v]}],
@@ -196,18 +196,18 @@ A('数学Ⅲ',3,3,R`
 A('数学Ⅲ',3,4,R`
 3.4.1|開区間や無限区間での最大・最小では，端の値のかわりに何を調べるか。|端での極限
 3.4.4|$x>0$ で $f(x)>g(x)$ を示す基本の手順は？|$F(x)=f(x)-g(x)$ とおき，増減を調べて $F(x)>0$ を示す
-3.4.5|$\displaystyle\lim_{x\to\infty}\dfrac{x^n}{e^x}=\ ?$|$0$
-3.4.5|$\displaystyle\lim_{x\to\infty}\dfrac{\log x}x=\ ?$|$0$
-3.4.5|$\displaystyle\lim_{x\to+0}x\log x=\ ?$|$0$
-3.4.5|$\log x,\ x^n,\ e^x$ を，$x\to\infty$ で大きくなるのが遅い順に|$\log x,\ x^n,\ e^x$
-3.4.11|$x=f(t),\ y=g(t)$ のとき $\dfrac{dy}{dx}=\ ?$|$\dfrac{\ \frac{dy}{dt}\ }{\frac{dx}{dt}}=\dfrac{g'(t)}{f'(t)}$
+3.4.5|$\displaystyle\lim_{x\to\infty}\dfrac{x^n}{e^x}$ を求めよ。|$0$
+3.4.5|$\displaystyle\lim_{x\to\infty}\dfrac{\log x}x$ を求めよ。|$0$
+3.4.5|$\displaystyle\lim_{x\to+0}x\log x$ を求めよ。|$0$
+3.4.5|$\log x,\ x^n,\ e^x$ を，$x\to\infty$ で大きくなるのが遅い順に並べよ。|$\log x,\ x^n,\ e^x$
+3.4.11|$x=f(t),\ y=g(t)$ のとき，$\dfrac{dy}{dx}$ を $t$ についての導関数で表せ。|$\dfrac{\ \frac{dy}{dt}\ }{\frac{dx}{dt}}=\dfrac{g'(t)}{f'(t)}$
 3.4.12|直線上の点 $x=f(t)$ の速度と加速度は？|$v=\dfrac{dx}{dt},\ \alpha=\dfrac{d^2x}{dt^2}$
 3.4.13|平面上の点 $(x,\ y)$ の速さは？|$\sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}$
 3.4.13|平面上の点の加速度の大きさは？|$\sqrt{\left(\dfrac{d^2x}{dt^2}\right)^2+\left(\dfrac{d^2y}{dt^2}\right)^2}$
-3.4.15|$h\fallingdotseq0$ のとき $f(a+h)\fallingdotseq\ ?$|$f(a)+f'(a)h$
-3.4.15|$x\fallingdotseq0$ のとき $(1+x)^r\fallingdotseq\ ?$|$1+rx$
-3.4.15|$x\fallingdotseq0$ のとき $e^x,\ \log(1+x),\ \sin x$ の1次の近似式は？|順に $1+x,\ x,\ x$
-3.4.9|2曲線が $x=t$ で接する条件は？|$f(t)=g(t)$ かつ $f'(t)=g'(t)$
+3.4.15|$h\fallingdotseq0$ のとき，$f(a+h)$ の1次の近似式を書け。|$f(a)+f'(a)h$
+3.4.15|$x\fallingdotseq0$ のとき，$(1+x)^r$ の1次の近似式を書け。|$1+rx$
+3.4.15|$x\fallingdotseq0$ のとき，$e^x,\ \log(1+x),\ \sin x$ の1次の近似式を，それぞれ書け。|順に $1+x,\ x,\ x$
+3.4.9|2曲線 $y=f(x),\ y=g(x)$ が $x=t$ の点で接する条件は？|$f(t)=g(t)$ かつ $f'(t)=g'(t)$
 3.4.8|曲線外の点から引ける接線の本数は，何を数えるか。|接点の $x$ 座標 $t$ の方程式の実数解の個数
 3.4.7|すべての $x$ で $f(x)\geqq k$ となる $k$ の条件は？（$f$ が最小値 $m$ をもつ）|$k\leqq m$
 `,[
@@ -219,31 +219,34 @@ A('数学Ⅲ',3,4,R`
 ]);
 
 A('数学Ⅲ',4,1,R`
-4.1.2|$\displaystyle\int x^\alpha\,dx=\ ?$（$\alpha\neq-1$）|$\dfrac1{\alpha+1}x^{\alpha+1}+C$
-4.1.2|$\displaystyle\int\dfrac1x\,dx=\ ?$|$\log\abs{x}+C$
-4.1.2|$\displaystyle\int\sin x\,dx=\ ?$|$-\cos x+C$
-4.1.2|$\displaystyle\int\cos x\,dx=\ ?$|$\sin x+C$
-4.1.2|$\displaystyle\int\dfrac1{\cos^2x}\,dx=\ ?$|$\tan x+C$
-4.1.2|$\displaystyle\int\dfrac1{\sin^2x}\,dx=\ ?$|$-\dfrac1{\tan x}+C$
-4.1.2|$\displaystyle\int e^x\,dx=\ ?$|$e^x+C$
-4.1.2|$\displaystyle\int a^x\,dx=\ ?$|$\dfrac{a^x}{\log a}+C$
-4.1.2|$\displaystyle\int\dfrac1{\sqrt x}\,dx=\ ?$|$2\sqrt x+C$
-4.1.2|$\displaystyle\int\sqrt x\,dx=\ ?$|$\dfrac23x\sqrt x+C$
-4.1.5|$F'(x)=f(x)$ のとき $\displaystyle\int f(ax+b)\,dx=\ ?$|$\dfrac1aF(ax+b)+C$
-4.1.7|$\displaystyle\int\dfrac{g'(x)}{g(x)}\,dx=\ ?$|$\log\abs{g(x)}+C$
-4.1.7|$\displaystyle\int\tan x\,dx=\ ?$|$-\log\abs{\cos x}+C$
-4.1.6|$\displaystyle\int f(g(x))g'(x)\,dx=\ ?$|$\displaystyle\int f(u)\,du$（$u=g(x)$）
-4.1.11|部分積分法の公式は？|$\displaystyle\int f(x)g'(x)\,dx=f(x)g(x)-\int f'(x)g(x)\,dx$
-4.1.11|$\displaystyle\int\log x\,dx=\ ?$|$x\log x-x+C$
-4.1.15|$\displaystyle\int\sin^2x\,dx=\ ?$|$\dfrac x2-\dfrac{\sin2x}4+C$
-4.1.15|$\displaystyle\int\cos^2x\,dx=\ ?$|$\dfrac x2+\dfrac{\sin2x}4+C$
+4.1.2|$\alpha\neq-1$ のとき，$\displaystyle\int x^\alpha\,dx$ を求めよ。|$\dfrac1{\alpha+1}x^{\alpha+1}+C$
+4.1.2|$\displaystyle\int\dfrac1x\,dx$ を求めよ。|$\log\abs{x}+C$
+4.1.2|$\displaystyle\int\sin x\,dx$ を求めよ。|$-\cos x+C$
+4.1.2|$\displaystyle\int\cos x\,dx$ を求めよ。|$\sin x+C$
+4.1.2|$\displaystyle\int\dfrac1{\cos^2x}\,dx$ を求めよ。|$\tan x+C$
+4.1.2|$\displaystyle\int\dfrac1{\sin^2x}\,dx$ を求めよ。|$-\dfrac1{\tan x}+C$
+4.1.2|$\displaystyle\int e^x\,dx$ を求めよ。|$e^x+C$
+4.1.2|$\displaystyle\int a^x\,dx$ を求めよ。|$\dfrac{a^x}{\log a}+C$
+4.1.2|$\displaystyle\int\dfrac1{\sqrt x}\,dx$ を求めよ。|$2\sqrt x+C$
+4.1.2|$\displaystyle\int\sqrt x\,dx$ を求めよ。|$\dfrac23x\sqrt x+C$
+4.1.5|$F'(x)=f(x)$ のとき，$\displaystyle\int f(ax+b)\,dx$ を $F$ で表せ。|$\dfrac1aF(ax+b)+C$
+4.1.7|$\displaystyle\int\dfrac{g'(x)}{g(x)}\,dx$ を求めよ。|$\log\abs{g(x)}+C$
+4.1.7|$\displaystyle\int\tan x\,dx$ を求めよ。|$-\log\abs{\cos x}+C$
+4.1.6|$\displaystyle\int f(g(x))g'(x)\,dx$ を，$u=g(x)$ とおいた積分で表せ。|$\displaystyle\int f(u)\,du$（$u=g(x)$）
+4.1.11|部分積分法の公式を書け。|$\displaystyle\int f(x)g'(x)\,dx=f(x)g(x)-\int f'(x)g(x)\,dx$
+4.1.11|$\displaystyle\int\log x\,dx$ を求めよ。|$x\log x-x+C$
+4.1.15|$\displaystyle\int\sin^2x\,dx$ を求めよ。|$\dfrac x2-\dfrac{\sin2x}4+C$
+4.1.15|$\displaystyle\int\cos^2x\,dx$ を求めよ。|$\dfrac x2+\dfrac{\sin2x}4+C$
 4.1.15|$\sin^2x,\ \cos^2x$ を積分するために，どう直すか。|$\dfrac{1-\cos2x}2,\ \dfrac{1+\cos2x}2$
 4.1.4|$\displaystyle\int\tan^2x\,dx$ では，$\tan^2x$ をどう直すか。|$\dfrac1{\cos^2x}-1$
 4.1.12|部分積分で，微分する側に優先して選ぶのは？|まず対数関数，なければ多項式
-~4.1.14|\sin\alpha\cos\beta|\dfrac12\{\sin(\alpha+\beta)+\sin(\alpha-\beta)\}
-~4.1.14|\cos\alpha\cos\beta|\dfrac12\{\cos(\alpha+\beta)+\cos(\alpha-\beta)\}
-~4.1.14|\sin\alpha\sin\beta|-\dfrac12\{\cos(\alpha+\beta)-\cos(\alpha-\beta)\}
-4.1.16|$\displaystyle\int\sin^3x\,dx$ は，どう変形して置換するか。|$\sin^3x=(1-\cos^2x)\sin x$ とし，$\cos x=t$ とおく
+4.1.14|$\sin\alpha\cos\beta$ を，和または差の形に直せ。|$\dfrac12\{\sin(\alpha+\beta)+\sin(\alpha-\beta)\}$
+4.1.14|$\dfrac12\{\sin(\alpha+\beta)+\sin(\alpha-\beta)\}$ を積の形に直せ。|$\sin\alpha\cos\beta$
+4.1.14|$\cos\alpha\cos\beta$ を，和または差の形に直せ。|$\dfrac12\{\cos(\alpha+\beta)+\cos(\alpha-\beta)\}$
+4.1.14|$\dfrac12\{\cos(\alpha+\beta)+\cos(\alpha-\beta)\}$ を積の形に直せ。|$\cos\alpha\cos\beta$
+4.1.14|$\sin\alpha\sin\beta$ を，和または差の形に直せ。|$-\dfrac12\{\cos(\alpha+\beta)-\cos(\alpha-\beta)\}$
+4.1.14|$-\dfrac12\{\cos(\alpha+\beta)-\cos(\alpha-\beta)\}$ を積の形に直せ。|$\sin\alpha\sin\beta$
+4.1.16|$\displaystyle\int\sin^3x\,dx$ を求めるとき，$\sin^3x$ をどう変形してから置換するか。|$\sin^3x=(1-\cos^2x)\sin x$ とし，$\cos x=t$ とおく
 `,[
 ['4.1.5','$f(ax+b)$ の不定積分',r=>{const a=r.nz(-5,5),b=r.nz(-5,5),v=r(0,5),X=lin(a,b);if(a===1)return null;const n=r(2,4);return [[`$${I}(${X})^${n}\\,dx$`,`$${frv(1,a*(n+1),`(${X})^${n+1}`)}+C$`],[`$${I}\\dfrac1{${X}}\\,dx$`,`$${frv(1,a,`\\log|${X}|`)}+C$`],[`$${I}e^{${X}}\\,dx$`,`$${frv(1,a,`e^{${X}}`)}+C$`],[`$${I}\\sin(${X})\\,dx$`,`$${frv(-1,a,`\\cos(${X})`)}+C$`],[`$${I}\\cos(${X})\\,dx$`,`$${frv(1,a,`\\sin(${X})`)}+C$`],[`$${I}\\dfrac1{(${X})^2}\\,dx$`,`$${frv(-1,a,`\\cdot\\dfrac1{${X}}`).replace(/^(-?)\\cdot/,'$1')}+C$`]][v]}],
 ['4.1.8','置換積分（$u\'$ を見つける）',r=>{const k=r(1,5),n=r(2,5),v=r(0,6);return [[`$${I}x(x^2+${k})^${n}\\,dx$`,`$\\dfrac1{${2*(n+1)}}(x^2+${k})^${n+1}+C$`],[`$${I}\\dfrac{${k===1?'':k}x}{x^2+${n}}\\,dx$`,`$${frv(k,2,`\\log(x^2+${n})`)}+C$`],[`$${I}\\sin^${n}x\\cos x\\,dx$`,`$\\dfrac1{${n+1}}\\sin^${n+1}x+C$`],[`$${I}\\dfrac{(\\log x)^${n}}x\\,dx$`,`$\\dfrac1{${n+1}}(\\log x)^${n+1}+C$`],[`$${I}xe^{${k===1?'':k}x^2}\\,dx$`,`$\\dfrac1{${2*k}}e^{${k===1?'':k}x^2}+C$`],[`$${I}\\dfrac{e^x}{e^x+${k}}\\,dx$`,`$\\log(e^x+${k})+C$`],[`$${I}\\cos^${n}x\\sin x\\,dx$`,`$-\\dfrac1{${n+1}}\\cos^${n+1}x+C$`]][v]}],
@@ -255,19 +258,19 @@ A('数学Ⅲ',4,1,R`
 A('数学Ⅲ',4,2,R`
 4.2.5|$\sqrt{a^2-x^2}$ を含む定積分は，どう置換するか。|$x=a\sin\theta$
 4.2.5|$\dfrac1{x^2+a^2}$ を含む定積分は，どう置換するか。|$x=a\tan\theta$
-4.2.5|$\displaystyle\int_0^a\sqrt{a^2-x^2}\,dx=\ ?$|$\dfrac{\pi a^2}4$（四分円の面積）
-4.2.5|$\displaystyle\int_0^a\dfrac{dx}{x^2+a^2}=\ ?$|$\dfrac\pi{4a}$
-4.2.7|$f(x)$ が偶関数のとき $\displaystyle\int_{-a}^af(x)\,dx=\ ?$|$2\displaystyle\int_0^af(x)\,dx$
-4.2.7|$f(x)$ が奇関数のとき $\displaystyle\int_{-a}^af(x)\,dx=\ ?$|$0$
+4.2.5|$\displaystyle\int_0^a\sqrt{a^2-x^2}\,dx$ を求めよ。|$\dfrac{\pi a^2}4$（四分円の面積）
+4.2.5|$\displaystyle\int_0^a\dfrac{dx}{x^2+a^2}$ を求めよ。|$\dfrac\pi{4a}$
+4.2.7|$f(x)$ が偶関数のとき，$\displaystyle\int_{-a}^af(x)\,dx$ を，$0$ から $a$ までの定積分で表せ。|$2\displaystyle\int_0^af(x)\,dx$
+4.2.7|$f(x)$ が奇関数のとき，$\displaystyle\int_{-a}^af(x)\,dx$ を求めよ。|$0$
 4.2.6|偶関数と奇関数の定義は？|$f(-x)=f(x)$ が偶関数，$f(-x)=-f(x)$ が奇関数
-4.2.8|定積分の部分積分法は？|$\displaystyle\int_a^bf(x)g'(x)\,dx=\Bigl[f(x)g(x)\Bigr]_a^b-\int_a^bf'(x)g(x)\,dx$
-4.2.10|$\dfrac d{dx}\displaystyle\int_a^xf(t)\,dt=\ ?$|$f(x)$
-4.2.10|$\dfrac d{dx}\displaystyle\int_{h(x)}^{g(x)}f(t)\,dt=\ ?$|$f(g(x))g'(x)-f(h(x))h'(x)$
-4.2.11|$\dfrac d{dx}\displaystyle\int_0^xxf(t)\,dt$ は，まずどうするか。|$x$ を積分の外に出し，積の微分をする
-4.2.12|区分求積法の公式は？|$\displaystyle\lim_{n\to\infty}\dfrac1n\sum_{k=1}^nf\left(\dfrac kn\right)=\int_0^1f(x)\,dx$
+4.2.8|定積分の部分積分法の公式を書け。|$\displaystyle\int_a^bf(x)g'(x)\,dx=\Bigl[f(x)g(x)\Bigr]_a^b-\int_a^bf'(x)g(x)\,dx$
+4.2.10|$\dfrac d{dx}\displaystyle\int_a^xf(t)\,dt$ を求めよ。|$f(x)$
+4.2.10|$\dfrac d{dx}\displaystyle\int_{h(x)}^{g(x)}f(t)\,dt$ を求めよ。|$f(g(x))g'(x)-f(h(x))h'(x)$
+4.2.11|$\dfrac d{dx}\displaystyle\int_0^xxf(t)\,dt$ を求めるとき，はじめにどうするか。|$x$ を積分の外に出し，積の微分をする
+4.2.12|$\displaystyle\lim_{n\to\infty}\dfrac1n\sum_{k=1}^nf\left(\dfrac kn\right)$ を定積分で表せ。|$\displaystyle\lim_{n\to\infty}\dfrac1n\sum_{k=1}^nf\left(\dfrac kn\right)=\int_0^1f(x)\,dx$
 4.2.13|和の極限を定積分に直すとき，まず何をくくり出すか。|$\dfrac1n$
 4.2.14|$[a,\ b]$ で $f(x)\geqq g(x)$ のとき，定積分の大小は？|$\displaystyle\int_a^bf(x)\,dx\geqq\int_a^bg(x)\,dx$
-4.2.16|$I_n=\displaystyle\int_0^{\frac\pi2}\sin^nx\,dx$ の漸化式は？|$I_n=\dfrac{n-1}nI_{n-2}$
+4.2.16|$I_n=\displaystyle\int_0^{\frac\pi2}\sin^nx\,dx$ とするとき，$I_n$ を $I_{n-2}$ で表せ。（$n\geqq2$）|$I_n=\dfrac{n-1}nI_{n-2}$
 4.2.16|$\displaystyle\int_0^{\frac\pi2}\sin^nx\,dx$ と $\displaystyle\int_0^{\frac\pi2}\cos^nx\,dx$ の関係は？|等しい
 4.2.4|定積分で $x=g(t)$ と置換したとき，忘れてはいけないことは？|積分区間を $t$ の区間に取り替える
 4.2.9|$\displaystyle\int e^x\sin x\,dx$ の求め方は？|部分積分を2回行い，現れたもとの積分を $I$ とおいて解く
@@ -282,22 +285,22 @@ A('数学Ⅲ',4,2,R`
 ]);
 
 A('数学Ⅲ',4,3,R`
-4.3.1|$f(x)\geqq g(x)$（$a\leqq x\leqq b$）のとき，2曲線の間の面積は？|$\displaystyle\int_a^b\{f(x)-g(x)\}\,dx$
-4.3.3|曲線 $x=g(y)$（$g(y)\geqq0$）と $y$ 軸の間の，$c\leqq y\leqq d$ の面積は？|$\displaystyle\int_c^dg(y)\,dy$
+4.3.1|$a\leqq x\leqq b$ で $f(x)\geqq g(x)$ のとき，この範囲で2曲線 $y=f(x),\ y=g(x)$ の間の面積を定積分で表せ。|$\displaystyle\int_a^b\{f(x)-g(x)\}\,dx$
+4.3.3|曲線 $x=g(y)$（$g(y)\geqq0$）と $y$ 軸の間の，$c\leqq y\leqq d$ の部分の面積を定積分で表せ。|$\displaystyle\int_c^dg(y)\,dy$
 4.3.6|$x=f(t),\ y=g(t)$ で表された曲線の面積 $\displaystyle\int_a^by\,dx$ を $t$ で表せ。|$\displaystyle\int_\alpha^\beta g(t)f'(t)\,dt$（$a=f(\alpha),\ b=f(\beta)$）
-4.3.8|断面積 $S(x)$ の立体の体積は？|$\displaystyle\int_a^bS(x)\,dx$
-4.3.10|$y=f(x)$ と $x$ 軸の間を $x$ 軸のまわりに1回転した体積は？|$\pi\displaystyle\int_a^b\{f(x)\}^2\,dx$
-4.3.10|$x=g(y)$ と $y$ 軸の間を $y$ 軸のまわりに1回転した体積は？|$\pi\displaystyle\int_c^d\{g(y)\}^2\,dy$
-4.3.11|$f(x)\geqq g(x)\geqq0$ で挟まれた部分を $x$ 軸のまわりに回した体積は？|$\pi\displaystyle\int_a^b\bigl[\{f(x)\}^2-\{g(x)\}^2\bigr]\,dx$
-4.3.11|回転軸をまたぐ図形を回すときの注意は？|片側の部分を軸で折り返して，重なりを考える
-4.3.14|媒介変数表示された曲線の長さは？|$\displaystyle\int_\alpha^\beta\sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}\,dt$
-4.3.15|$y=f(x)$ の曲線の長さは？|$\displaystyle\int_a^b\sqrt{1+\{f'(x)\}^2}\,dx$
-4.3.17|速度 $v$ の点の，$t=t_1$ から $t_2$ までの位置の変化量は？|$\displaystyle\int_{t_1}^{t_2}v\,dt$
-4.3.17|速度 $v$ の点の，$t=t_1$ から $t_2$ までの道のりは？|$\displaystyle\int_{t_1}^{t_2}\abs{v}\,dt$
-4.3.18|平面上の点の道のりは？|$\displaystyle\int_{t_1}^{t_2}\sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}\,dt$
+4.3.8|$x$ 軸に垂直な切り口の面積が $S(x)$ の立体の，$x=a$ から $x=b$ までの体積を定積分で表せ。|$\displaystyle\int_a^bS(x)\,dx$
+4.3.10|$y=f(x)$ と $x$ 軸の間の $a\leqq x\leqq b$ の部分を，$x$ 軸のまわりに1回転した立体の体積を定積分で表せ。|$\pi\displaystyle\int_a^b\{f(x)\}^2\,dx$
+4.3.10|$x=g(y)$ と $y$ 軸の間の $c\leqq y\leqq d$ の部分を，$y$ 軸のまわりに1回転した立体の体積を定積分で表せ。|$\pi\displaystyle\int_c^d\{g(y)\}^2\,dy$
+4.3.11|$a\leqq x\leqq b$ で $f(x)\geqq g(x)\geqq0$ のとき，2曲線で挟まれた部分を $x$ 軸のまわりに1回転した立体の体積を定積分で表せ。|$\pi\displaystyle\int_a^b\bigl[\{f(x)\}^2-\{g(x)\}^2\bigr]\,dx$
+4.3.11|回転軸をまたぐ図形を回転させるとき，体積を求める前に何をするか。|片側の部分を軸で折り返して，重なりを考える
+4.3.14|曲線 $x=f(t),\ y=g(t)\ (\alpha\leqq t\leqq\beta)$ の長さを定積分で表せ。|$\displaystyle\int_\alpha^\beta\sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}\,dt$
+4.3.15|曲線 $y=f(x)\ (a\leqq x\leqq b)$ の長さを定積分で表せ。|$\displaystyle\int_a^b\sqrt{1+\{f'(x)\}^2}\,dx$
+4.3.17|数直線上を速度 $v$ で動く点の，$t=t_1$ から $t=t_2$ までの位置の変化量を定積分で表せ。|$\displaystyle\int_{t_1}^{t_2}v\,dt$
+4.3.17|数直線上を速度 $v$ で動く点の，$t=t_1$ から $t=t_2$ までの道のりを定積分で表せ。|$\displaystyle\int_{t_1}^{t_2}\abs{v}\,dt$
+4.3.18|平面上を動く点 $(x,\ y)$ の，$t=t_1$ から $t=t_2$ までの道のりを定積分で表せ。|$\displaystyle\int_{t_1}^{t_2}\sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}\,dt$
 4.3.5|楕円 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ の面積は？|$\pi ab$
-4.3.20|$\dfrac{dy}{dx}=f(x)g(y)$ の解き方は？|$\dfrac1{g(y)}\,dy=f(x)\,dx$ と分けて両辺を積分する
-4.3.20|$\dfrac{dy}{dx}=ky$ の解は？|$y=Ce^{kx}$（$C$ は任意の定数）
+4.3.20|微分方程式 $\dfrac{dy}{dx}=f(x)g(y)$ は，どう変形して解くか。|$\dfrac1{g(y)}\,dy=f(x)\,dx$ と分けて両辺を積分する
+4.3.20|微分方程式 $\dfrac{dy}{dx}=ky$ の解は？|$y=Ce^{kx}$（$C$ は任意の定数）
 4.3.16|曲線の長さで $\sqrt{(\ \ )^2}$ を外すとき，確かめることは？|中身の符号（絶対値がつく）
 `,[
 ['4.3.1','面積',r=>{const a=r(1,4),v=r(0,4);return [[`$y=e^x$，$x$ 軸，$y$ 軸，$x=${a}$ で囲まれた部分の面積`,`$e${a===1?'':'^'+a}-1$`],[`$y=\\sin ${c(a,'x')}\\ (0\\leqq x\\leqq${pi(1,a)})$ と $x$ 軸で囲まれた部分の面積`,`$${fr(2,a)}$`],[`$y=\\dfrac{${a}}x$，$x$ 軸，$x=1,\\ x=e$ で囲まれた部分の面積`,`$${a}$`],[`$y=\\sqrt x$ と $y=\\dfrac x{${a+1}}$ で囲まれた部分の面積`,`$${fr((a+1)**3,6)}$`],[`楕円 $\\dfrac{x^2}{${(a+1)**2}}+\\dfrac{y^2}{${a*a}}=1$ で囲まれた部分の面積`.replace('\\dfrac{y^2}{1}','y^2'),`$${a*(a+1)}\\pi$`]][v]}],
@@ -309,28 +312,28 @@ A('数学Ⅲ',4,3,R`
 ]);
 
 A('数学C',1,1,R`
-1.1.6|$\ora{AB}+\ora{BC}=\ ?$|$\ora{AC}$
+1.1.6|$\ora{AB}+\ora{BC}$ を1つのベクトルで表せ。|$\ora{AC}$
 1.1.8|$\ora{AB}$ を始点 $\mathrm O$ のベクトルで表せ。|$\ora{OB}-\ora{OA}$
-1.1.8|$\ora{OA}-\ora{OB}=\ ?$|$\ora{BA}$
+1.1.8|$\ora{OA}-\ora{OB}$ を1つのベクトルで表せ。|$\ora{BA}$
 1.1.3|$\ora{BA}$ を $\ora{AB}$ で表せ。|$-\ora{AB}$
 1.1.12|$\vec a\neq\vec0,\ \vec b\neq\vec0$ が平行である条件は？|$\vec b=k\vec a$ となる実数 $k$ がある
 1.1.14|$\vec a$ と同じ向きの単位ベクトルは？|$\dfrac{\vec a}{\abs{\vec a}}$
 1.1.16|$\vec a,\ \vec b$ が1次独立のとき，平面上のベクトル $\vec p$ はどう表せるか。|$\vec p=s\vec a+t\vec b$ の形に，ただ1通りに表せる
-1.1.17|$\vec a,\ \vec b$ が1次独立で $s\vec a+t\vec b=s'\vec a+t'\vec b$ のとき？|$s=s',\ t=t'$
+1.1.17|$\vec a,\ \vec b$ が1次独立で $s\vec a+t\vec b=s'\vec a+t'\vec b$ のとき，係数の間に成り立つ関係は？|$s=s',\ t=t'$
 1.1.19|$\vec a=(a_1,\ a_2)$ の大きさは？|$\sqrt{a_1^2+a_2^2}$
 1.1.21|$\mathrm A(a_1,\ a_2),\ \mathrm B(b_1,\ b_2)$ のとき $\ora{AB}$ の成分は？|$(b_1-a_1,\ b_2-a_2)$
-1.1.22|$\vec a=(a_1,\ a_2),\ \vec b=(b_1,\ b_2)$ が平行である条件は？（成分）|$a_1b_2-a_2b_1=0$
-1.1.23|内積 $\vec a\cdot\vec b$ の定義は？|$\abs{\vec a}\abs{\vec b}\cos\theta$
-1.1.25|内積 $\vec a\cdot\vec b$ を成分で表せ。|$a_1b_1+a_2b_2$
-1.1.24|$\vec a\neq\vec0,\ \vec b\neq\vec0$ が垂直である条件は？|$\vec a\cdot\vec b=0$
-1.1.26|なす角の $\cos\theta$ は？|$\dfrac{\vec a\cdot\vec b}{\abs{\vec a}\abs{\vec b}}$
-1.1.27|$\vec a\cdot\vec a=\ ?$|$\abs{\vec a}^2$
-~1.1.28|\abs{\vec a+\vec b}^2|\abs{\vec a}^2+2\vec a\cdot\vec b+\abs{\vec b}^2
-~1.1.28|\abs{\vec a-\vec b}^2|\abs{\vec a}^2-2\vec a\cdot\vec b+\abs{\vec b}^2
-~1.1.28|(\vec a+\vec b)\cdot(\vec a-\vec b)|\abs{\vec a}^2-\abs{\vec b}^2
-1.1.30|内積のとりうる範囲は？|$-\abs{\vec a}\abs{\vec b}\leqq\vec a\cdot\vec b\leqq\abs{\vec a}\abs{\vec b}$
-1.1.31|$\ora{OA}=\vec a,\ \ora{OB}=\vec b$ の $\triangle\mathrm{OAB}$ の面積は？（内積）|$\dfrac12\sqrt{\abs{\vec a}^2\abs{\vec b}^2-(\vec a\cdot\vec b)^2}$
-1.1.31|$\vec a=(a_1,\ a_2),\ \vec b=(b_1,\ b_2)$ の $\triangle\mathrm{OAB}$ の面積は？（成分）|$\dfrac12\abs{a_1b_2-a_2b_1}$
+1.1.22|$\vec0$ でない $\vec a=(a_1,\ a_2),\ \vec b=(b_1,\ b_2)$ が平行である条件を，成分で書け。|$a_1b_2-a_2b_1=0$
+1.1.23|$\vec a,\ \vec b$ のなす角を $\theta$ とするとき，内積 $\vec a\cdot\vec b$ の定義の式を書け。|$\abs{\vec a}\abs{\vec b}\cos\theta$
+1.1.25|$\vec a=(a_1,\ a_2),\ \vec b=(b_1,\ b_2)$ のとき，内積 $\vec a\cdot\vec b$ を成分で表せ。|$a_1b_1+a_2b_2$
+1.1.24|$\vec0$ でない $\vec a,\ \vec b$ が垂直である条件を，内積で書け。|$\vec a\cdot\vec b=0$
+1.1.26|$\vec0$ でない $\vec a,\ \vec b$ のなす角を $\theta$ とするとき，$\cos\theta$ を内積で表せ。|$\dfrac{\vec a\cdot\vec b}{\abs{\vec a}\abs{\vec b}}$
+1.1.27|$\vec a\cdot\vec a$ を $\abs{\vec a}$ で表せ。|$\abs{\vec a}^2$
+1.1.28|$\abs{\vec a+\vec b}^2$ を展開せよ。|$\abs{\vec a}^2+2\vec a\cdot\vec b+\abs{\vec b}^2$
+1.1.28|$\abs{\vec a-\vec b}^2$ を展開せよ。|$\abs{\vec a}^2-2\vec a\cdot\vec b+\abs{\vec b}^2$
+1.1.28|$(\vec a+\vec b)\cdot(\vec a-\vec b)$ を展開せよ。|$\abs{\vec a}^2-\abs{\vec b}^2$
+1.1.30|内積 $\vec a\cdot\vec b$ のとりうる値の範囲を，$\abs{\vec a},\ \abs{\vec b}$ で表せ。|$-\abs{\vec a}\abs{\vec b}\leqq\vec a\cdot\vec b\leqq\abs{\vec a}\abs{\vec b}$
+1.1.31|$\ora{OA}=\vec a,\ \ora{OB}=\vec b$ のとき，$\triangle\mathrm{OAB}$ の面積を，大きさと内積で表せ。|$\dfrac12\sqrt{\abs{\vec a}^2\abs{\vec b}^2-(\vec a\cdot\vec b)^2}$
+1.1.31|$\ora{OA}=(a_1,\ a_2),\ \ora{OB}=(b_1,\ b_2)$ のとき，$\triangle\mathrm{OAB}$ の面積を成分で表せ。|$\dfrac12\abs{a_1b_2-a_2b_1}$
 1.1.32|$\vec b$ の $\vec a$ への正射影ベクトルは？|$\dfrac{\vec a\cdot\vec b}{\abs{\vec a}^2}\vec a$
 `,[
 ['1.1.20','成分の計算と大きさ',r=>{const a=[r(-5,5),r(-5,5)],b=[r(-5,5),r(-5,5)],k=r.nz(-3,3),m=r.nz(-3,3),x=k*a[0]+m*b[0],y=k*a[1]+m*b[1];return [`$\\vec a=${vec(...a)},\\ \\vec b=${vec(...b)}$ のとき $${c(k,'\\vec a')}${p(m,'\\vec b')}$ と，その大きさ`,`$${vec(x,y)}$，大きさ $${rt(x*x+y*y)}$`]}],
@@ -342,22 +345,22 @@ A('数学C',1,1,R`
 ]);
 
 A('数学C',1,2,R`
-1.2.3|$\mathrm A(\vec a),\ \mathrm B(\vec b)$ を結ぶ線分を $m:n$ に内分する点は？|$\dfrac{n\vec a+m\vec b}{m+n}$
-1.2.3|$\mathrm A(\vec a),\ \mathrm B(\vec b)$ を結ぶ線分を $m:n$ に外分する点は？|$\dfrac{-n\vec a+m\vec b}{m-n}$
-1.2.3|線分 $\mathrm{AB}$ の中点は？|$\dfrac{\vec a+\vec b}2$
-1.2.4|$\triangle\mathrm{ABC}$ の重心の位置ベクトルは？|$\dfrac{\vec a+\vec b+\vec c}3$
+1.2.3|2点 $\mathrm A(\vec a),\ \mathrm B(\vec b)$ を結ぶ線分を $m:n$ に内分する点の位置ベクトルは？|$\dfrac{n\vec a+m\vec b}{m+n}$
+1.2.3|2点 $\mathrm A(\vec a),\ \mathrm B(\vec b)$ を結ぶ線分を $m:n$ に外分する点の位置ベクトルは？|$\dfrac{-n\vec a+m\vec b}{m-n}$
+1.2.3|2点 $\mathrm A(\vec a),\ \mathrm B(\vec b)$ を結ぶ線分の中点の位置ベクトルは？|$\dfrac{\vec a+\vec b}2$
+1.2.4|3点 $\mathrm A(\vec a),\ \mathrm B(\vec b),\ \mathrm C(\vec c)$ を頂点とする三角形の重心の位置ベクトルは？|$\dfrac{\vec a+\vec b+\vec c}3$
 1.2.6|3点 $\mathrm A,\ \mathrm B,\ \mathrm C$ が一直線上にある条件は？|$\ora{AC}=k\ora{AB}$ となる実数 $k$ がある
-1.2.7|点 $\mathrm P$ が直線 $\mathrm{AB}$ 上にある条件は？（$\ora{OP}=s\ora{OA}+t\ora{OB}$）|$s+t=1$
+1.2.7|$\ora{OP}=s\ora{OA}+t\ora{OB}$ の点 $\mathrm P$ が直線 $\mathrm{AB}$ 上にあるための，$s,\ t$ の条件は？|$s+t=1$
 1.2.17|$\ora{OP}=s\ora{OA}+t\ora{OB}$，$s+t=1,\ s\geqq0,\ t\geqq0$ の点 $\mathrm P$ の存在範囲は？|線分 $\mathrm{AB}$
-1.2.17|$s+t\leqq1,\ s\geqq0,\ t\geqq0$ の点 $\mathrm P$ の存在範囲は？|$\triangle\mathrm{OAB}$ の周と内部
-1.2.17|$0\leqq s\leqq1,\ 0\leqq t\leqq1$ の点 $\mathrm P$ の存在範囲は？|$\mathrm{OA},\ \mathrm{OB}$ を隣り合う2辺とする平行四辺形の周と内部
+1.2.17|$\ora{OP}=s\ora{OA}+t\ora{OB}$，$s+t\leqq1,\ s\geqq0,\ t\geqq0$ の点 $\mathrm P$ の存在範囲は？|$\triangle\mathrm{OAB}$ の周と内部
+1.2.17|$\ora{OP}=s\ora{OA}+t\ora{OB}$，$0\leqq s\leqq1,\ 0\leqq t\leqq1$ の点 $\mathrm P$ の存在範囲は？|$\mathrm{OA},\ \mathrm{OB}$ を隣り合う2辺とする平行四辺形の周と内部
 1.2.15|点 $\mathrm A(\vec a)$ を通り $\vec d$ に平行な直線のベクトル方程式は？|$\vec p=\vec a+t\vec d$
 1.2.16|2点 $\mathrm A(\vec a),\ \mathrm B(\vec b)$ を通る直線のベクトル方程式は？|$\vec p=(1-t)\vec a+t\vec b$
 1.2.20|点 $\mathrm A(\vec a)$ を通り $\vec n$ に垂直な直線のベクトル方程式は？|$\vec n\cdot(\vec p-\vec a)=0$
 1.2.19|直線 $ax+by+c=0$ の法線ベクトルは？|$(a,\ b)$
 1.2.22|中心 $\mathrm C(\vec c)$，半径 $r$ の円のベクトル方程式は？|$\abs{\vec p-\vec c}=r$
 1.2.23|$\mathrm A(\vec a),\ \mathrm B(\vec b)$ を直径の両端とする円のベクトル方程式は？|$(\vec p-\vec a)\cdot(\vec p-\vec b)=0$
-1.2.24|中心 $\mathrm C(\vec c)$ の円上の点 $\mathrm P_0(\vec{p_0})$ における接線は？|$(\vec{p_0}-\vec c)\cdot(\vec p-\vec{p_0})=0$
+1.2.24|中心 $\mathrm C(\vec c)$，半径 $r$ の円上の点 $\mathrm P_0(\vec{p_0})$ における接線のベクトル方程式は？|$(\vec{p_0}-\vec c)\cdot(\vec p-\vec{p_0})=0$
 1.2.11|$\angle\mathrm{AOB}$ の二等分線の方向は，どう表せるか。|$\dfrac{\vec a}{\abs{\vec a}}+\dfrac{\vec b}{\abs{\vec b}}$
 1.2.9|2直線の交点の位置ベクトルは，どう求めるか。|2通りに表し，1次独立を使って係数を比べる
 1.2.13|$l\ora{PA}+m\ora{PB}+n\ora{PC}=\vec0$ の点 $\mathrm P$ について，面積比 $\triangle\mathrm{PBC}:\triangle\mathrm{PCA}:\triangle\mathrm{PAB}$ は？（$l,\ m,\ n$ は正）|$l:m:n$
@@ -373,25 +376,25 @@ const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],do
 const plane=(n,k)=>{let g=gcd(gcd(gcd(n[0],n[1]),n[2]),k)||1;const f=n.find(x=>x);if(f<0)g=-g;const q=n.map(x=>x/g);let t='';['x','y','z'].forEach((w,i)=>{if(q[i])t+=t?p(q[i],w):c(q[i],w)});return t+s(k/g)+'=0'};
 A('数学C',1,3,R`
 1.3.3|空間の2点 $(x_1,\ y_1,\ z_1),\ (x_2,\ y_2,\ z_2)$ の距離は？|$\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$
-1.3.2|点 $(a,\ b,\ c)$ を通り $xy$ 平面に平行な平面は？|$z=c$
+1.3.2|点 $(a,\ b,\ c)$ を通り，$xy$ 平面に平行な平面の方程式は？|$z=c$
 1.3.1|点 $(a,\ b,\ c)$ と $xy$ 平面に関して対称な点は？|$(a,\ b,\ -c)$
 1.3.1|点 $(a,\ b,\ c)$ と $z$ 軸に関して対称な点は？|$(-a,\ -b,\ c)$
 1.3.7|$\vec a=(a_1,\ a_2,\ a_3)$ の大きさは？|$\sqrt{a_1^2+a_2^2+a_3^2}$
-1.3.9|空間のベクトルの内積を成分で表せ。|$a_1b_1+a_2b_2+a_3b_3$
+1.3.9|$\vec a=(a_1,\ a_2,\ a_3),\ \vec b=(b_1,\ b_2,\ b_3)$ の内積を成分で表せ。|$a_1b_1+a_2b_2+a_3b_3$
 1.3.6|空間のベクトル $\vec p$ は，1次独立な $\vec a,\ \vec b,\ \vec c$ でどう表せるか。|$\vec p=s\vec a+t\vec b+u\vec c$ の形に，ただ1通りに表せる
-1.3.12|点 $\mathrm P$ が平面 $\mathrm{ABC}$ 上にある条件は？（$\ora{AP}$ で）|$\ora{AP}=s\ora{AB}+t\ora{AC}$ となる実数 $s,\ t$ がある
+1.3.12|点 $\mathrm P$ が平面 $\mathrm{ABC}$ 上にある条件を，$\ora{AP},\ \ora{AB},\ \ora{AC}$ で書け。|$\ora{AP}=s\ora{AB}+t\ora{AC}$ となる実数 $s,\ t$ がある
 1.3.13|$\ora{OP}=s\ora{OA}+t\ora{OB}+u\ora{OC}$ の点 $\mathrm P$ が平面 $\mathrm{ABC}$ 上にある条件は？|$s+t+u=1$
 1.3.16|$\vec n$ が平面 $\mathrm{ABC}$ に垂直である条件は？|$\vec n\cdot\ora{AB}=0$ かつ $\vec n\cdot\ora{AC}=0$
 1.3.19|中心 $(a,\ b,\ c)$，半径 $r$ の球面の方程式は？|$(x-a)^2+(y-b)^2+(z-c)^2=r^2$
 1.3.20|半径 $R$ の球面を，中心からの距離 $d$ の平面で切った円の半径は？|$\sqrt{R^2-d^2}$
-1.3.21|外積 $\vec a\times\vec b$ の成分は？|$(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)$
-1.3.22|外積 $\vec a\times\vec b$ の向きの性質は？|$\vec a$ にも $\vec b$ にも垂直
-1.3.23|$\abs{\vec a\times\vec b}$ は，何の面積か。|$\vec a,\ \vec b$ を隣り合う2辺とする平行四辺形の面積
-1.3.25|$\vec a,\ \vec b,\ \vec c$ を3辺とする四面体の体積は？|$\dfrac16\abs{(\vec a\times\vec b)\cdot\vec c}$
-1.3.26|点 $(x_1,\ y_1,\ z_1)$ を通り，法線ベクトル $(a,\ b,\ c)$ の平面は？|$a(x-x_1)+b(y-y_1)+c(z-z_1)=0$
+1.3.21|$\vec a=(a_1,\ a_2,\ a_3),\ \vec b=(b_1,\ b_2,\ b_3)$ のとき，外積 $\vec a\times\vec b$ の成分を書け。|$(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)$
+1.3.22|外積 $\vec a\times\vec b$ は，$\vec a,\ \vec b$ とどんな位置関係にあるか。|$\vec a$ にも $\vec b$ にも垂直
+1.3.23|$\abs{\vec a\times\vec b}$ は，どんな図形の面積に等しいか。|$\vec a,\ \vec b$ を隣り合う2辺とする平行四辺形の面積
+1.3.25|$\vec a,\ \vec b,\ \vec c$ を3辺とする四面体の体積を，外積と内積で表せ。|$\dfrac16\abs{(\vec a\times\vec b)\cdot\vec c}$
+1.3.26|点 $(x_1,\ y_1,\ z_1)$ を通り，$(a,\ b,\ c)$ を法線ベクトルとする平面の方程式は？|$a(x-x_1)+b(y-y_1)+c(z-z_1)=0$
 1.3.28|点 $(x_1,\ y_1,\ z_1)$ と平面 $ax+by+cz+d=0$ の距離は？|$\dfrac{\abs{ax_1+by_1+cz_1+d}}{\sqrt{a^2+b^2+c^2}}$
-1.3.29|点 $(x_1,\ y_1,\ z_1)$ を通り，方向ベクトル $(l,\ m,\ n)$ の直線は？（$lmn\neq0$）|$\dfrac{x-x_1}l=\dfrac{y-y_1}m=\dfrac{z-z_1}n$
-1.3.26|座標軸と $(a,\ 0,\ 0),\ (0,\ b,\ 0),\ (0,\ 0,\ c)$ で交わる平面は？|$\dfrac xa+\dfrac yb+\dfrac zc=1$
+1.3.29|点 $(x_1,\ y_1,\ z_1)$ を通り，$(l,\ m,\ n)$ を方向ベクトルとする直線の方程式は？（$lmn\neq0$）|$\dfrac{x-x_1}l=\dfrac{y-y_1}m=\dfrac{z-z_1}n$
+1.3.26|座標軸と3点 $(a,\ 0,\ 0),\ (0,\ b,\ 0),\ (0,\ 0,\ c)$ で交わる平面の方程式は？|$\dfrac xa+\dfrac yb+\dfrac zc=1$
 `,[
 ['1.3.8','大きさと2点間の距離',r=>{const a=v3(r,5),b=v3(r,5),d=a.map((x,i)=>b[i]-x);if(!dot(d,d))return null;return [`$\\mathrm A${vec(...a)},\\ \\mathrm B${vec(...b)}$ のとき $\\overrightarrow{\\mathrm{AB}}$ と，その大きさ`,`$${vec(...d)}$，大きさ $${rt(dot(d,d))}$`]}],
 ['1.3.9','内積とcosθ',r=>{const a=v3(r,3),b=v3(r,3),A2=dot(a,a),B2=dot(b,b),d=dot(a,b);if(!A2||!B2)return null;const [m,n]=sq(A2*B2);return [`$\\vec a=${vec(...a)},\\ \\vec b=${vec(...b)}$ の内積と $\\cos\\theta$`,`内積 $${d}$，$\\cos\\theta=${d===0?0:rtf(d,A2*B2,A2*B2)}$`]}],
@@ -406,26 +409,26 @@ A('数学C',2,1,R`
 2.1.2|$z$ と $\overline z$ は，どの直線に関して対称か。|実軸
 2.1.2|$z$ と $-\overline z$ は，どの直線に関して対称か。|虚軸
 2.1.2|$z$ と $-z$ の位置関係は？|原点に関して対称
-~2.1.3|\overline{\alpha+\beta}|\overline\alpha+\overline\beta
-~2.1.3|\overline{\alpha\beta}|\overline\alpha\,\overline\beta
-2.1.4|$z$ が実数である条件は？（共役）|$\overline z=z$
-2.1.4|$z$ が純虚数である条件は？（共役）|$\overline z=-z$ かつ $z\neq0$
-2.1.4|$z=a+bi$ のとき $z+\overline z=\ ?$|$2a$
-2.1.5|$\abs{a+bi}=\ ?$|$\sqrt{a^2+b^2}$
-2.1.6|$z\overline z=\ ?$|$\abs{z}^2$
-2.1.6|$\abs{z}=1$ のとき $\overline z=\ ?$|$\dfrac1z$
+2.1.3|$\overline{\alpha+\beta}$ を $\overline\alpha$ と $\overline\beta$ で表せ。|$\overline\alpha+\overline\beta$
+2.1.3|$\overline{\alpha\beta}$ を $\overline\alpha$ と $\overline\beta$ で表せ。|$\overline\alpha\,\overline\beta$
+2.1.4|複素数 $z$ が実数である条件を，$\overline z$ を使って書け。|$\overline z=z$
+2.1.4|複素数 $z$ が純虚数である条件を，$\overline z$ を使って書け。|$\overline z=-z$ かつ $z\neq0$
+2.1.4|$z=a+bi$ のとき，$z+\overline z$ を $a,\ b$ で表せ。|$2a$
+2.1.5|$\abs{a+bi}$ を $a,\ b$ で表せ。|$\sqrt{a^2+b^2}$
+2.1.6|$z\overline z$ を $\abs{z}$ で表せ。|$\abs{z}^2$
+2.1.6|$\abs{z}=1$ のとき，$\overline z$ を $z$ で表せ。|$\dfrac1z$
 2.1.9|2点 $\alpha,\ \beta$ の距離は？|$\abs{\beta-\alpha}$
-2.1.11|極形式とは？|$z=r(\cos\theta+i\sin\theta)$（$r=\abs{z}$，$\theta=\arg z$）
-2.1.12|$z_1z_2$ の絶対値と偏角は？|$\abs{z_1}\abs{z_2}$，$\arg z_1+\arg z_2$
-2.1.12|$\dfrac{z_1}{z_2}$ の絶対値と偏角は？|$\dfrac{\abs{z_1}}{\abs{z_2}}$，$\arg z_1-\arg z_2$
-2.1.13|$z=r(\cos\theta+i\sin\theta)$ のとき $\overline z$ の極形式は？|$r\{\cos(-\theta)+i\sin(-\theta)\}$
-2.1.14|点 $z$ を原点のまわりに $\theta$ 回転した点は？|$(\cos\theta+i\sin\theta)z$
+2.1.11|$0$ でない複素数 $z$ の絶対値を $r$，偏角を $\theta$ とするとき，$z$ の極形式を書け。|$z=r(\cos\theta+i\sin\theta)$（$r=\abs{z}$，$\theta=\arg z$）
+2.1.12|$z_1z_2$ の絶対値と偏角を，$z_1,\ z_2$ の絶対値と偏角で表せ。|$\abs{z_1}\abs{z_2}$，$\arg z_1+\arg z_2$
+2.1.12|$\dfrac{z_1}{z_2}$ の絶対値と偏角を，$z_1,\ z_2$ の絶対値と偏角で表せ。|$\dfrac{\abs{z_1}}{\abs{z_2}}$，$\arg z_1-\arg z_2$
+2.1.13|$z=r(\cos\theta+i\sin\theta)$ のとき，$\overline z$ を極形式で表せ。|$r\{\cos(-\theta)+i\sin(-\theta)\}$
+2.1.14|点 $z$ を原点のまわりに $\theta$ 回転した点を表す複素数は？|$(\cos\theta+i\sin\theta)z$
 2.1.15|$z$ に $i$ を掛けると，点はどう動くか。|原点のまわりに $\dfrac\pi2$ 回転する
-2.1.16|ド・モアブルの定理は？|$(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$（$n$ は整数）
-2.1.19|1の $n$ 乗根は？|$\cos\dfrac{2k\pi}n+i\sin\dfrac{2k\pi}n$（$k=0,\ 1,\ \cdots,\ n-1$）
+2.1.16|ド・モアブルの定理を書け。|$(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$（$n$ は整数）
+2.1.19|1の $n$ 乗根を，極形式で書け。|$\cos\dfrac{2k\pi}n+i\sin\dfrac{2k\pi}n$（$k=0,\ 1,\ \cdots,\ n-1$）
 2.1.19|1の $n$ 乗根は，複素数平面上でどう並ぶか。|点 $1$ を1つの頂点とし，単位円に内接する正 $n$ 角形の頂点
 2.1.7|原点と2点 $\alpha,\ \beta$（$\alpha\neq0$）が一直線上にある条件は？|$\beta=k\alpha$ となる実数 $k$ がある
-2.1.10|三角不等式は？|$\abs{\alpha+\beta}\leqq\abs{\alpha}+\abs{\beta}$
+2.1.10|複素数 $\alpha,\ \beta$ について，$\abs{\alpha+\beta}$ と $\abs{\alpha}+\abs{\beta}$ の大小関係を書け。|$\abs{\alpha+\beta}\leqq\abs{\alpha}+\abs{\beta}$
 `,[
 ['2.1.11','極形式に直す',r=>{const T=[['1+i','\\sqrt2',45],['1-i','\\sqrt2',315],['-1+i','\\sqrt2',135],['-1-i','\\sqrt2',225],[R`1+\sqrt3i`,'2',60],[R`\sqrt3+i`,'2',30],[R`-1+\sqrt3i`,'2',120],[R`-\sqrt3+i`,'2',150],[R`1-\sqrt3i`,'2',300],[R`\sqrt3-i`,'2',330],[R`-1-\sqrt3i`,'2',240],['2i','2',90],['-3','3',180],['-4i','4',270],['3+3i','3\\sqrt2',45],['2-2i','2\\sqrt2',315],[R`2+2\sqrt3i`,'4',60]];const t=r.of(T);return [`$${t[0]}$（偏角は $0\\leqq\\theta<2\\pi$）`,`$${t[1]}\\left(\\cos${pol(t[2])}+i\\sin${pol(t[2])}\\right)$`]}],
 ['2.1.17','ド・モアブルの定理で累乗',r=>{const T=[['1+i',2,45],['1-i',2,-45],[R`1+\sqrt3i`,4,60],[R`\sqrt3+i`,4,30],[R`-1+\sqrt3i`,4,120],[R`\sqrt3-i`,4,-30]];const t=r.of(T),n=r(3,10),d=((t[2]*n)%360+360)%360;if(t[1]===2&&n%2)return null;const m=t[1]===2?2**(n/2):2**n;const f=(g)=>{const v={0:[2,1],30:[1,3],60:[1,1],90:[0,0]};const S=(x)=>{x=((x%360)+360)%360;const b=x%180>90?180-x%180:x%180,sg=x>180?-1:1;return b===0?[0,1]:b===30?[sg,1]:b===60?[sg,3]:b===90?[2*sg,1]:null};return g==='s'?S(d):S(d+90)};const a=f('c'),b=f('s');if(!a||!b)return null;const A2=a[0]?rt(a[1],m/2*a[0]):'',B2=b[0]?(()=>{const [k,q]=sq(b[1]);const z=m/2*b[0]*k;return q===1?c(z,'i'):c(z,`\\sqrt{${q}}\\,i`)})():'';return [`$(${t[0]})^{${n}}$`,`$${A2}${A2&&B2&&B2[0]!=='-'?'+':''}${B2||''}$`]}],
@@ -435,20 +438,20 @@ A('数学C',2,1,R`
 ]);
 
 A('数学C',2,2,R`
-2.2.1|2点 $\alpha,\ \beta$ を結ぶ線分を $m:n$ に内分する点は？|$\dfrac{n\alpha+m\beta}{m+n}$
-2.2.2|3点 $\alpha,\ \beta,\ \gamma$ を頂点とする三角形の重心は？|$\dfrac{\alpha+\beta+\gamma}3$
-2.2.3|点 $\beta$ を点 $\alpha$ のまわりに $\theta$ 回転した点 $\gamma$ は？|$\gamma=(\cos\theta+i\sin\theta)(\beta-\alpha)+\alpha$
-2.2.5|$\angle\beta\alpha\gamma$（$\alpha$ を中心に，$\beta$ から $\gamma$ へはかった角）は？|$\arg\dfrac{\gamma-\alpha}{\beta-\alpha}$
-2.2.6|3点 $\alpha,\ \beta,\ \gamma$ が一直線上にある条件は？|$\dfrac{\gamma-\alpha}{\beta-\alpha}$ が実数
-2.2.6|$\mathrm{AB}\perp\mathrm{AC}$ となる条件は？|$\dfrac{\gamma-\alpha}{\beta-\alpha}$ が純虚数
-2.2.7|$\dfrac{\gamma-\alpha}{\beta-\alpha}=\pm i$ のとき，$\triangle\mathrm{ABC}$ は？|$\mathrm{AB}=\mathrm{AC}$ の直角二等辺三角形
-2.2.7|$\dfrac{\gamma-\alpha}{\beta-\alpha}=\dfrac{1\pm\sqrt3i}2$ のとき，$\triangle\mathrm{ABC}$ は？|正三角形
-2.2.9|3点 $\alpha,\ \beta,\ \gamma$ が正三角形の頂点である条件は？|$\alpha^2+\beta^2+\gamma^2-\alpha\beta-\beta\gamma-\gamma\alpha=0$（3点は異なる）
+2.2.1|2点 $\alpha,\ \beta$ を結ぶ線分を $m:n$ に内分する点を表す複素数は？|$\dfrac{n\alpha+m\beta}{m+n}$
+2.2.2|3点 $\alpha,\ \beta,\ \gamma$ を頂点とする三角形の重心を表す複素数は？|$\dfrac{\alpha+\beta+\gamma}3$
+2.2.3|点 $\beta$ を点 $\alpha$ のまわりに $\theta$ 回転した点 $\gamma$ を，$\alpha,\ \beta,\ \theta$ で表せ。|$\gamma=(\cos\theta+i\sin\theta)(\beta-\alpha)+\alpha$
+2.2.5|3点 $\alpha,\ \beta,\ \gamma$ について，$\alpha$ を中心に $\beta$ から $\gamma$ へはかった角 $\angle\beta\alpha\gamma$ を，偏角の記号で表せ。|$\arg\dfrac{\gamma-\alpha}{\beta-\alpha}$
+2.2.6|異なる3点 $\alpha,\ \beta,\ \gamma$ が一直線上にある条件を，$\dfrac{\gamma-\alpha}{\beta-\alpha}$ で書け。|$\dfrac{\gamma-\alpha}{\beta-\alpha}$ が実数
+2.2.6|3点 $\mathrm A(\alpha),\ \mathrm B(\beta),\ \mathrm C(\gamma)$ で，$\mathrm{AB}\perp\mathrm{AC}$ となる条件を，$\dfrac{\gamma-\alpha}{\beta-\alpha}$ で書け。|$\dfrac{\gamma-\alpha}{\beta-\alpha}$ が純虚数
+2.2.7|3点 $\mathrm A(\alpha),\ \mathrm B(\beta),\ \mathrm C(\gamma)$ で $\dfrac{\gamma-\alpha}{\beta-\alpha}=\pm i$ のとき，$\triangle\mathrm{ABC}$ はどんな三角形か。|$\mathrm{AB}=\mathrm{AC}$ の直角二等辺三角形
+2.2.7|3点 $\mathrm A(\alpha),\ \mathrm B(\beta),\ \mathrm C(\gamma)$ で $\dfrac{\gamma-\alpha}{\beta-\alpha}=\dfrac{1\pm\sqrt3i}2$ のとき，$\triangle\mathrm{ABC}$ はどんな三角形か。|正三角形
+2.2.9|異なる3点 $\alpha,\ \beta,\ \gamma$ が正三角形の頂点である条件を，$\alpha,\ \beta,\ \gamma$ の等式で書け。|$\alpha^2+\beta^2+\gamma^2-\alpha\beta-\beta\gamma-\gamma\alpha=0$（3点は異なる）
 2.2.11|$\abs{z-\alpha}=\abs{z-\beta}$ の表す図形は？|2点 $\alpha,\ \beta$ を結ぶ線分の垂直二等分線
 2.2.12|$\abs{z-\alpha}=r$ の表す図形は？|中心 $\alpha$，半径 $r$ の円
 2.2.12|$z\overline z-\overline\alpha z-\alpha\overline z+\abs{\alpha}^2=r^2$ の表す図形は？|中心 $\alpha$，半径 $r$ の円
 2.2.15|$n\abs{z-\alpha}=m\abs{z-\beta}$（$m\neq n$）の表す図形は？|$\alpha,\ \beta$ を結ぶ線分を $m:n$ に内分する点と外分する点を直径の両端とする円
-2.2.17|$w=f(z)$ の描く図形の求め方は？|$z$ を $w$ で表し，$z$ の条件式に代入する
+2.2.17|$z$ が図形上を動くとき，$w=f(z)$ の描く図形は，どう求めるか。|$z$ を $w$ で表し，$z$ の条件式に代入する
 2.2.13|円 $\abs{z-\alpha}=r$ 上の点と，円外の点 $\beta$ の距離の最大・最小は？|$\abs{\beta-\alpha}+r$ と $\abs{\beta-\alpha}-r$
 2.2.18|原点を通る円は，$w=\dfrac1z$ によって何に移るか。|原点を通らない直線
 2.2.18|原点を通らない円は，$w=\dfrac1z$ によって何に移るか。|原点を通らない円
@@ -479,10 +482,10 @@ A('数学C',3,1,R`
 3.1.20|放物線 $y^2=4px$ 上の点 $(x_1,\ y_1)$ における接線は？|$y_1y=2p(x+x_1)$
 3.1.20|楕円 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 上の点 $(x_1,\ y_1)$ における接線は？|$\dfrac{x_1x}{a^2}+\dfrac{y_1y}{b^2}=1$
 3.1.20|双曲線 $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ 上の点 $(x_1,\ y_1)$ における接線は？|$\dfrac{x_1x}{a^2}-\dfrac{y_1y}{b^2}=1$
-3.1.16|曲線 $f(x,\ y)=0$ を $x$ 軸方向に $p$，$y$ 軸方向に $q$ 動かすと？|$f(x-p,\ y-q)=0$
-3.1.23|離心率 $e$ の値と曲線の種類は？|$0<e<1$ 楕円，$e=1$ 放物線，$e>1$ 双曲線
-3.1.24|楕円・双曲線の離心率は？（焦点 $(\pm c,\ 0)$，頂点 $(\pm a,\ 0)$）|$e=\dfrac ca$
-3.1.18|2次曲線と直線の共有点で，1文字を消した式の2次の係数が $0$ のときは？|1次方程式になる場合として，別に調べる
+3.1.16|曲線 $f(x,\ y)=0$ を $x$ 軸方向に $p$，$y$ 軸方向に $q$ 平行移動した曲線の方程式は？|$f(x-p,\ y-q)=0$
+3.1.23|2次曲線の種類を，離心率 $e$ の値で分けて答えよ。|$0<e<1$ 楕円，$e=1$ 放物線，$e>1$ 双曲線
+3.1.24|焦点が $(\pm c,\ 0)$，頂点が $(\pm a,\ 0)$ の楕円・双曲線の離心率 $e$ は？|$e=\dfrac ca$
+3.1.18|2次曲線と直線の方程式から1文字を消去した式で，2次の係数が $0$ になるときは，どう扱うか。|1次方程式になる場合として，別に調べる
 `,[
 ['3.1.3','放物線の焦点と準線',r=>{const p0=r.nz(-5,5),v=r(0,2);if(v===0)return [`$y^2=${4*p0}x$ の焦点と準線`,`焦点 $${vec(p0,0)}$，準線 $x=${-p0}$`];if(v===1)return [`$x^2=${4*p0}y$ の焦点と準線`,`焦点 $${vec(0,p0)}$，準線 $y=${-p0}$`];return [`焦点 $${vec(p0,0)}$，準線 $x=${-p0}$ の放物線`,`$y^2=${4*p0}x$`]}],
 ['3.1.6','楕円の焦点・軸の長さ',r=>{const [a,b]=r.two(1,7),X=a===1?'x^2':`\\dfrac{x^2}{${a*a}}`,Y=b===1?'y^2':`\\dfrac{y^2}{${b*b}}`,f=rt(Math.abs(a*a-b*b));return [`$${X}+${Y}=1$ の焦点と，焦点からの距離の和`,`焦点 $${a>b?`(\\pm ${f},\\ 0)`:`(0,\\ \\pm ${f})`}$，和 $${2*Math.max(a,b)}$`]}],
@@ -500,18 +503,18 @@ A('数学C',3,2,R`
 3.2.9|単位円の，分数式による媒介変数表示は？|$x=\dfrac{1-t^2}{1+t^2},\ y=\dfrac{2t}{1+t^2}$（点 $(-1,\ 0)$ を除く）
 3.2.2|媒介変数 $t$ を消去したあと，必ず確かめることは？|$x,\ y$ のとりうる範囲
 3.2.6|$x=\dfrac1{\cos\theta},\ y=\tan\theta$ から $\theta$ を消す公式は？|$1+\tan^2\theta=\dfrac1{\cos^2\theta}$
-3.2.11|極座標 $(r,\ \theta)$ を直交座標に直すと？|$x=r\cos\theta,\ y=r\sin\theta$
-3.2.11|直交座標 $(x,\ y)$ から $r$ を求めると？|$r=\sqrt{x^2+y^2}$
+3.2.11|極座標が $(r,\ \theta)$ の点の直交座標 $(x,\ y)$ を，$r,\ \theta$ で表せ。|$x=r\cos\theta,\ y=r\sin\theta$
+3.2.11|直交座標 $(x,\ y)$ の点の極座標の $r$ を，$x,\ y$ で表せ。|$r=\sqrt{x^2+y^2}$
 3.2.14|極を中心とする半径 $a$ の円の極方程式は？|$r=a$
 3.2.14|極を通り，始線とのなす角が $\alpha$ の直線の極方程式は？|$\theta=\alpha$
 3.2.14|中心 $(a,\ 0)$，半径 $a$ の円の極方程式は？|$r=2a\cos\theta$
 3.2.14|点 $\mathrm A(a,\ \alpha)$ を通り，$\mathrm{OA}$ に垂直な直線の極方程式は？|$r\cos(\theta-\alpha)=a$
 3.2.16|焦点を極とする，離心率 $e$ の2次曲線の極方程式は？（準線は極の左，距離 $a$）|$r=\dfrac{ea}{1-e\cos\theta}$
-3.2.12|極座標 $(r_1,\ \theta_1),\ (r_2,\ \theta_2)$ の2点間の距離は？|$\sqrt{r_1^2+r_2^2-2r_1r_2\cos(\theta_2-\theta_1)}$
+3.2.12|極座標が $(r_1,\ \theta_1),\ (r_2,\ \theta_2)$ の2点間の距離は？|$\sqrt{r_1^2+r_2^2-2r_1r_2\cos(\theta_2-\theta_1)}$
 3.2.12|極 $\mathrm O$ と $(r_1,\ \theta_1),\ (r_2,\ \theta_2)$ を頂点とする三角形の面積は？|$\dfrac12r_1r_2\abs{\sin(\theta_2-\theta_1)}$
 3.2.18|$r=a\theta$ の曲線の名前は？|アルキメデスの渦巻線
-3.2.18|アステロイドの媒介変数表示は？|$x=a\cos^3\theta,\ y=a\sin^3\theta$
-3.2.18|カージオイドの極方程式の例は？|$r=a(1+\cos\theta)$
+3.2.18|アステロイドを，媒介変数 $\theta$ で表せ。|$x=a\cos^3\theta,\ y=a\sin^3\theta$
+3.2.18|カージオイドの極方程式を1つ書け。|$r=a(1+\cos\theta)$
 `,[
 ['3.2.6','媒介変数を消去する',r=>{const a=r(1,5),b=r(1,5),h=r(-3,3),k=r(-3,3),v=r(0,2);const S=(w,d,m)=>{const N=d?`(${w}${s(-d)})^2`:`${w}^2`;return m===1?N:`\\dfrac{${N}}{${m*m}}`};if(v===0){const [x,y]=r.two(1,5);return [`$x=${c(x,'\\cos\\theta')}${s(h)},\\ y=${c(y,'\\sin\\theta')}${s(k)}$`,`$${S('x',h,x)}+${S('y',k,y)}=1$`]}if(v===1)return [`$x=\\dfrac{${a}}{\\cos\\theta},\\ y=${c(b,'\\tan\\theta')}$`,`$${S('x',0,a)}-${S('y',0,b)}=1$`];return [`$x=t${s(h)},\\ y=${c(a,'t^2')}${s(k)}$`,`$y=${poly([a,-2*a*h,a*h*h+k])}$`]}],
 ['3.2.11','極座標と直交座標',r=>{const T=[['2','60','1','\\sqrt3'],['2','30','\\sqrt3','1'],['\\sqrt2','45','1','1'],['2\\sqrt2','135','-2','2'],['4','120','-2','2\\sqrt3'],['2','150','-\\sqrt3','1'],['3','90','0','3'],['5','180','-5','0'],['2','300','1','-\\sqrt3'],['\\sqrt2','225','-1','-1'],['4','330','2\\sqrt3','-2'],['3\\sqrt2','315','3','-3']],t=r.of(T);return r(0,1)?[`極座標 $\\left(${t[0]},\\ ${pol(+t[1])}\\right)$ を直交座標で`,`$(${t[2]},\\ ${t[3]})$`]:[`直交座標 $(${t[2]},\\ ${t[3]})$ を極座標で（$0\\leqq\\theta<2\\pi$）`,`$\\left(${t[0]},\\ ${pol(+t[1])}\\right)$`]}],
