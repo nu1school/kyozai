@@ -22,7 +22,7 @@ def patch(page_id, props):
                 continue
             raise RuntimeError("%s %s" % (e.code, e.read()[:300]))
 
-rows = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ad_map.json")))
+rows = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("MAPFILE") or "ad_map.json")))
 ok = 0
 for row in rows:
     text = row["map"]

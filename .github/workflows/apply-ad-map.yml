@@ -1,6 +1,10 @@
 name: 問題別の命題をNotionに書き込む
 on:
   workflow_dispatch:
+    inputs:
+      mapfile:
+        description: tools/ 内の対応表ファイル名
+        default: ad_map.json
 permissions:
   contents: read
 jobs:
@@ -12,4 +16,5 @@ jobs:
       - name: 書き込み
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          MAPFILE: ${{ inputs.mapfile }}
         run: python3 tools/apply_ad_map.py

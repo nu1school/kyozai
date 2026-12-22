@@ -391,7 +391,7 @@ def parse_map(text, subj):
 
 def qkey(label):
     t = re.sub(r"<[^>]+>", "", html.unescape(label)).strip()
-    return re.split(r"[（【(\s]", t, 1)[0], "発展" in t
+    return re.split(r"[（【(\s]", t, 1)[0], "発展" in t or "＊" in t
 
 def split_problems(body):
     """「## 問題」「## 解答」の下の「### 番号」ごとに切り分ける"""
@@ -425,8 +425,13 @@ def split_problems(body):
 QV = "q2"  # 類題の書き出し形式（変えると類題だけ作り直す）
 FIGMAP_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ad_figmap.json")
 
+FIGNAME = re.compile(r"［図:(A本|A解|C本|C解)-p(\d{3})-(\d+)］")
+FIGBOOK = {"A本": "Ap", "A解": "Aa", "C本": "Cp", "C解": "Ca"}
+
 def fill_figs(body, figs):
-    """［図:imageN］を出てくる順に原本の図（data/q/img）へ置きかえる"""
+    """［図:imageN］を出てくる順に原本の図（data/q/img）へ，［図:A本-p010-1］の形は data/q/img/rm へ置きかえる"""
+    body = FIGNAME.sub(lambda m: '<img class="qimg" src="data/q/img/rm/%s%s-%s.png" loading="lazy" alt="図">' % (
+        FIGBOOK[m.group(1)], m.group(2), m.group(3)), body)
     if not figs:
         return body
     it = iter(figs)
