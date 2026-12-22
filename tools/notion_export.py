@@ -488,8 +488,10 @@ def level_fix(per, props):
     for q, key in conf.get("move", {}).items():
         it = next((i for v in per.values() for i in v if i["id"] == q), None)
         if it and tuple(key) in at:
+            joseki = {p["id"] for p in props if p["k"] == "入試定石"}
             for k in per:
-                per[k] = [i for i in per[k] if i["id"] != q]
+                if k not in joseki:
+                    per[k] = [i for i in per[k] if i["id"] != q]
             per.setdefault(at[tuple(key)], []).append(it)
     top, keep, n = {}, set(conf.get("keep", [])), 0
     v0 = {k: list(v) for k, v in per.items()}
