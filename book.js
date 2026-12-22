@@ -118,14 +118,29 @@ function shell(tab,html){
 function msg(t){shell('',`<p class="bk-msg">${t}</p>`)}
 
 // ---- 確認テスト ----
-const ktKey=(s,c,x)=>window.KTest&&KTest.keyOf(s.title,c.title,x.title);
-const ktLink=(s,c,x)=>{const k=ktKey(s,c,x);if(!k||!KTest.get(k))return '';const d=KTest.done(k);return `<a class="kt-i" href="#/c/${x.id}">確認テスト${d.a?` ${d.a}/${d.b}`:''}</a>`};
+const ktP=p=>({id:p.id,key:p.subj+p.n,...label(p)});
+const ktHas=p=>!!window.KTest&&p.k!=='入試定石'&&KTest.has(p.subj+p.n);
+// 節にある命題（教科書に出てくる順）
+const ktSec=id=>((secs[id]&&secs[id].props)||[]).map(x=>byId[x.id||x]).filter(p=>p&&ktHas(p));
+const ktDone=p=>ktHas(p)?KTest.done({id:p.id,key:p.subj+p.n}):null;
+const ktLink=id=>{const ps=ktSec(id);if(!ps.length)return '';const o=ps.filter(p=>marks[p.id]==='o').length;return `<a class="kt-i" href="#/c/${id}">確認テスト${o?` ○${o}/${ps.length}`:''}</a>`};
 function viewTest(id){
-  map.on=false;cur='';const i=secs[id],k=i&&ktKey(i.subj,i.chap,i);
-  if(!k||!KTest.get(k))return msg('この節の確認テストはまだありません。');
-  shell('t',`<div class="bk-one"><article class="sheet"><div class="crumb"><a href="#/t">教科書</a> › ${esc(i.subj.title)} › <a href="#/t/${id}">${esc(i.title)}</a></div><h1>確認テスト　${esc(i.title.replace(/^第\d+節\s*/,''))}</h1><div id="kt"></div></article></div>`);
-  const nums={};props.forEach(p=>{if(p.subj===i.subj.title&&p.k!=='入試定石')nums[p.n]=p.id});
-  KTest.home($('kt'),k,{prop:n=>nums[n],typeset,tidy:wideMath});window.scrollTo(0,0);
+  map.on=false;cur='';
+  const p=byId[id],i=secs[p?p.at:id],ctx={typeset,tidy:wideMath,get:x=>marks[x],mark(x,v){if(marks[x]!==v){marks[x]=v;saveMarks()}}};
+  const page=(crumb,h)=>shell('t',`<div class="bk-one"><article class="sheet"><div class="crumb">${crumb}</div><h1>${h}</h1><div id="kt"></div></article></div>`);
+  if(p){
+    if(!ktHas(p))return msg('この命題の確認テストはありません。類題で確かめてください。');
+    const l=label(p),ps=i?ktSec(p.at):[],n=ps.findIndex(x=>x.id===p.id),nx=[...ps.slice(n+1),...ps.slice(0,Math.max(n,0))].find(x=>marks[x.id]!=='o'&&x.id!==p.id);
+    page(`<a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${i?` › <a href="#/c/${p.at}">${esc(i.title)}の確認テスト</a>`:''}`,`確認テスト　${esc(l.b)}<br><small>${esc(l.t)}</small>`);
+    if(nx)ctx.next={id:nx.id,...label(nx)};
+    ctx.foot=`<div class="bk-links"><a href="#/q/${p.id}">解説を見る</a><a href="#/m/${p.id}">マップで見る</a></div>`;
+    KTest.prop($('kt'),ktP(p),ctx);
+  }else{
+    const ps=ktSec(id);if(!ps.length)return msg('この節の確認テストはまだありません。');
+    page(`<a href="#/t">教科書</a> › ${esc(i.subj.title)} › <a href="#/t/${id}">${esc(i.title)}</a>`,`確認テスト　${esc(i.title.replace(/^第\d+節\s*/,''))}`);
+    KTest.section($('kt'),ps.map(ktP),ctx);
+  }
+  window.scrollTo(0,0);
 }
 
 // ---- 目次 ----
@@ -133,7 +148,7 @@ function viewIndex(){
   map.on=false;
   shell('t',`<div class="bk-index"><div class="bk-subj">${toc.map(s=>`<section class="bk-sbox"><div><h2>${esc(s.title)}</h2>${
     s.chapters.map(c=>`<details><summary>${esc(c.title)}</summary><ol>${
-      c.sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title)}<span class="cnt">${(x.props||[]).length?(x.props.length+'命題'):''}</span></a>${ktLink(s,c,x)}</li>`).join('')
+      c.sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title)}<span class="cnt">${(x.props||[]).length?(x.props.length+'命題'):''}</span></a>${ktLink(x.id)}</li>`).join('')
     }</ol></details>`).join('')}</div></section>`).join('')}</div>
     ${ref.length?`<h2 class="bk-h">入試定石の参考書</h2><p class="bk-lead">教科書の章を学び終えたあとに読むものです。章の番号は教科書とそろえてあります。</p><div class="bk-subj">${ref.map(s=>`<section class="bk-sbox"><div><h2>${esc(s.title.replace('入試定石 ',''))}</h2><ol>${s.chapters[0].sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title.replace(/^数学\S+\s+/,''))}</a></li>`).join('')}</ol></div></section>`).join('')}</div>`:''}</div>`);
   window.scrollTo(0,0);
@@ -193,7 +208,7 @@ async function viewSection(id,focus){
     const sheet=document.querySelector('#book .sheet');
     const html=await body(d);
     sheet.innerHTML=lockBar(d)+`<div class="crumb"><a href="#/t">教科書</a> › ${info.subj.ref?esc(info.chap.title):`${esc(info.subj.title)} › <a href="#/t/${info.chap.id}">${esc(info.chap.title)}</a>`}</div><h1>${esc(d.title)}</h1>${html}
-      ${(()=>{const k=ktKey(info.subj,info.chap,info),t=k&&KTest.get(k);return t?`<a class="kt-link" href="#/c/${id}">確認テスト<span>暗記${t.memo.length}問${t.drill.length?`・計算${t.drill.length}種類`:''}</span></a>`:''})()}
+      ${ktSec(id).length?`<a class="kt-link" href="#/c/${id}">確認テスト<span>${ktSec(id).length}命題</span></a>`:''}
       <div class="bk-nav">${pv?`<a href="#/t/${pv}">← ${esc(secs[pv].title)}</a>`:'<span></span>'}${nx?`<a href="#/t/${nx}">${esc(secs[nx].title)} →</a>`:'<span></span>'}</div>`;
     decorate(sheet,false);
     // 参考書：入試定石の見出しに○△×を付ける
@@ -241,7 +256,7 @@ function decorate(el,onPropPage){
     const p=byId[box.dataset.p];if(!p)return;
     box.id='p-'+p.id;box.dataset.k=p.k;
     const ph=box.querySelector('.ph');
-    if(ph)ph.insertAdjacentHTML('beforeend',`${!onPropPage&&p.ex?`<a class="tomap" href="#/q/${p.id}">例題</a>`:''}${!onPropPage&&p.nq?`<a class="tomap" href="#/q/${p.id}/r">類題${p.nq}</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}`);
+    if(ph)ph.insertAdjacentHTML('beforeend',`${!onPropPage&&p.ex?`<a class="tomap" href="#/q/${p.id}">例題</a>`:''}${!onPropPage&&p.nq?`<a class="tomap" href="#/q/${p.id}/r">類題${p.nq}</a>`:''}${ktHas(p)?`<a class="tomap" href="#/c/${p.id}">確認テスト</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}`);
   });
 }
 async function viewProp(id,openQ){
@@ -265,7 +280,7 @@ async function viewProp(id,openQ){
   sheet.innerHTML=lockBar(d)+`<div class="crumb"><a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${p.adv?'・発展':''}</div>
     ${html||`<div class="prop" data-p="${p.id}"><p class="ph"><b>${esc(l.b)}　${esc(l.t)}</b></p></div>`}
     ${p.scene?`<h3>使う場面</h3><p>${esc(p.scene)}</p>`:''}
-    <div class="bk-links">${p.at?`<a href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a href="#/r/${p.id}">参考書で読む</a>`:''}<a href="#/m/${p.id}">マップで見る</a></div>
+    <div class="bk-links">${ktHas(p)?`<a href="#/c/${p.id}">確認テスト</a>`:''}${p.at?`<a href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a href="#/r/${p.id}">参考書で読む</a>`:''}<a href="#/m/${p.id}">マップで見る</a></div>
     <h3>この命題が使っているもの</h3><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
     <h3>この命題を使うもの</h3><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>`;
   const qs=await getQ(p.id);
@@ -320,7 +335,7 @@ function viewMap(sel){
   const depth={};const dep=id=>{if(id in depth)return depth[id];depth[id]=0;const ps=byId[id].par.filter(q=>inSet.has(q));return depth[id]=ps.length?1+Math.max(...ps.map(dep)):0};
   inS.forEach(p=>dep(p.id));
   const off=ext.length?1:0,maxD=Math.max(0,...Object.values(depth));
-  const node=(p,out)=>{const l=label(p);return `<button type="button" class="nd${out?' out':''}" data-id="${p.id}" data-k="${esc(p.k)}"><b>${out&&p.subj!==sc.subj?esc(short(p.subj))+' ':''}${esc(l.b)}</b>${esc(l.t)}<span class="m"></span></button>`};
+  const node=(p,out)=>{const l=label(p);return `<button type="button" class="nd${out?' out':''}" data-id="${p.id}" data-k="${esc(p.k)}"><b>${out&&p.subj!==sc.subj?esc(short(p.subj))+' ':''}${esc(l.b)}</b>${esc(l.t)}<span class="m"></span>${ktHas(p)?'<span class="q"></span>':''}</button>`};
   let cols='';
   if(off)cols+=`<div class="mp-col"><h4>ほかの章・科目から</h4>${ext.map(p=>node(p,true)).join('')}</div>`;
   for(let d=0;d<=maxD;d++)cols+=`<div class="mp-col"><h4>${d===0?'土台':d+'段目'}</h4>${inS.filter(p=>depth[p.id]===d).map(p=>node(p,false)).join('')}</div>`;
@@ -352,7 +367,8 @@ function mapApply(){
     if(!d.classList.contains('out')){n++;if(m)c[m]++}
     d.querySelector('.m').textContent=SYM[m]||'';d.querySelector('.m').style.color=m==='o'?'#86d6a4':m==='t'?'#ffd064':'#ff8466';
     const show=map.filter==='all'||(map.filter==='none'?!m:m===map.filter);
-    d.classList.toggle('dim',!show);d.classList.toggle('pre',weak.has(id)&&!m);d.classList.toggle('sel',id===map.sel);
+    const q=d.querySelector('.q'),k=q&&ktDone(byId[id]);if(q)q.textContent=k.n?`テスト ${k.a}/${k.b}枚`:'';
+    d.dataset.v=m||'';d.classList.toggle('dim',!show);d.classList.toggle('pre',weak.has(id)&&!m);d.classList.toggle('sel',id===map.sel);
   });
   $('mpCnt').textContent=`○${c.o}　△${c.t}　×${c.x}　未${n-c.o-c.t-c.x}`;
   mapSide();
@@ -360,15 +376,15 @@ function mapApply(){
 function mapSide(){
   const el=$('mpSide');if(!el)return;
   const p=byId[map.sel];
-  if(!p){el.innerHTML='<h3>命題をえらぶ</h3><p class="hint">枠を押すと，その命題が使っているもの（青い線）と，その命題を使うもの（黄色い線）が光ります。×や△を付けると，まだ○でない前提の命題が黄色くなり，どこから見直せばよいかが分かります。</p>';return}
+  if(!p){el.innerHTML='<h3>命題をえらぶ</h3><p class="hint">枠を押すと，その命題が使っているもの（青い線）と，その命題を使うもの（黄色い線）が光ります。「確認テスト」を解くと，結果が○△×になって枠の色に出ます。×や△の命題があると，まだ○でない前提の命題が黄色い枠になり，どこから見直せばよいかが分かります。</p>';return}
   const l=label(p),weak=[...ancestors(p.id)].filter(a=>marks[a]!=='o');
   const li=id=>{const q=byId[id];if(!q)return '';const L=label(q);return `<li><a data-go="${q.id}">${q.subj!==p.subj?esc(short(q.subj))+' ':''}${esc(L.b)} ${esc(L.t)}</a>${marks[q.id]?' '+SYM[marks[q.id]]:''}</li>`};
-  el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${mkBtns(p.id)}
+  el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${ktHas(p)?(k=>`<a class="go kt" href="#/c/${p.id}">確認テスト<span>${k.n?`${k.a}/${k.b}枚 合格`:KTest.count(p.subj+p.n)+'問'}</span></a>`)(ktDone(p)):''}${mkBtns(p.id)}
    ${p.scene?`<div class="kind">使う場面</div><div class="scene">${esc(p.scene)}</div>`:''}
    <a class="go" href="#/q/${p.id}">${p.ex||p.nq?'解説と例題を見る':'解説を見る'}</a>${p.at?`<a class="go" href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a class="go" href="#/r/${p.id}">参考書で読む</a>`:''}
    <div class="kind">この命題が使っているもの</div><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
    <div class="kind">この命題を使うもの</div><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>
-   ${(marks[p.id]==='x'||marks[p.id]==='t')&&weak.length?`<p class="hint">まだ○でない前提が ${weak.length} 件あります（マップ上で黄色）。前提から見直すとつまずきが取れやすくなります。</p>`:''}`;
+   ${(marks[p.id]==='x'||marks[p.id]==='t')&&weak.length?`<p class="hint">まだ○でない前提が ${weak.length} 件あります（マップ上で黄色い枠）。前提から見直すとつまずきが取れやすくなります。</p>`:''}`;
   if(p.scene)typeset(el.querySelector('.scene'));
   showEx(p.id);
 }

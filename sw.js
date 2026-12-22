@@ -1,6 +1,6 @@
 // 通信を優先し，遅い・つながらないときは保存済みの内容で開く。
-const SHELL='kyozai-shell-v15', MATERIALS='kyozai-materials-v1';
-const FILES=['./','index.html','style.css','app.js','figs.js','figs2.js','figs3.js','figs4.js','ktest.js','ktest-1.js','ktest-2.js','ktest-3.js','book.js','book.css','data/book/toc.json','data/props.json','data/book/ref.json','data/crypt.json','app.webmanifest','materials/manifest.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
+const SHELL='kyozai-shell-v16', MATERIALS='kyozai-materials-v1';
+const FILES=['./','index.html','style.css','app.js','figs.js','figs2.js','figs3.js','figs4.js','ktest.js','ktest-1.js','ktest-2.js','ktest-3.js','ktest-4.js','ktest-5.js','ktest-6.js','book.js','book.css','data/book/toc.json','data/props.json','data/book/ref.json','data/crypt.json','app.webmanifest','materials/manifest.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 const WAIT_MS=2500;
 
 self.addEventListener('install',e=>{
