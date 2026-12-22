@@ -404,7 +404,7 @@ function mapSide(){
   if(!p){el.innerHTML='<h3>命題をえらぶ</h3><p class="hint">枠を押すと，その命題が使っているもの（青い線）と，その命題を使うもの（黄色い線）が光ります。「確認テスト」を解くと，結果が○△×になって枠の色に出ます。×や△の命題があると，まだ○でない前提の命題が黄色い枠になり，どこから見直せばよいかが分かります。</p>';return}
   const l=label(p),weak=[...ancestors(p.id)].filter(a=>marks[a]!=='o');
   const li=id=>{const q=byId[id];if(!q)return '';const L=label(q);return `<li><a data-go="${q.id}">${q.subj!==p.subj?esc(short(q.subj))+' ':''}${esc(L.b)} ${esc(L.t)}</a>${marks[q.id]?' '+SYM[marks[q.id]]:''}</li>`};
-  el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${ktHas(p)?(k=>`<a class="go kt" href="#/c/${p.id}">確認テスト<span>${k?`○${k[0]}/${k[1]}`:p.nq?`例題と類題${p.nq}問`:'例題'}</span></a>`)(ktDone(p)):''}${mkBtns(p.id)}
+  el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${ktHas(p)?(k=>`<a class="go kt" href="#/c/${p.id}">確認テスト${k?`<span>○${k[0]}/${k[1]}</span>`:''}</a>`)(ktDone(p)):''}${mkBtns(p.id)}
    ${p.scene?`<div class="kind">使う場面</div><div class="scene">${esc(p.scene)}</div>`:''}
    <a class="go" href="#/q/${p.id}">${p.ex||p.nq?'解説と例題を見る':'解説を見る'}</a>${p.at?`<a class="go" href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a class="go" href="#/r/${p.id}">参考書で読む</a>`:''}
    <div class="kind">この命題が使っているもの</div><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
