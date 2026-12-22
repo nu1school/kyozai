@@ -547,6 +547,13 @@ def level_fix(per, props):
             per[k] = w
         else:
             del per[k]
+    joseki = {p["id"] for p in props if p["k"] == "入試定石"}   # 入試定石で扱う発展の問題は，教科書の命題には置かない
+    inj = {i["id"] for k in joseki for i in per.get(k, [])}
+    for k in list(per):
+        if k not in joseki:
+            per[k] = [i for i in per[k] if not (i["adv"] and i["id"] in inj)]
+            if not per[k]:
+                del per[k]
     for p in props:                                        # 数学Bの前に Σ が出てくる解答には意味を添える
         if p["subj"] in ("数学Ⅰ", "数学A", "数学Ⅱ"):
             per_p = per.get(p["id"], [])
