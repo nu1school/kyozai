@@ -1,5 +1,5 @@
 'use strict';
-// 新しい見た目と動かせる図。まず見本の節（2次関数の最大・最小）だけに付ける。
+// 本文の体裁と，節ごとの動かせる図。
 window.KyozaiFigs=(function(){
 const SAMPLE='4231a8fe39d98186bbb9dc4bf2a33519';
 const f1=x=>(Math.round(x*10)/10).toString().replace('-','−');
@@ -37,13 +37,25 @@ function mover(o){
   const i=d.querySelector('input'),up=()=>{const a=+i.value;d.firstChild.innerHTML=draw(...o.g(a));d.querySelector('output').textContent='＝ '+f1(a);const p=d.querySelector('p');p.textContent=o.t(a);if(d.isConnected&&window.renderMathInElement)renderMathInElement(p,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})};
   i.addEventListener('input',up);up();return d;
 }
+// 入試定石の参考書：先頭の広い表を，番号と題名の一覧にかえる（スマホで読めるように）
+function refList(sheet){
+  const tb=sheet.querySelector('table');if(!tb||!tb.rows[0]||!/命題DB/.test(tb.rows[0].textContent))return;
+  const heads=[...sheet.querySelectorAll('h3')],ul=document.createElement('ul');ul.className='inlist';
+  [...tb.rows].slice(1).forEach(r=>{
+    const c=[...r.cells].map(x=>x.textContent.trim()),h=heads.find(x=>x.textContent.replace(/\s+/g,' ').startsWith(c[0]+' '));
+    const li=document.createElement('li'),b=document.createElement('b'),a=document.createElement(h?'a':'span');b.textContent=c[0];a.textContent=c[1];
+    if(h){a.href='#';a.addEventListener('click',e=>{e.preventDefault();h.scrollIntoView({block:'start'})})}
+    li.append(b,a);ul.append(li);
+  });
+  const w=tb.closest('.tbl')||tb,pre=w.previousElementSibling;w.replaceWith(ul);
+  if(pre&&pre.tagName==='UL'){const d=document.createElement('details'),s=document.createElement('summary');s.textContent='先に確かめておく教科書の命題';pre.before(d);d.append(s,pre)}
+}
 const eq=(a,b)=>Math.abs(a-b)<.001;
 return function(sheet,d){
-  if(d.id!==SAMPLE)return;
   sheet.classList.add('v2');
-  const box=[...sheet.querySelectorAll('.prop')];
+  const box=[...sheet.querySelectorAll('.prop[data-p]')];
   box.forEach(b=>{
-    const ph=b.querySelector('.ph'),pf=document.createElement('div');pf.className='pf';
+    const ph=b.querySelector('.ph');if(!ph)return;const pf=document.createElement('div');pf.className='pf';
     ph.querySelectorAll('.tomap,.mk').forEach(e=>pf.appendChild(e));b.appendChild(pf);
   });
   sheet.querySelectorAll('p').forEach(p=>{if(/^[①-⑨]/.test(p.textContent)){p.classList.add('step');p.innerHTML=p.innerHTML.replace(/^([①-⑨])\s*/,'$1&nbsp;')}});
@@ -52,8 +64,11 @@ return function(sheet,d){
   sheet.querySelectorAll('p').forEach(p=>{if(/^← 前/.test(p.textContent))p.remove()});
   // この節で学ぶ命題
   const ul=document.createElement('ul');ul.className='inlist';
-  ul.innerHTML=box.map(b=>{const m=b.querySelector('.ph').innerHTML.replace(/<\/?b>/g,'').replace(/（発展）/g,'').trim().match(/^(\S+?[\d.]+[a-z]?)[\s　]*([\s\S]*)$/),on=b.querySelector('.mk .on');return m?`<li><b>${m[1]}</b><a href="#/p/${b.dataset.p}">${m[2]}</a><i>${on?on.textContent:''}</i></li>`:''}).join('');
-  const first=sheet.querySelector('h2');if(first)first.before(ul);
+  ul.innerHTML=box.filter(b=>b.querySelector('.ph')).map(b=>{const m=b.querySelector('.ph').innerHTML.replace(/<\/?b>/g,'').replace(/（発展）/g,'').trim().match(/^(\S+?[\d.]+[a-z]?)[\s　]*([\s\S]*)$/),on=b.querySelector('.mk .on');return m?`<li><b>${m[1]}</b><a href="#/p/${b.dataset.p}">${m[2]}</a><i>${on?on.textContent:''}</i></li>`:''}).join('');
+  const first=sheet.querySelector('h2');if(first&&d.id&&ul.children.length>1)first.before(ul);
+  if(d.id&&window.KyozaiMoves)window.KyozaiMoves(sheet,d.id);
+  refList(sheet);
+  if(d.id!==SAMPLE)return;
   // 文字が曲線に重なっていた図を描き直したものに替える
   const old=[...sheet.querySelectorAll('.prop figure')].find(f=>/最小値をとる場所/.test(f.textContent));if(old)old.replaceWith(minis());
   // 文章だけだった場合分けに，動かせる図を付ける

@@ -166,7 +166,7 @@
 .kp{font-family:var(--mincho);font-size:.826em}
 .sheet .katex.wide{display:block;overflow-x:auto;overflow-y:hidden;padding:3px 0}
 
-/* 新しい見た目（見本の節だけ） */
+/* 本文の体裁 */
 .sheet.v2 .prop{background:#fff;border:1.5px solid #8d8574;border-radius:6px;padding:16px 20px 12px;margin:24px 0}
 .v2 .prop .ph{display:block;margin:0 0 10px;font-size:18px;line-height:1.5}
 .v2 .prop .ph b{color:var(--ink)}
@@ -183,8 +183,8 @@
 .v2 .inlist b{flex:none;min-width:5.6em}
 .v2 .inlist i{font-style:normal;margin-left:auto;font-weight:700}
 .mv{margin:20px 0 28px;font-family:var(--sans)}
-.mv svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;background:#fff;border-radius:6px}
-.mv svg text,.minis svg text{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;font-family:var(--sans);font-size:15px;fill:var(--ink)}
+.mv>div>svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;background:#fff;border-radius:6px}
+.mv>div>svg text,.minis svg text{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;font-family:var(--sans);font-size:15px;fill:var(--ink)}
 .mv label{display:flex;align-items:center;gap:12px;max-width:560px;margin:10px auto 0;font-size:16px;min-height:44px}
 .mv input{flex:1;height:44px;accent-color:var(--board);min-width:0}
 .mv output{min-width:4.6em;font-variant-numeric:tabular-nums}
@@ -197,3 +197,4 @@
 /* 数式の読み上げ用の隠し要素が，横に動く枠の外へはみ出さないようにする */
 .sheet .tbl,.sheet .eq,.sheet .katex-display,.sheet .katex{position:relative}
 .sheet{overflow-x:clip}
+.v2 .inlist b{min-width:6.4em}

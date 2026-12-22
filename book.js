@@ -154,6 +154,7 @@ function tidyMath(el){
   wideMath(el);
   el.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)wideMath(d)}));
 }
+window.KyozaiTidy=tidyMath;
 // 折り返せない長い式は，その式だけ横に動かせるようにする
 function wideMath(el){
   const hit=[];
@@ -257,6 +258,7 @@ async function viewProp(id,openQ){
   const qs=await getQ(p.id);
   if(qs.length&&sheet.isConnected){const h=sheet.querySelector('.bk-links');h.insertAdjacentHTML('afterend',qHTML(qs,openQ));if(openQ)setTimeout(()=>{const r=document.getElementById('ruidai');if(r)r.scrollIntoView({block:'start'})},80)}
   decorate(sheet,true);
+  if(window.KyozaiFigs)window.KyozaiFigs(sheet,{});
   if(!sheet.querySelector('.prop .mk'))sheet.querySelector('.crumb').insertAdjacentHTML('afterend',`<p>${mkBtns(p.id)}</p>`);
   typeset(sheet);window.scrollTo(0,0);
 }
