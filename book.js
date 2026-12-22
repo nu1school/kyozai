@@ -219,7 +219,7 @@ async function viewSection(id,focus){
     sheet.innerHTML=lockBar(d)+`<div class="crumb"><a href="#/t">教科書</a> › ${info.subj.ref?esc(info.chap.title):`${esc(info.subj.title)} › <a href="#/t/${info.chap.id}">${esc(info.chap.title)}</a>`}</div><h1>${esc(d.title)}</h1>${html}
       ${ktSec(id).length?`<a class="kt-link" href="#/c/${id}">確認テスト<span>${ktSec(id).length}命題</span></a>`:''}
       <div class="bk-nav">${pv?`<a href="#/t/${pv}">← ${esc(secs[pv].title)}</a>`:'<span></span>'}${nx?`<a href="#/t/${nx}">${esc(secs[nx].title)} →</a>`:'<span></span>'}</div>`;
-    decorate(sheet,false);
+    decorate(sheet,false);if(info.subj.ref)addNext(sheet);
     // 参考書：入試定石の見出しに○△×を付ける
     const markHead=(h,p)=>{
       if(!h||!p||h.querySelector('.mk'))return;
@@ -261,6 +261,16 @@ function qHTML(items,open){
   const A=items.filter(x=>x.adv),B=items.filter(x=>!x.adv);
   return box(B,'類題','ruidai',open)+box(A,'発展類題',B.length?'hatten':'ruidai',open&&!B.length);
 }
+// 入試定石：同じ考え方を先の科目・章で使う入試定石への案内
+function nextJ(p){return p.k==='入試定石'?p.kids.map(q=>byId[q]).filter(q=>q&&q.k==='入試定石'&&(q.subj!==p.subj||q.field!==p.field)):[]}
+function addNext(el){
+  el.querySelectorAll('p').forEach(x=>{
+    if(!x.textContent.includes('命題DB：'))return;
+    const a=[...x.querySelectorAll('a.ref')].pop(),p=a&&byId[(a.getAttribute('href')||'').split('/').pop()];
+    const L=p?nextJ(p):[];if(!L.length)return;
+    x.insertAdjacentHTML('afterend',`<div class="nxj"><p><b>先の単元でこの考え方を使うもの</b></p><ul>${L.map(q=>`<li><a class="ref" href="#/q/${q.id}">${esc(short(q.subj))} ${esc(label(q).b)} ${esc(label(q).t)}</a></li>`).join('')}</ul></div>`);
+  });
+}
 function decorate(el,onPropPage){
   el.querySelectorAll('.prop[data-p]').forEach(box=>{
     const p=byId[box.dataset.p];if(!p)return;
@@ -293,6 +303,7 @@ async function viewProp(id,openQ){
     <div class="bk-links">${ktHas(p)?`<a href="#/c/${p.id}">確認テスト</a>${p.nqa?`<a href="#/c/${p.id}/a">発展の確認テスト</a>`:''}`:''}${p.at?`<a href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a href="#/r/${p.id}">参考書で読む</a>`:''}<a href="#/m/${p.id}">マップで見る</a></div>
     <h3>この命題が使っているもの</h3><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
     <h3>この命題を使うもの</h3><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>`;
+  if(p.k==='入試定石')addNext(sheet);
   const qs=await getQ(p.id);
   if(qs.length&&sheet.isConnected){const h=sheet.querySelector('.bk-links');h.insertAdjacentHTML('afterend',qHTML(qs,openQ));if(openQ)setTimeout(()=>{const r=document.getElementById('ruidai');if(r)r.scrollIntoView({block:'start'})},80)}
   decorate(sheet,true);

@@ -26,7 +26,7 @@ SKIP_PARA = re.compile(r"参考にした教科書|^↑")
 SKIP_TOGGLE = re.compile(r"この節の問題|章末問題と使う命題|教科書の問題|^\s*TeX\s*$")
 # 問題集から引いた問題に合言葉をかけるか。False なら問題集名だけ消して誰でも読める形で出す
 LOCK = False
-VERSION = "6" if not LOCK else ("5p" if os.environ.get("CLASS_PASSWORD") else 5)
+VERSION = "7" if not LOCK else ("5p" if os.environ.get("CLASS_PASSWORD") else 5)
 # 市販の問題集から引いた問題：誰でも見られる版からは外し、合言葉つきの版にだけ入れる
 COPIED = re.compile(r"Focus\s*Gold|フォーカスゴールド|ＦＧ")
 FG_OPEN, FG_CLOSE = "<!--FG-->", "<!--/FG-->"
@@ -201,8 +201,13 @@ def rich(rt, ctx):
             pid = nid(m["page"]["id"]) if m.get("type") == "page" else None
             txt = html.escape(x.get("plain_text", ""))
             if pid and pid in ctx.by_id:
-                if ctx.by_id[pid]["k"] == "入試定石" and ctx.anchor:
-                    ctx.refs.setdefault(pid, ctx.anchor)
+                before = "".join(out)
+                if ctx.by_id[pid]["k"] == "入試定石":
+                    if "命題DB" in before:
+                        if ctx.anchor:
+                            ctx.refs.setdefault(pid, ctx.anchor)
+                    elif len(rt) > 1 and not before.startswith("土台"):
+                        txt = "入試定石" + html.escape(ctx.by_id[pid]["n"])   # 文の途中では番号だけにする
                 out.append('<a class="ref" href="#/p/%s">%s</a>' % (pid, txt))
             elif pid and pid in ctx.pages:
                 out.append('<a href="#/t/%s">%s</a>' % (pid, txt))
@@ -486,9 +491,38 @@ def level_fix(per, props):
                 per[k] = [i for i in per[k] if i["id"] != q]
             per.setdefault(at[tuple(key)], []).append(it)
     top, keep, n = {}, set(conf.get("keep", [])), 0
+    v0 = {k: list(v) for k, v in per.items()}
     for k, v in per.items():
         for i in v:
             top[i["id"]] = max(top.get(i["id"], 0), lv[k])
+    # 同じ科目の中でも，教科書で後に出る章・節の命題を使う問題は，後の方だけに置く
+    pos = {}
+    for p in props:
+        if p["k"] == "入試定石":
+            pos[p["id"]] = (p.get("_ch") or 0, 0)
+        else:
+            m = re.match(r"(\d+)\.(\d+)", p["n"])
+            pos[p["id"]] = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+    subj = {p["id"]: p["subj"] for p in props}
+    last = {}
+    for k, v in per.items():
+        for i in v:
+            t = (i["id"], subj[k])
+            last[t] = max(last.get(t, (0, 0)), pos[k])
+    def late(k, i):
+        a, b = pos[k], last[(i["id"], subj[k])]
+        return 0 if not a[0] or i["id"] in keep else 2 if a[0] < b[0] else 1 if a[1] and a[1] < b[1] else 0
+    for k in list(per):
+        w = [i for i in per[k] if late(k, i) < 2]
+        per[k] = [i for i in w if not late(k, i)] or w     # 節の違いだけなら，類題が0問になるときは残す
+        n += len(v0[k]) - len(per[k])
+    for q, nums in conf.get("add", {}).items():            # 入試定石への追加の割り当て
+        it = next((i for v in v0.values() for i in v if i["id"] == q), None)
+        for num in nums:
+            k = next((p["id"] for p in props if p["k"] == "入試定石" and p["n"] == num), None)
+            if it and k and all(i["id"] != q for i in per.get(k, [])):
+                per.setdefault(k, []).append({**it, "adv": False})
+                top[q] = max(top[q], lv[k])
     for k in list(per):
         w = [i for i in per[k] if i["id"] in keep or lv[k] == top[i["id"]]]
         n += len(per[k]) - len(w)
@@ -754,6 +788,10 @@ def main():
         if f not in keep:
             os.remove(os.path.join(OUT, "book", "s", f))
 
+    ref_ch = {c["id"]: int((re.search(r"第(\d+)章", c["title"]) or [0, 0])[1]) for s in ref_toc for c in s["chapters"]}
+    for p in props:
+        if p["id"] in ref_of:
+            p["_ch"] = ref_ch.get(ref_of[p["id"]][0], 0)
     export_problems(props, by_key, pages)
 
     # 命題がどの節に載っているか
@@ -768,6 +806,7 @@ def main():
         if p["id"] in ref_of:
             p["ref"] = ref_of[p["id"]]
         p.pop("order", None)
+        p.pop("_ch", None)
         p.pop("edited", None)
     json.dump(props, open(os.path.join(OUT, "props.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(toc, open(os.path.join(OUT, "book", "toc.json"), "w"), ensure_ascii=False, indent=1)
