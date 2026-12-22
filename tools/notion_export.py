@@ -680,6 +680,7 @@ SYM = {"alpha": "α", "beta": "β", "gamma": "γ", "theta": "θ", "pi": "π", "v
 def plain_math(t):
     """見出しの数式を，地図や一覧で読めるふつうの文字にする"""
     def conv(s):
+        s = re.sub(r"\\([A-Za-z]+)(?![A-Za-z])\s?", lambda m: SYM.get(m.group(1), m.group(0)), s)
         for a, b in UNI[1:]:
             s = re.sub(a, b, s)
         for _ in range(4):
@@ -692,6 +693,7 @@ def plain_math(t):
             s = re.sub(r"_\s*(?:\{([^{}]*)\}|(.))", lambda m: (m.group(1) or m.group(2)).translate(SUB), s)
         s = re.sub(r"\\([A-Za-z]+)\s?", lambda m: SYM.get(m.group(1), m.group(1)), s)
         s = re.sub(r"\\[ ,;!]", "", s).replace("\\{", "{").replace("\\}", "}")
+        s = re.sub(r"(?<=[a-z])(?=(?:sin|cos|tan|log) )", " ", re.sub(r" (?=[₀-₎ₐ-ₜ])", "", s))
         return re.sub(r"[{}]", "", s).replace("-", "−").replace("'", "′")
     t = html.unescape(re.sub(r"<[^>]+>", "", t))
     return re.sub(r"\s+", " ", re.sub(r"\$([^$]*)\$", lambda m: conv(m.group(1)), t)).strip()
