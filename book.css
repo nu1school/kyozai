@@ -163,7 +163,7 @@
 .qx details{margin:6px 0 10px}
 .nofig{color:var(--ink2);font-size:.9em}
 .qx .qimg,.kt-l .qimg,.kt-ans .qimg{display:block;max-width:100%;height:auto;margin:8px 0;background:#fff;border-radius:4px}
-.bl{display:inline-block;min-width:2.2em;padding:0 .35em;margin:0 .12em;border:1px solid currentColor;border-radius:2px;text-align:center;line-height:1.35;white-space:pre}
+.bl{display:inline-block;text-indent:0;min-width:2.2em;padding:0 .35em;margin:0 .12em;border:1px solid currentColor;border-radius:2px;text-align:center;line-height:1.35;white-space:pre}
 .qbox .qcnt{margin-left:12px;font-weight:400;font-size:.85em;color:var(--ink2)}
 .qx .qn{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .qx .qn .mk{margin-left:auto}
