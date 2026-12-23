@@ -468,13 +468,83 @@ def fix_math(m):
     t = SUBSUPSUB.sub(lambda k: "_{%s}^{%s}" % (k.group(1) if k.group(1) == k.group(3) else k.group(1) + k.group(3), k.group(2)), t)
     return t
 
+NEST = r"\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}"
+FULL = {"＝": "=", "＋": "+", "－": "-", "−": "-", "＜": "&lt;", "＞": "&gt;", "≦": r"\leqq ", "≧": r"\geqq ", "→": r"\to ", "∠": r"\angle ", "△": r"\triangle ", "≡": r"\equiv ", "⊥": r"\perp ", "Ⅽ": "C", "･": r"\cdot "}
+
+def clean_tex(m):
+    """Word から取り込んだ式の書き方を，ふつうの書き方にそろえる"""
+    t = m.group(0)
+    t = re.sub(r"\\text\{\\text\{([^{}]*)\}\}", r"\\text{\1}", t)
+    t = re.sub(r"\\text\{([＝＋－−＜＞≦≧→∠△≡⊥])\}", r"\1", t)
+    for k, v in FULL.items():
+        t = t.replace(k, v)
+    t = re.sub(r"\\mspace\{[^{}]*\}", r"\\,", t)
+    t = t.replace(r"\bullet", r"\cdot").replace(r"\text{，}", r",\ ").replace(r"\text{ }", " ")
+    t = re.sub(r"\\mathbf\{([+\-])\}", r"\1", t)
+    t = re.sub(r"\\mathcal\{([^{}]*)\}", lambda k: re.sub(r"l", r"\\ell ", k.group(1)), t)
+    t = re.sub(r"\\overset" + NEST + r"\{\\underset" + NEST + r"\{\\mathbf\{\\sum\}\}\}", lambda k: r"\displaystyle\sum_{%s}^{%s}" % (k.group(2), k.group(1)), t)
+    t = re.sub(r"\\overset\{\\underline\{\}\}" + NEST, r"\\overline{\1}", t)
+    def vec(k):
+        s = re.sub(r"\\(?:text|mathrm)\{([^{}]*)\}", r"\1", k.group(1)).strip()
+        return r"\vec{%s}" % s if re.fullmatch(r"[a-z]", s) else r"\overrightarrow{\mathrm{%s}}" % s if re.fullmatch(r"[A-Z']+", s) else r"\overrightarrow{%s}" % s
+    t = re.sub(r"\\overset\{\\rightarrow\}" + NEST, vec, t)
+    t = re.sub(r"\^\{(?:\\quad)?\s*\}", "", t)
+    def comb(k):   # 点の名前 Q_n P_{n+1} は組合せの記号ではない
+        if re.search(r"(?:[A-Za-z]|\\(?:text|mathrm)\{[A-Z]\})\}?$", t[:k.start()]):
+            return k.group(0)
+        return r"{}_{%s}\mathrm{%s}" % k.groups()
+    t = re.sub(r"(?<!\{\})_\{([^{}]{1,6})\}\s*([CPH])(?=\}?_)", comb, t)
+    t = re.sub(r"\^\{\s*'\s*\}", "'", t)
+    return t
+
+def join_braces(h):
+    """$A${$B$}$C$ のように，かっこ { } だけが式の外に出ているものを1つの式にする"""
+    P, i = [], 0
+    for m in MATH_SEG.finditer(h):
+        P += [("t", h[i:m.start()]), ("m", m.group(0))]
+        i = m.end()
+    P.append(("t", h[i:]))
+    for j in range(1, len(P), 2):
+        if P[j][1].startswith("$$"):
+            continue
+        b, a, e = P[j - 1][1], P[j + 1][1], P[j][1]
+        if b.endswith("{"):
+            P[j - 1], e = ("t", b[:-1]), r"$\{" + e[1:]
+        if a.startswith("}"):
+            P[j + 1], e = ("t", a[1:]), e[:-1] + r"\}$"
+        P[j] = ("m", e)
+    out = P[0][1]
+    for j in range(1, len(P), 2):
+        e = P[j][1]
+        if j > 1 and P[j - 1][1] == "" and not e.startswith("$$") and out.endswith("$") and not out.endswith("$$"):
+            out = out[:-1] + " " + e[1:]
+        else:
+            out += e if j == 1 else P[j - 1][1] + e
+        if j == 1:
+            pass
+    return out + P[-1][1] if len(P) > 1 else out
+
+QTEXT = [   # もとの本の中でしか通じない文を直す
+    (re.compile(r"<p>\s*例題2\(1\)\s*</p>.*", re.S), ""),
+    (re.compile(r"例題2\(1\)\s*の結果を利用して"), "$a^3+b^3+c^3-3abc$ の因数分解の公式を利用して"),
+    (re.compile(r"注　今後，漸化式は特に断らない限り.*?成り立つものとする。"), ""),
+    (re.compile(r"注　必要に応じて，巻末の正規分布表を利用してよい。"), "必要ならば，正規分布表を利用してよい。"),
+    (re.compile(r"とおき，以降，本書では断らずに使うこともある。"), "とおく。"),
+]
+
 def polish(h):
     """類題の表示を整える（Notion の本文はそのまま）"""
     h = re.sub(r"<p>[^<]*(?:アドバンスα|練磨).*", "", h, flags=re.S)   # 後ろに紛れた次の問題（問題集名つき）を落とす
     h = re.sub(r"<p>\s*A?問題[　 ]*\d+\s*</p>.*", "", h, flags=re.S)   # 参照先の問題がまるごと写っている部分
     h = re.sub(r"<p>\s*(?:第\d+章)?[　 ]*チェック＆トライ\s*</p>", "", h)   # 次の見出しが混ざったもの
     h = MATH_SEG.sub(fix_math, h.replace("$$</p>", "</p>") if h.count("$$") % 2 else h)
+    for a, b in QTEXT:
+        h = a.sub(b, h)
+    h = MATH_SEG.sub(clean_tex, join_braces(h))
+    h = re.sub(r"\$´", "'$", h).replace("´", "′")
+    h = re.sub(r"'\$\$(?=\()", "'", h)
     h = re.sub(r"[　 \u00a0]{3,}(?=[(（]\d+[)）])", "<br>", h)   # 空白を並べて横に置いた小問は改行する
+    h = re.sub(r"[　 \u00a0]{3,}", "　", h)
     return h.replace("**", "")
 
 LEVEL = {"数学Ⅰ": 1, "数学A": 1, "数学Ⅱ": 2, "数学B": 3, "数学C": 4, "数学Ⅲ": 5}
