@@ -57,6 +57,7 @@
 .sheet .tbl{overflow-x:auto;margin:10px 0 16px}
 .sheet table{border-collapse:collapse;font-size:15px}
 .sheet td,.sheet th{border:1px solid var(--rule);padding:6px 10px;vertical-align:top}
+.sheet .ex td{word-break:keep-all}
 .sheet .eq{overflow-x:auto;overflow-y:hidden}
 .sheet .katex-display{overflow-x:auto;overflow-y:hidden;padding:3px 0;margin:.6em 0}
 .sheet details{margin:6px 0 4px}
