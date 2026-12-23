@@ -93,7 +93,7 @@ function load(){
       x.nq0=x.nq||0;
     });
     p.filter(x=>x.g).forEach(x=>{x.nq0=x.nq||0});
-    props.forEach(x=>{x.nq=mems(x.id).reduce((a,i)=>a+byId[i].nq0,0)});
+    props.forEach(x=>{x.nq=x.nqu!=null?x.nqu:mems(x.id).reduce((a,i)=>a+byId[i].nq0,0)});
     props.forEach(x=>x.par.forEach(q=>byId[q].kids.push(x.id)));
     order=[];secs={};
     [...t,...ref].forEach(s=>s.chapters.forEach(c=>c.sections.forEach(sec=>{secs[sec.id]={...sec,subj:s,chap:c};order.push(sec.id)})));
@@ -290,7 +290,7 @@ async function viewSection(id,focus){
 }
 // 類題（問題データベースで公開にしたもの）
 const qcache={};
-async function getQ(id){const m=mems(id);if(m.length>1&&!byId[id].g)return (await Promise.all(m.map(getQ1))).flat();return getQ1(id)}
+async function getQ(id){const m=mems(id);if(m.length>1&&!byId[id].g){const s=new Set();return (await Promise.all(m.map(getQ1))).flat().filter(x=>!x.id||!s.has(x.id)&&s.add(x.id))}return getQ1(id)}
 async function getQ1(id){if(!byId[id]||!byId[id].nq0)return [];if(!qcache[id]){try{qcache[id]=(await getJSON('data/q/'+id+'.json')).items||[]}catch(e){qcache[id]=[]}}return qcache[id]}
 function qCount(items){
   const c={o:0,t:0,x:0};items.forEach(it=>{const m=marks['q:'+it.id];if(m)c[m]++});

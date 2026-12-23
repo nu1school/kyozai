@@ -110,7 +110,9 @@ def api(method, path, body=None):
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504):
-                time.sleep(float(e.headers.get("Retry-After") or 2 * (attempt + 1)))
+                w = float(e.headers.get("Retry-After") or 2 * (attempt + 1))
+                print("  Notion の応答待ち:", e.code, w, "秒", flush=True)
+                time.sleep(min(w, 60))
                 continue
             raise RuntimeError("%s %s -> %s %s" % (method, path, e.code, e.read()[:300]))
         except (urllib.error.URLError, TimeoutError):
@@ -890,6 +892,13 @@ def group_props(props):
             q["g"] = p["id"]
         if kids:
             p["mem"] = [q["id"] for q in props if q is p or q in kids]
+            ids = set()                                    # 束の中で重なる類題を除いた数
+            for i in p["mem"]:
+                try:
+                    ids |= {q["id"] for q in json.load(open(os.path.join(OUT, "q", i + ".json")))["items"]}
+                except Exception:
+                    pass
+            p["nqu"] = len(ids)
 
 def main():
     if not TOKEN:
