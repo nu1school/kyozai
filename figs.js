@@ -1,6 +1,16 @@
 'use strict';
 // 本文の体裁と，節ごとの動かせる図。
 window.KyozaiFigs=(function(){
+// 横に長い図。何コマか並んだ図は，せまい画面では2つずつ折り返す（数字は各コマの左端と右端）。ほかの横長の図は，縮めすぎずに横へ送れるようにする
+const PANEL={'4231a8fe39d981a9a88fc1991daa5d4e':[10,160,310,460,620],'4231a8fe39d981dca5d6c7b36f57c67e':[5,130,255,380,505,635],'4231a8fe39d9813299adea9900c7d810':[0,128,256,384,512,648]};
+const wide=sheet=>sheet.querySelectorAll('figure>img').forEach(im=>{const go=()=>{
+  const w=im.naturalWidth,h=im.naturalHeight,f=im.parentNode;if(!f||!w||w<600||w/h<2.6||sheet.clientWidth>560)return;
+  const c=PANEL[(im.getAttribute('src').match(/([0-9a-f]{32})\.svg/)||[])[1]];
+  if(!c){const b=document.createElement('div');b.className='wscroll';im.before(b);b.append(im);return}
+  const b=document.createElement('div');b.className='wpan';const m=Math.max(...c.slice(1).map((x,i)=>x-c[i]));
+  c.slice(1).forEach((x,i)=>{const d=document.createElement('div'),g=document.createElement('img');d.style.aspectRatio=m+'/'+h;g.src=im.src;g.alt='';g.style.cssText=`position:absolute;left:${-c[i]/m*100}%;top:0;width:${w/m*100}%;max-width:none;clip-path:inset(0 ${(w-x)/w*100}% 0 ${c[i]/w*100}%)`;d.append(g);b.append(d)});
+  im.replaceWith(b)};
+  if(im.complete&&im.naturalWidth)go();else im.addEventListener('load',go,{once:true})});
 const SAMPLE='4231a8fe39d98186bbb9dc4bf2a33519';
 const f1=x=>(Math.round(x*10)/10).toString().replace('-','−');
 // 下に凸の放物線 y=(x-p)^2 と区間 [l,r]。太い線が定義域の部分。
@@ -67,7 +77,7 @@ return function(sheet,d){
   ul.innerHTML=box.filter(b=>b.querySelector('.ph')&&!b.classList.contains('sub')).map(b=>{const m=b.querySelector('.ph').innerHTML.replace(/<\/?b>/g,'').replace(/（発展）/g,'').trim().match(/^(\S+?[\d.]+[a-z]?)[\s　]*([\s\S]*)$/),on=b.querySelector('.mk .on');return m?`<li><b>${m[1]}</b><a href="#/p/${b.dataset.p}">${b.dataset.t||m[2]}</a><i>${on?on.textContent:''}</i></li>`:''}).join('');
   const first=sheet.querySelector('h2');if(first&&d.id&&ul.children.length>1)first.before(ul);
   if(d.id&&window.KyozaiMoves)window.KyozaiMoves(sheet,d.id);
-  refList(sheet);
+  refList(sheet);wide(sheet);
   if(d.id!==SAMPLE)return;
   // 文字が曲線に重なっていた図を描き直したものに替える
   const old=[...sheet.querySelectorAll('.prop figure')].find(f=>/最小値をとる場所/.test(f.textContent));if(old)old.replaceWith(minis());
