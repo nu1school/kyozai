@@ -907,7 +907,7 @@ def book_figs(props):
     for p in props:
         if p["k"] == "入試定石":
             continue
-        L = conf.get(p["subj"][2:] + p["n"], [])
+        name = p["subj"][2:] + p["n"]
         # 教科書では，同じ節の同じ図は1回だけ出す。命題のページでは，束の中で1回だけ出す
         for path, key in ((os.path.join(OUT, "p", p["id"] + ".json"), p.get("g") or p["id"]), (os.path.join(OUT, "book", "s", str(p.get("at")) + ".json"), p.get("at"))):
             if path not in page:
@@ -919,6 +919,7 @@ def book_figs(props):
                 page[path]["html"] = old.sub("", page[path]["_h"])
             d = page[path]
             h = d.get("html", "")
+            L = conf.get(name, []) if key == p.get("at") else conf.get("p:" + name) or conf.get(name, [])
             i = h.find('<div class="prop" data-p="%s"' % p["id"])
             if i < 0:
                 i = h.find('<div class="prop"') if key != p.get("at") else -1
@@ -927,6 +928,20 @@ def book_figs(props):
                 d["html"] = put(h, i, M)
                 for x in M:
                     seen[(key, x[0])] = 1
+    # 節のページでは，図を枠の中から外し，その図の問題を説明している段落のすぐ後ろに置く（place）
+    for path, d in page.items():
+        for x, where in conf.get("hide", {}).items():
+            if where == "both" or "/book/s/" in path:
+                d["html"] = re.sub(r'<figure><img src="data/img/%s\.[^>]*>.*?</figure>' % x, "", d["html"], flags=re.S)
+    for x in conf.get("place", []):
+        d = page.get(os.path.join(OUT, "book", "s", x["s"] + ".json"))
+        i = d["html"].find(html.escape(x["after"], quote=False)) if d else -1
+        j = d["html"].find("</p>", i) if i >= 0 else -1
+        if j < 0:
+            print("図の置き場所が見つからない", x["s"], x["after"])
+            continue
+        src = x["f"] if "/" in x["f"] else "figs/bk/%s.svg" % x["f"]
+        d["html"] = d["html"][:j + 4] + '\n<figure class="jf bk"><img src="%s" alt="" loading="lazy"><figcaption>%s</figcaption></figure>' % (src, html.escape(x["c"])) + d["html"][j + 4:]
     for path, d in page.items():
         if d.pop("_h") != d.get("html", ""):
             json.dump(d, open(path, "w"), ensure_ascii=False)
