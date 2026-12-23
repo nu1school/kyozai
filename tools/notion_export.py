@@ -237,7 +237,7 @@ def rich(rt, ctx):
             elif href.startswith("http") and "notion" not in href:
                 s = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(href), s)
         out.append(s)
-    return "".join(out)
+    return "".join(out).replace("（）", "")   # サイトにないページへのリンクを消したあとの空の括弧
 
 PROP_HEAD = re.compile(r"^(定義|定理|系|定石)\s*(\d+\.\d+\.\d+[a-z]?)")
 
@@ -560,7 +560,7 @@ def polish(h):
     # 指示の文が抜けている問題（一般角で答える方程式）
     if h.startswith("<p>(1)　$\\sin \\theta = \\frac{\\sqrt{3}}{2}$<br>(2)　$\\cos \\theta =0$"):
         h = "<p>次の方程式を解け。$\\theta$ は一般角で答えよ。</p>\n" + h
-    return h.replace("**", "")
+    return re.sub(r"(?<!\()\*\*(?!\))", "", h)   # 太字の記号だけを消す。式の番号の (**) は残す
 
 UNIT = r"\\(?:text|mathrm)\{\s*[A-ZＡ-Ｚ]+\s*\}|[A-ZＡ-Ｚ]"
 Z2H = {i: i - 0xFEE0 for r in ((0xFF10, 0xFF1A), (0xFF21, 0xFF3B), (0xFF41, 0xFF5B)) for i in range(*r)}
