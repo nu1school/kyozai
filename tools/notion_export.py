@@ -745,6 +745,55 @@ def joseki_polish(props):
     for rid, d in page.items():
         json.dump(d, open(os.path.join(OUT, "book", "s", rid + ".json"), "w"), ensure_ascii=False)
 
+def close_div(h, i):
+    """h[i] から始まる <div> の，閉じる </div> の位置"""
+    n = 0
+    for m in re.finditer(r"<div\b|</div>", h[i:]):
+        n += 1 if m.group(0) != "</div>" else -1
+        if n == 0:
+            return i + m.start()
+    return -1
+
+def book_figs(props):
+    """教科書の命題に，このサイトで描いた図（figs/bk，対応は tools/bookfig.json）を付ける"""
+    try:
+        conf = json.load(open(os.path.join(os.path.dirname(FIGMAP_PATH), "bookfig.json")))
+    except Exception:
+        return
+    old = re.compile(r'<figure class="jf bk">.*?</figure>\n?', re.S)
+    page, seen = {}, {}
+    def put(h, i, L):
+        j = close_div(h, i)
+        if j < 0 or not L:
+            return h
+        return h[:j] + "".join('<figure class="jf bk"><img src="figs/bk/%s.svg" alt="" loading="lazy"><figcaption>%s</figcaption></figure>\n' % (f, html.escape(c)) for f, c in L) + h[j:]
+    for p in props:
+        if p["k"] == "入試定石":
+            continue
+        L = conf.get(p["subj"][2:] + p["n"], [])
+        # 教科書では，同じ節の同じ図は1回だけ出す。命題のページでは，束の中で1回だけ出す
+        for path, key in ((os.path.join(OUT, "p", p["id"] + ".json"), p.get("g") or p["id"]), (os.path.join(OUT, "book", "s", str(p.get("at")) + ".json"), p.get("at"))):
+            if path not in page:
+                try:
+                    page[path] = json.load(open(path))
+                except Exception:
+                    continue
+                page[path]["_h"] = page[path].get("html", "")
+                page[path]["html"] = old.sub("", page[path]["_h"])
+            d = page[path]
+            h = d.get("html", "")
+            i = h.find('<div class="prop" data-p="%s"' % p["id"])
+            if i < 0:
+                i = h.find('<div class="prop"') if key != p.get("at") else -1
+            M = [x for x in L if (key, x[0]) not in seen]
+            if i >= 0 and M:
+                d["html"] = put(h, i, M)
+                for x in M:
+                    seen[(key, x[0])] = 1
+    for path, d in page.items():
+        if d.pop("_h") != d.get("html", ""):
+            json.dump(d, open(path, "w"), ensure_ascii=False)
+
 def group_props(props):
     """命題の束（tools/meidai.txt）：親に short（短い名前）と mem（含む命題），子に g（親）を付ける"""
     try:
@@ -941,6 +990,7 @@ def main():
         p.pop("edited", None)
     joseki_polish(props)
     group_props(props)
+    book_figs(props)
     json.dump(props, open(os.path.join(OUT, "props.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(toc, open(os.path.join(OUT, "book", "toc.json"), "w"), ensure_ascii=False, indent=1)
     miss = [p for p in props if p["k"] != "入試定石" and not p["at"]]
