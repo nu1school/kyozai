@@ -557,6 +557,9 @@ def polish(h):
     # 数学Aの問題の解答に，まだ習っていないベクトルの記号が使われているもの
     h = re.sub(r"<p>一般に，2頂点 M，N について，</p>\s*<p>\$\$[^<]*?MN[^<]*?\$\$</p>\s*<p>（\$a\$，\$b\$，\$c\$ は0以上の整数）</p>\s*<p>であるとき，",
                "<p>一般に，頂点 M から，$x$ 軸，$y$ 軸，$z$ 軸の正の向きにそれぞれ $a$，$b$，$c$（0以上の整数）だけ進んだ頂点を N とすると，", h)
+    # 指示の文が抜けている問題（一般角で答える方程式）
+    if h.startswith("<p>(1)　$\\sin \\theta = \\frac{\\sqrt{3}}{2}$<br>(2)　$\\cos \\theta =0$"):
+        h = "<p>次の方程式を解け。$\\theta$ は一般角で答えよ。</p>\n" + h
     return h.replace("**", "")
 
 LAB = re.compile(r"(^|[>　\s$）)．。，])[(（](\d)[)）](?=[　 \u00a0$<a-zA-Z（(|ァ-ヶ一-龥])")
@@ -589,7 +592,7 @@ MEMO = r"数値|刻みで|scipy|python|mpmath|sympy|乱数|全部調べ|すべ�
 
 def tidy_page(h):
     """制作用のメモ（問題集の中の番号・（自作）・計算機での検算）を本文から消す"""
-    h = h.replace("（自作）", "")
+    h = h.replace("（自作）", "").replace("類題：自作（", "類題：（")
     h = re.sub(UNIV, lambda m: "（%s%s）" % (re.sub(r"^\d+\s*", "", m.group(1)), "・改" if "もと" in m.group(2) else "") if m.group(1) and "大" in m.group(1) else "", h)
     h = re.sub(r"<p>[（(]?検算(?:(?!</p>).)*?(?:%s)(?:(?!</p>).)*</p>\n?" % MEMO, "", h, flags=re.S)
     h = re.sub(r"<p>同じ問題の\(2\)(?:(?!</p>).)*</p>\n?", "", h)
