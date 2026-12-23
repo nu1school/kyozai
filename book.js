@@ -317,6 +317,7 @@ async function viewSection(id,focus){
     const markHead=(h,p)=>{
       if(!h||!p||h.querySelector('.mk'))return;
       h.classList.add('jh');
+      const jt=document.createElement('span');jt.className='jh-t';jt.append(...h.childNodes);h.append(jt);
       h.insertAdjacentHTML('beforeend',`<span class="jh-r">${ktHas(p)?`<a class="tomap" href="#/c/${p.id}">確認テスト</a>`:''}<a class="tomap" href="#/q/${p.id}">命題</a><a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}</span>`);
     };
     Object.entries(d.refs||{}).forEach(([pid,anchor])=>markHead(document.getElementById(anchor),byId[top(pid)]));
