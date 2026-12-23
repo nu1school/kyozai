@@ -568,6 +568,8 @@ Z2H = {i: i - 0xFEE0 for r in ((0xFF10, 0xFF1A), (0xFF21, 0xFF3B), (0xFF41, 0xFF
 def wide_math(m):
     """式の中の全角の文字を半角にし，点の名前は立体でひと続きに，isin は i sin にする"""
     t = re.sub(r"(?<![\\A-Za-z])i(sin|cos)(?![a-z])", r"i\\\1 ", m.group(0))
+    if r"\text" not in t:       # acos^2θ や xlogx のように，文字に続けて打たれた関数の名前を立体にする
+        t = re.sub(r"(\\[A-Za-z]+)|[A-Za-z]+", lambda k: k.group(1) or re.sub(r"(sin|cos|tan|log)", r"\\\1 ", k.group(0)), t)
     def pt(k):
         s = k.group(0)
         if s.startswith("\\") and not re.match(UNIT, s) or not re.search(r"[Ａ-Ｚ]|\\text", s):
@@ -593,10 +595,16 @@ def wide(h):
 
 LAB = re.compile(r"(^|[>　\s$）)．。，])[(（](\d)[)）](?=[　 \u00a0$<a-zA-Z（(|ァ-ヶ一-龥])")
 
+def fix_labels_a(a):
+    """解答の側で，小問や解答例の番号が数式の中に入ったものを外に出す"""
+    a = re.sub(r"(<p>(?:<img[^>]*>)?)\$\((\d+)\)\s+(?=[^$\s=])", r"\1(\2)　$", a)
+    return re.sub(r"(解答例|別解)\$(\d) (?=[^$])", r"\1\2　$", a)
+
 def fix_labels(q, a):
     """小問の番号の乱れを直す：数式の中に入った番号を外に出し，同じ番号が2回出るものは，解答の番号に合わせて振り直す"""
     def nums(h):
-        return [int(m.group(2)) for m in LAB.finditer(h)]
+        return [int(m.group(2)) for m in LAB.finditer(re.sub(r"\$[^$]*\$", "$$", h))]
+    q = re.sub(r"\$\((\d+)\)\s+(?=[^$\s=])", lambda m: "(%s)　$" % m.group(1), q)
     top = nums(q)
     if not top or len(top) == 1 and top[0] == 1 and "(2)" not in q and "（2）" not in q:
         return q
@@ -787,7 +795,7 @@ def export_problems(props, by_key, pages):
                 if not p:
                     miss.append("%s %s" % (it["n"], "".join(key)))
                     continue
-                per.setdefault(p["id"], []).append({"id": pid[-8:] + "-" + it["n"], "adv": p["k"] != "入試定石" and it["n"] in rmadv.get(pid[-8:], []), "q": fix_labels(polish(it["q"]), polish(it["a"])), "a": polish(it["a"])})
+                per.setdefault(p["id"], []).append({"id": pid[-8:] + "-" + it["n"], "adv": p["k"] != "入試定石" and it["n"] in rmadv.get(pid[-8:], []), "q": fix_labels(polish(it["q"]), polish(it["a"])), "a": fix_labels_a(polish(it["a"]))})
     level_fix(per, props)
     for f in os.listdir(os.path.join(qdir, "src")):
         if f not in keep_src:
