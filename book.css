@@ -266,6 +266,6 @@ li[data-v="x"] button[data-r="x"]{background:var(--batsu);color:#fff;border-colo
 
 /* 束に入っている命題（用語・公式の一部） */
 .prop.sub,.sheet.v2 .prop.sub{background:transparent;border:1px solid #d5cdbb;padding:12px 18px 8px}
-.tosum{margin-left:10px;font-family:var(--sans);font-size:13px;color:#2b5c94;white-space:normal}
+.tosum{font-family:var(--sans);font-size:13px;color:#2b5c94;white-space:normal}
 h1.mt{font-size:24px;margin-top:6px}
 .mtb{display:flex;align-items:center;gap:16px;font-family:var(--sans)}

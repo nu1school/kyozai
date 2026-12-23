@@ -56,7 +56,7 @@ return function(sheet,d){
   const box=[...sheet.querySelectorAll('.prop[data-p]')];
   box.forEach(b=>{
     const ph=b.querySelector('.ph');if(!ph)return;const pf=document.createElement('div');pf.className='pf';
-    ph.querySelectorAll('.tomap,.mk').forEach(e=>pf.appendChild(e));b.appendChild(pf);
+    ph.querySelectorAll('.tomap,.mk,.tosum').forEach(e=>pf.appendChild(e));b.appendChild(pf);
   });
   sheet.querySelectorAll('p').forEach(p=>{if(/^[①-⑨]/.test(p.textContent)){p.classList.add('step');p.innerHTML=p.innerHTML.replace(/^([①-⑨])\s*/,'$1&nbsp;')}});
   sheet.querySelectorAll('.ex>p:first-child>b:first-child').forEach(b=>{b.classList.add('no');const n=b.nextSibling;if(n&&n.nodeType===3){const m=n.data.match(/^（発展）/);if(m){b.append('　発展');n.data=n.data.slice(4)}n.data=n.data.replace(/^[\s　]+/,'')}});
@@ -64,7 +64,7 @@ return function(sheet,d){
   sheet.querySelectorAll('p').forEach(p=>{if(/^← 前/.test(p.textContent))p.remove()});
   // この節で学ぶ命題
   const ul=document.createElement('ul');ul.className='inlist';
-  ul.innerHTML=box.filter(b=>b.querySelector('.ph')).map(b=>{const m=b.querySelector('.ph').innerHTML.replace(/<\/?b>/g,'').replace(/（発展）/g,'').trim().match(/^(\S+?[\d.]+[a-z]?)[\s　]*([\s\S]*)$/),on=b.querySelector('.mk .on');return m?`<li><b>${m[1]}</b><a href="#/p/${b.dataset.p}">${m[2]}</a><i>${on?on.textContent:''}</i></li>`:''}).join('');
+  ul.innerHTML=box.filter(b=>b.querySelector('.ph')&&!b.classList.contains('sub')).map(b=>{const m=b.querySelector('.ph').innerHTML.replace(/<\/?b>/g,'').replace(/（発展）/g,'').trim().match(/^(\S+?[\d.]+[a-z]?)[\s　]*([\s\S]*)$/),on=b.querySelector('.mk .on');return m?`<li><b>${m[1]}</b><a href="#/p/${b.dataset.p}">${b.dataset.t||m[2]}</a><i>${on?on.textContent:''}</i></li>`:''}).join('');
   const first=sheet.querySelector('h2');if(first&&d.id&&ul.children.length>1)first.before(ul);
   if(d.id&&window.KyozaiMoves)window.KyozaiMoves(sheet,d.id);
   refList(sheet);

@@ -321,7 +321,7 @@ function addNext(el){
 function decorate(el,onPropPage){
   el.querySelectorAll('.prop[data-p]').forEach(box=>{
     const p=byId[box.dataset.p];if(!p)return;
-    box.id='p-'+p.id;box.dataset.k=p.k;
+    box.id='p-'+p.id;box.dataset.k=p.k;if(p.short&&!p.g)box.dataset.t=esc(p.short);
     const ph=box.querySelector('.ph');
     // 束の子：番号と文は残し，まとめ先への案内だけを付ける
     if(p.g){box.classList.add('sub');const l=label(byId[p.g]);if(ph&&!onPropPage)ph.insertAdjacentHTML('beforeend',`<a class="tosum" href="#/q/${p.g}">まとめ：${esc(l.t)}</a>`);return}
