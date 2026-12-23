@@ -471,14 +471,14 @@ def fix_math(m):
     return t
 
 NEST = r"\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}"
-FULL = {"＝": "=", "＋": "+", "－": "-", "−": "-", "＜": "&lt;", "＞": "&gt;", "≦": r"\leqq ", "≧": r"\geqq ", "→": r"\to ", "∠": r"\angle ", "△": r"\triangle ", "≡": r"\equiv ", "⊥": r"\perp ", "Ⅽ": "C", "･": r"\cdot "}
+WIDE = {"＝": "=", "＋": "+", "－": "-", "−": "-", "＜": "&lt;", "＞": "&gt;", "≦": r"\leqq ", "≧": r"\geqq ", "→": r"\to ", "∠": r"\angle ", "△": r"\triangle ", "≡": r"\equiv ", "⊥": r"\perp ", "Ⅽ": "C", "･": r"\cdot "}
 
 def clean_tex(m):
     """Word から取り込んだ式の書き方を，ふつうの書き方にそろえる"""
     t = m.group(0)
     t = re.sub(r"\\text\{\\text\{([^{}]*)\}\}", r"\\text{\1}", t)
     t = re.sub(r"\\text\{([＝＋－−＜＞≦≧→∠△≡⊥])\}", r"\1", t)
-    for k, v in FULL.items():
+    for k, v in WIDE.items():
         t = t.replace(k, v)
     t = re.sub(r"\\mspace\{[^{}]*\}", r"\\,", t)
     t = t.replace(r"\bullet", r"\cdot").replace(r"\text{，}", r",\ ").replace(r"\text{ }", " ")
