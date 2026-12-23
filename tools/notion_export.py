@@ -11,6 +11,7 @@ GitHub Actions から NOTION_TOKEN を渡して実行する。標準ライブラ
 問題集の問題は CLASS_PASSWORD で暗号化して "enc" に入れる。
 """
 import html, json, os, re, sys, time, urllib.request, urllib.error
+from blanks import boxes
 
 TOKEN = os.environ.get("NOTION_TOKEN", "")
 ROOT = "4231a8fe39d98112aa88ecb1996c2a5c"   # 数学の教授用テキスト
@@ -541,8 +542,16 @@ QTEXT = [   # もとの本の中でしか通じない文を直す
     (re.compile(r"とおき，以降，本書では断らずに使うこともある。"), "とおく。"),
 ]
 
+BLANK_IMG = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blank_img.json"))))   # 何もかかれていない画像
+GRAY = r'<img[^>]*img/(?:4e739828aa65|d9318e4b8ae4)[^>]*>'      # 文中の灰色のマス
+
 def polish(h):
     """類題の表示を整える（Notion の本文はそのまま）"""
+    h = re.sub(r"<img[^>]*?img/(\w+)\.[^>]*>", lambda m: "" if m.group(1) in BLANK_IMG else m.group(0), h)
+    if re.search(GRAY, h):
+        h = re.sub(GRAY, "", h)
+        h = re.sub(r"□，[　 ]*(?=[がをでの]|それぞれ)", "□，▨", h)
+        h = re.sub(r"個，[　 ]+(?=が)", "個，▨", h)
     h = re.sub(r"<p>[^<]*(?:アドバンスα|練磨).*", "", h, flags=re.S)   # 後ろに紛れた次の問題（問題集名つき）を落とす
     h = re.sub(r"<p>\s*A?問題[　 ]*\d+\s*</p>.*", "", h, flags=re.S)   # 参照先の問題がまるごと写っている部分
     h = re.sub(r"<p>\s*(?:第\d+章)?[　 ]*チェック＆トライ\s*</p>", "", h)   # 次の見出しが混ざったもの
@@ -795,7 +804,7 @@ def export_problems(props, by_key, pages):
                 if not p:
                     miss.append("%s %s" % (it["n"], "".join(key)))
                     continue
-                per.setdefault(p["id"], []).append({"id": pid[-8:] + "-" + it["n"], "adv": p["k"] != "入試定石" and it["n"] in rmadv.get(pid[-8:], []), "q": fix_labels(polish(it["q"]), polish(it["a"])), "a": fix_labels_a(polish(it["a"]))})
+                per.setdefault(p["id"], []).append({"id": pid[-8:] + "-" + it["n"], "adv": p["k"] != "入試定石" and it["n"] in rmadv.get(pid[-8:], []), "q": fix_labels(polish(boxes(it["q"])), polish(it["a"])), "a": fix_labels_a(polish(it["a"]))})
     level_fix(per, props)
     for f in os.listdir(os.path.join(qdir, "src")):
         if f not in keep_src:

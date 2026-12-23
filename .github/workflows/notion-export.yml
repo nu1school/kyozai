@@ -10,7 +10,7 @@ on:
     - cron: "17 19 * * *"   # 毎日 日本時間 4:17
   push:
     branches: [main, textbook]
-    paths: [tools/notion_export.py, .github/workflows/notion-export.yml]
+    paths: [tools/notion_export.py, tools/blanks.py, .github/workflows/notion-export.yml]
 permissions:
   contents: write
 concurrency:
