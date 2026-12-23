@@ -1052,6 +1052,12 @@ def main():
                 n_new += 1
                 print("  書き出し:", s["title"], c["title"], sec["title"], "命題%d 図%d" % (len(ctx.found), len(ctx.imgs)))
 
+    # 文章を差し込む位置を調べるための一覧（tools/want_blocks.txt があるときだけ）。各節の命題の枠のブロックIDを，上から順に書く
+    if os.path.exists(os.path.join(os.path.dirname(FIGMAP_PATH), "want_blocks.txt")):
+        os.makedirs("status", exist_ok=True)
+        json.dump({sec["id"]: [[b["type"], nid(b["id"])] for b in children(sec["id"]) if b["type"] == "synced_block" or b["type"].startswith("heading")]
+                   for s in toc for c in s["chapters"] for sec in c["sections"]}, open("status/blocks.json", "w"))
+
     # 入試定石の参考書（科目ごとに章のページを並べる）
     ref_toc = []
     ref_pages = {}
