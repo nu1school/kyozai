@@ -972,6 +972,32 @@ def book_figs(props):
             continue
         src = x["f"] if "/" in x["f"] else "figs/bk/%s.svg" % x["f"]
         d["html"] = d["html"][:j + 4] + '\n<figure class="jf bk"><img src="%s" alt="" loading="lazy"><figcaption>%s</figcaption></figure>' % (src, html.escape(x["c"])) + d["html"][j + 4:]
+    # 例題の答えがそのまま描かれている図は，節のページではその例題の解答の中に移す（inans）
+    for x in conf.get("inans", []):
+        d = page.get(os.path.join(OUT, "book", "s", x["s"] + ".json"))
+        h = d["html"] if d else ""
+        m = re.search(r'<figure(?:(?!</figure>).)*?%s\.svg(?:(?!</figure>).)*</figure>\n?' % x["f"], h, re.S)
+        i = h.find("<b>例題%d" % x["ex"])
+        while i >= 0 and h[i + len("<b>例題%d" % x["ex"])].isdigit():
+            i = h.find("<b>例題%d" % x["ex"], i + 1)
+        if not m or i < 0:
+            print("解答に移す図が見つからない", x["f"], x["ex"])
+            continue
+        j = h.find("</details>", i)
+        if j < 0 or h.find("<details", i, j) < 0:
+            print("解答に移す図の行き先がない", x["f"], x["ex"])
+            continue
+        if x.get("before"):
+            k = h.find("<p>(%d)" % x["before"], h.find("</summary>", i), j)
+            j = k if k >= 0 else j
+        g = m.group(0).strip()
+        if x.get("c"):
+            g = re.sub(r"<figcaption>.*?</figcaption>", lambda _: "<figcaption>%s</figcaption>" % x["c"], g, flags=re.S)
+        if m.start() < j:
+            h = h[:m.start()] + h[m.end():j] + g + "\n" + h[j:]
+        else:
+            h = h[:j] + g + "\n" + h[j:m.start()] + h[m.end():]
+        d["html"] = h
     for path, d in page.items():
         if d.pop("_h") != d.get("html", ""):
             json.dump(d, open(path, "w"), ensure_ascii=False)
