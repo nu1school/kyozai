@@ -279,3 +279,5 @@ h1.mt{font-size:24px;margin-top:6px}
 /* 横長の図（せまい画面） */
 .wscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.wscroll img{width:580px!important;max-width:none!important}
 .wpan{display:grid;grid-template-columns:1fr 1fr;gap:10px 6px;background:#fff;padding:6px 2px}.wpan>div{position:relative;overflow:hidden}
+/* 文の中の分数が上下の行とくっつかないようにする */
+:not(.katex-display)>.katex>.katex-html>.base:has(.mfrac){margin-top:.17em;margin-bottom:.17em}
