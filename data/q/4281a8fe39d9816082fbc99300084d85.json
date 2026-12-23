@@ -1,1 +1,1 @@
-{"items": [{"id": "0b8fd898-A398", "adv": false, "q": "<p>3点$\\alpha =1-2i$，$\\beta =-2+3i$，$\\gamma =4+2i$ を頂点とする三角形の重心を表す複素数を求めよ。</p>", "a": "<p>$z＝\\frac{\\alpha + \\beta + \\gamma}{3}＝\\frac{(1－2i) + (－2 + 3i) + (4 + 2i)}{3}＝1 + i$</p>"}]}
+{"items": [{"id": "0b8fd898-A398", "adv": false, "q": "<p>3点$\\alpha =1-2i$，$\\beta =-2+3i$，$\\gamma =4+2i$ を頂点とする三角形の重心を表す複素数を求めよ。</p>", "a": "<p>$z=\\frac{\\alpha + \\beta + \\gamma}{3}=\\frac{(1-2i) + (-2 + 3i) + (4 + 2i)}{3}=1 + i$</p>"}]}
