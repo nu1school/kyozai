@@ -269,3 +269,7 @@ li[data-v="x"] button[data-r="x"]{background:var(--batsu);color:#fff;border-colo
 .tosum{font-family:var(--sans);font-size:13px;color:#2b5c94;white-space:normal}
 h1.mt{font-size:24px;margin-top:6px}
 .mtb{display:flex;align-items:center;gap:16px;font-family:var(--sans)}
+
+/* 折り返した式 */
+.fitw{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0}
+.fitw>.katex{display:block}

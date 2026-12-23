@@ -231,14 +231,68 @@ function tidyMath(el){
 }
 window.KyozaiTidy=tidyMath;
 // 折り返せない長い式は，その式だけ横に動かせるようにする
-function wideMath(el){
+let fontsP=null;
+function mathFonts(){   // 数式の字が届く前に幅を測ると狂うので，届いてから測る
+  if(!fontsP)fontsP=Promise.race([document.fonts?Promise.all(['16px KaTeX_Main','bold 16px KaTeX_Main','italic 16px KaTeX_Math','16px KaTeX_AMS','16px KaTeX_Size1','16px KaTeX_Size2','16px KaTeX_Size3','16px KaTeX_Size4'].map(x=>document.fonts.load(x).catch(()=>{}))):0,new Promise(r=>setTimeout(r,3000))]);
+  return fontsP}
+function wideMath(el){mathFonts().then(()=>{if(el.isConnected)wideMath0(el)})}
+function wideMath0(el){
   const hit=[];
   el.querySelectorAll('.katex').forEach(k=>{
-    if(k.closest('.katex-display')||k.classList.contains('wide'))return;
+    if(k.closest('.katex-display,.fitw')||k.classList.contains('wide'))return;
     const box=k.closest('p,li,td,h1,h2,h3,figcaption,div');if(!box||!box.clientWidth)return;
     const w=box.clientWidth,R=box.getBoundingClientRect().right+2;for(const b of k.querySelectorAll('.katex-html>.base'))if(b.offsetWidth>w||b.getBoundingClientRect().right>R){hit.push(k);break}
   });
-  hit.forEach(k=>k.classList.add('wide'));
+  hit.forEach(k=>{k.classList.add('wide');fitMath(k,false)});
+  el.querySelectorAll('.katex-display>.katex').forEach(k=>fitMath(k,true));
+}
+// 画面の幅に入りきらない式を，＝ や不等号の所で改行して途中の変形がすべて見えるようにする。それでも入らなければ字を少し小さくする
+const RELS=['=','<','>','\\leqq','\\geqq','\\leq','\\geq','\\iff','\\fallingdotseq','\\Longrightarrow','\\Rightarrow'];
+function texToks(s){
+  const out=[];let d=0,i=0,cur='';const push=(t,k)=>{if(k){if(cur.trim())out.push([cur,'']);cur='';out.push([t,k])}else cur+=t};
+  while(i<s.length){
+    if(s[i]==='\\'){
+      let m=s.slice(i).match(/^\\([a-zA-Z]+|[\s\S])/)[0];
+      if(m==='\\begin'||m==='\\end'){const g=s.slice(i).match(/^\\(?:begin|end)\s*\{[^}]*\}/)[0];d+=m==='\\begin'?1:-1;push(g);i+=g.length;continue}
+      if(m==='\\left'||m==='\\right'){d+=m==='\\left'?1:-1;const top=d===1&&m==='\\left'&&/\)\s*$|\\right\s*\)\s*$/.test(cur);const g=s.slice(i).match(/^\\(?:left|right)\s*(?:\\[a-zA-Z]+|\\[\s\S]|[\s\S])/)[0];if(top)push('','mul');push(g);i+=g.length;continue}
+      if(d===0){if(m==='\\\\'){const g=s.slice(i).match(/^\\\\(?:\s*\[[^\]]*\])?/)[0];push(g,'br');i+=g.length;continue}
+        if(m==='\\qquad'||m==='\\quad'){push(m,'sp');i+=m.length;continue}if(RELS.includes(m)){push(m,'rel');i+=m.length;continue}
+        if(m==='\\pm'||m==='\\cdot'||m==='\\times'){push(m,m==='\\pm'?'op':'mul');i+=m.length;continue}}
+      push(m);i+=m.length;continue}
+    const c=s[i];
+    if(d===0&&c==='('&&/\)$/.test(cur))push('','mul');if(c==='{'||c==='['||c==='(')d++;if(c==='}'||c===']'||c===')')d--;
+    if(d===0&&RELS.includes(c))push(c,'rel');else if(d===0&&c==='&')push('','amp');else if(d===0&&(c==='+'||c==='-'))push(c,'op');else if(d===0&&c===','){push(c);push('','mul')}else push(c);i++}
+  if(cur.trim())out.push([cur,'']);return out}
+function fitMath(k,disp){
+  if(!window.katex||k.closest('.fitw'))return;
+  const an=k.querySelector('annotation');if(!an)return;let tex=an.textContent.trim();
+  const host=disp?k.closest('.katex-display').parentElement:k.parentElement,box=disp?k.closest('.katex-display'):k,w=box.clientWidth;if(!w)return;
+  if(box.scrollWidth<=w+1)return;
+  const inner=tex.match(/^\\begin\{(aligned|gathered)\}([\s\S]*)\\end\{\1\}$/);if(inner)tex=inner[2];
+  const T=texToks(tex);if(/\\tag|\\label/.test(tex))return;
+  // 行に分ける：もとの改行と \quad の空きで分け，それぞれを関係記号で分ける
+  const rows=[[]];for(const t of T){if(t[1]==='br'||t[1]==='sp'){if(rows[rows.length-1].length)rows.push([]);else if(t[1]==='br')continue}else if(t[1]!=='amp')rows[rows.length-1].push(t)}
+  const R=rows.filter(r=>r.length),str=a=>a.map(t=>t[0]).join('');
+  const probe=document.createElement('div');probe.style.cssText='position:absolute;visibility:hidden;left:0;top:0;white-space:nowrap;width:max-content';host.appendChild(probe);
+  const mk=(L,al)=>'\\begin{aligned}'+L.map(x=>al?x:'&'+x).join('\\\\[2pt]')+'\\end{aligned}';
+  const wd=t=>{try{window.katex.render('\\displaystyle '+t,probe,{throwOnError:true});return probe.querySelector('.katex-html').getBoundingClientRect().width}catch(e){if(window.FITLOG)window.FITLOG.push(t+' :: '+e.message);return 1e9}};
+  const segs=r=>{const s=[[]];r.forEach((t,i)=>{if(t[1]==='rel'&&(i||0)&&s[s.length-1].length)s.push([]);s[s.length-1].push(t)});return s};
+  // 1行がまだ長いときは，＋－ の所で折る
+  const fold=(r,ind)=>{const W=w/.86,line=str(r);if(wd(ind+line)<=W)return [ind+line];const ops=r.map((t,i)=>(t[1]==='op'||t[1]==='mul')&&i>1&&r[i-1][1]!=='rel'&&(str(r.slice(0,i)).replace(/\\left\||\\right\|/g,'').split('|').length%2===1)?i:0).filter(Boolean);
+    let best=0;for(const i of ops)if(wd(ind+str(r.slice(0,i)))<=W)best=i;
+    return best?[ind+str(r.slice(0,best))].concat(fold(r.slice(best),'\\qquad{}')):[ind+line]};
+  const A=[],B=[];
+  for(const r of R){const s=segs(r);
+    if(s.length<2||r[0][1]==='rel'){s.forEach(x=>{const y=fold(x,r[0][1]==='rel'?'\\quad{}':'');y.forEach((z,i)=>{A.push('&'+z.replace(/^\\quad(?=\{\}=)/,''));B.push(z)})});continue}
+    s.forEach((x,i)=>{if(i===0)A.push(str(x)+'&');else if(i===1)A[A.length-1]+='{}'+str(x);else A.push('&{}'+str(x))});
+    const j=wd(str(s[0])+str(s[1]))<=w?str(s[0])+str(s[1]):null;
+    const sh=str(s[0]).replace(/\\[a-zA-Z]+/g,'x').length<9;if(j){B.push(j);s.slice(2).forEach(x=>B.push(...fold(x,'\\quad{}')))}else if(sh){B.push(...fold(s[0].concat(s[1]),''));s.slice(2).forEach(x=>B.push(...fold(x,'\\quad{}')))}else{B.push(...fold(s[0],''));s.slice(1).forEach(x=>B.push(...fold(x,'\\quad{}')))}}
+  const c1=mk(A,true),c2=mk(B,false);let t=wd(c1)<=w?c1:c2,need=wd(t);
+  if(need>=1e9)t=null;probe.remove();if(!t)return;
+  const d=document.createElement('span');d.className='fitw';d.style.display='block';
+  try{window.katex.render(t,d,{throwOnError:true})}catch(e){return}
+  if(need>w)d.style.fontSize=Math.max(.74,w/need*.995)+'em';
+  (disp?box:k).replaceWith(d);
 }
 async function viewSection(id,focus){
   map.on=false;
