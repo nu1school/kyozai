@@ -562,6 +562,35 @@ def polish(h):
         h = "<p>次の方程式を解け。$\\theta$ は一般角で答えよ。</p>\n" + h
     return h.replace("**", "")
 
+UNIT = r"\\(?:text|mathrm)\{\s*[A-ZＡ-Ｚ]+\s*\}|[A-ZＡ-Ｚ]"
+Z2H = {i: i - 0xFEE0 for r in ((0xFF10, 0xFF1A), (0xFF21, 0xFF3B), (0xFF41, 0xFF5B)) for i in range(*r)}
+
+def wide_math(m):
+    """式の中の全角の文字を半角にし，点の名前は立体でひと続きに，isin は i sin にする"""
+    t = re.sub(r"(?<![\\A-Za-z])i(sin|cos)(?![a-z])", r"i\\\1 ", m.group(0))
+    def pt(k):
+        s = k.group(0)
+        if s.startswith("\\") and not re.match(UNIT, s) or not re.search(r"[Ａ-Ｚ]|\\text", s):
+            return s
+        s = re.sub(r"\\(?:text|mathrm)\{([^{}]*)\}", r"\1", s).translate(Z2H).replace(" ", "")
+        return s if s in ("V", "S", "T", "L", "N") else r"\mathrm{%s}" % s
+    t = re.sub(r"\\text\{([\d：:])\}", r"\1", t.replace("Ⅽ", "C").replace(r"\bigtriangleup", r"\triangle")).replace("：", ":")
+    t = re.sub(r"\\(?!text\{|mathrm\{)[A-Za-z]+|(?:%s)+" % UNIT, pt, t)
+    return t.translate(Z2H).replace("（", "(").replace("）", ")") if r"\text" not in t else t.translate(Z2H)
+
+def wide(h):
+    """類題の全角と半角の混ざりをそろえる（式の外は，角度の記号の後ろの余分な空白も取る）"""
+    out, i = "", 0
+    def prose(s):
+        P = re.split(r"(<[^>]*>)", s)
+        for j in range(0, len(P), 2):
+            P[j] = re.sub(r"°[ \u00a0]+(?=[)）＝＋－÷×，、。])", "°", P[j].replace("Ⅽ", "C").translate(Z2H))
+        return "".join(P)
+    for m in MATH_SEG.finditer(h):
+        out += prose(h[i:m.start()]) + wide_math(m)
+        i = m.end()
+    return out + prose(h[i:])
+
 LAB = re.compile(r"(^|[>　\s$）)．。，])[(（](\d)[)）](?=[　 \u00a0$<a-zA-Z（(|ァ-ヶ一-龥])")
 
 def fix_labels(q, a):
@@ -767,6 +796,7 @@ def export_problems(props, by_key, pages):
         if f.endswith(".json") and f[:-5] not in per:
             os.remove(os.path.join(qdir, f))
     for k, v in per.items():
+        v = [dict(it, q=wide(it["q"]), a=wide(it["a"])) for it in v]
         json.dump({"items": v}, open(os.path.join(qdir, k + ".json"), "w"), ensure_ascii=False)
     for p in props:
         p["nq"] = len(per.get(p["id"], []))
