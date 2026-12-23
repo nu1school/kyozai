@@ -26,10 +26,12 @@ SKIP_PARA = re.compile(r"参考にした教科書|^↑")
 SKIP_TOGGLE = re.compile(r"この節の問題|章末問題と使う命題|教科書の問題|^\s*TeX\s*$")
 # 問題集から引いた問題に合言葉をかけるか。False なら問題集名だけ消して誰でも読める形で出す
 LOCK = False
-VERSION = "6" if not LOCK else ("5p" if os.environ.get("CLASS_PASSWORD") else 5)
+VERSION = "7" if not LOCK else ("5p" if os.environ.get("CLASS_PASSWORD") else 5)
 REFV = "r2"   # 参考書のページだけを読み直すときに変える
 # 市販の問題集から引いた問題：誰でも見られる版からは外し、合言葉つきの版にだけ入れる
 COPIED = re.compile(r"Focus\s*Gold|フォーカスゴールド|ＦＧ")
+# 出典のかっこ。「（Focus Gold … Step Up16（3））」のように，中にもう1つかっこがあるものも丸ごと取る
+CITE = re.compile(r"[ 　]*（(?:[^（）<]|（[^（）<]*）)*?(?:Focus\s*Gold|フォーカスゴールド|ＦＧ)(?:[^（）<]|（[^（）<]*）)*）")
 FG_OPEN, FG_CLOSE = "<!--FG-->", "<!--/FG-->"
 PASSWORD = os.environ.get("CLASS_PASSWORD", "")
 
@@ -41,7 +43,7 @@ def split_fg(html_):
     """(誰でも見られる版, 合言葉つきの版) を返す"""
     pub = re.sub(re.escape(FG_OPEN) + r".*?" + re.escape(FG_CLOSE), "", html_, flags=re.S)
     full = html_.replace(FG_OPEN, "").replace(FG_CLOSE, "")
-    full = re.sub(r"（[^（）]*?(Focus\s*Gold|フォーカスゴールド|ＦＧ)[^（）]*）", "", full)
+    full = CITE.sub("", full)
     full = re.sub(r"(Focus\s*Gold|フォーカスゴールド|ＦＧ)(\s*数学[^\s　<，、）)]*)?", "", full)
     if not LOCK:
         pub = full
@@ -277,7 +279,12 @@ def block_html(b, ctx, depth):
             return ""
         s = tidy(rich(d["rich_text"], ctx))
         if COPIED.search(txt):
-            return ""   # 「類題：Focus Gold…」のような引用元の案内は出さない
+            # 「類題：Focus Gold…」のような引用元の案内は出さない。問題文の終わりに出典が付いているだけなら，出典だけを消す
+            rest = CITE.sub("", txt).strip()
+            if not rest or COPIED.search(rest) or re.match(r"[（(]?(?:類題|出典|参考|引用|関連|練習|もと)", rest):
+                return ""
+            print("  出典だけを消した段落:", rest[:60].replace("\n", " "), flush=True)
+            s = CITE.sub("", s)
         return ("<p>%s</p>" % s if s.strip() else "") + sub(b, ctx, depth)
     if t in ("heading_1", "heading_2", "heading_3"):
         txt = plain(d["rich_text"])
@@ -547,7 +554,62 @@ def polish(h):
     h = re.sub(r"'\$\$(?=\()", "'", h)
     h = re.sub(r"[　 \u00a0]{3,}(?=[(（]\d+[)）])", "<br>", h)   # 空白を並べて横に置いた小問は改行する
     h = re.sub(r"[　 \u00a0]{3,}", "　", h)
+    # 数学Aの問題の解答に，まだ習っていないベクトルの記号が使われているもの
+    h = re.sub(r"<p>一般に，2頂点 M，N について，</p>\s*<p>\$\$[^<]*?MN[^<]*?\$\$</p>\s*<p>（\$a\$，\$b\$，\$c\$ は0以上の整数）</p>\s*<p>であるとき，",
+               "<p>一般に，頂点 M から，$x$ 軸，$y$ 軸，$z$ 軸の正の向きにそれぞれ $a$，$b$，$c$（0以上の整数）だけ進んだ頂点を N とすると，", h)
     return h.replace("**", "")
+
+LAB = re.compile(r"(^|[>　\s$）)．。，])[(（](\d)[)）](?=[　 \u00a0$<a-zA-Z（(|ァ-ヶ一-龥])")
+
+def fix_labels(q, a):
+    """小問の番号の乱れを直す：数式の中に入った番号を外に出し，同じ番号が2回出るものは，解答の番号に合わせて振り直す"""
+    def nums(h):
+        return [int(m.group(2)) for m in LAB.finditer(h)]
+    top = nums(q)
+    if not top or len(top) == 1 and top[0] == 1 and "(2)" not in q and "（2）" not in q:
+        return q
+    q = re.sub(r"\$\((\d)\)\s+(?=[^$])", lambda m: "　(%s)　$" % m.group(1), q)
+    q = re.sub(r"\$_\{\}\((\d)\)\$", lambda m: "　(%s)" % m.group(1), q)
+    have = set(nums(q))
+    for n in range(2, 10):      # $x^2(2)$　$y^2$ のように，式の終わりに次の番号が付いたもの
+        if n not in have and n - 1 in have:
+            q2 = re.sub(r"\s*\(%d\)\s*\$(?=[　 ])" % n, "$　(%d)" % n, q, count=1)
+            if q2 != q:
+                q = q2
+                have.add(n)
+    q = re.sub(r"<p>　+(?=\(\d\))", "<p>", q).replace("$$　(", "　(")
+    L, A = nums(q), sorted(set(nums(a)))
+    if len(L) > 1 and L != list(range(1, len(L) + 1)) and A == list(range(1, len(L) + 1)):
+        it = iter(range(1, len(L) + 1))
+        q = LAB.sub(lambda m: "%s(%d)" % (m.group(1), next(it)), q)
+    return q
+
+UNIV = r"[ 　]*（\s*(?:第\d+章\s*)?(?:Level ?up問題|Step ?Up|実戦|章末問題|思考力問題)\s*\d[^（）<]*(?:（([^（）<]*)）)?([^（）<]*)）"
+MEMO = r"数値|刻みで|scipy|python|mpmath|sympy|乱数|全部調べ|すべて数え|全部書き出|二分法|直接足す|直接計算すると|外積|標準正規分布で|分数のまま"
+
+def tidy_page(h):
+    """制作用のメモ（問題集の中の番号・（自作）・計算機での検算）を本文から消す"""
+    h = h.replace("（自作）", "")
+    h = re.sub(UNIV, lambda m: "（%s%s）" % (re.sub(r"^\d+\s*", "", m.group(1)), "・改" if "もと" in m.group(2) else "") if m.group(1) and "大" in m.group(1) else "", h)
+    h = re.sub(r"<p>[（(]?検算(?:(?!</p>).)*?(?:%s)(?:(?!</p>).)*</p>\n?" % MEMO, "", h, flags=re.S)
+    h = re.sub(r"<p>同じ問題の\(2\)(?:(?!</p>).)*</p>\n?", "", h)
+    h = re.sub(r"<p>\$n=10,(?:(?!</p>).)*に近づく。</p>\n?", "", h)
+    h = re.sub(r"[^。<>]*(?:python|sympy|scipy|mpmath)[^。<>]*(?:。|(?=</p>))", "", h, flags=re.I)
+    return re.sub(r"<p>\s*(?:（検算）)?\s*</p>\n?", "", h)
+
+def tidy_pages():
+    n = 0
+    for d in (os.path.join(OUT, "p"), os.path.join(OUT, "book", "s")):
+        for f in os.listdir(d):
+            o = json.load(open(os.path.join(d, f)))
+            if not o.get("html"):
+                continue
+            h = tidy_page(o["html"])
+            if h != o["html"]:
+                o["html"] = h
+                json.dump(o, open(os.path.join(d, f), "w"), ensure_ascii=False)
+                n += 1
+    print("制作用のメモを消したページ: %d件" % n)
 
 LEVEL = {"数学Ⅰ": 1, "数学A": 1, "数学Ⅱ": 2, "数学B": 3, "数学C": 4, "数学Ⅲ": 5}
 
@@ -693,7 +755,7 @@ def export_problems(props, by_key, pages):
                 if not p:
                     miss.append("%s %s" % (it["n"], "".join(key)))
                     continue
-                per.setdefault(p["id"], []).append({"id": pid[-8:] + "-" + it["n"], "adv": p["k"] != "入試定石" and it["n"] in rmadv.get(pid[-8:], []), "q": polish(it["q"]), "a": polish(it["a"])})
+                per.setdefault(p["id"], []).append({"id": pid[-8:] + "-" + it["n"], "adv": p["k"] != "入試定石" and it["n"] in rmadv.get(pid[-8:], []), "q": fix_labels(polish(it["q"]), polish(it["a"])), "a": polish(it["a"])})
     level_fix(per, props)
     for f in os.listdir(os.path.join(qdir, "src")):
         if f not in keep_src:
@@ -1067,6 +1129,7 @@ def main():
         p.pop("order", None)
         p.pop("_ch", None)
         p.pop("edited", None)
+    tidy_pages()
     joseki_polish(props)
     group_props(props)
     book_figs(props)
