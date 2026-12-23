@@ -234,8 +234,8 @@ window.KyozaiTidy=tidyMath;
 let fontsP=null;
 function mathFonts(){   // 数式の字が届く前に幅を測ると狂うので，届いてから測る
   if(!fontsP)fontsP=Promise.race([document.fonts?Promise.all(['16px KaTeX_Main','bold 16px KaTeX_Main','italic 16px KaTeX_Math','16px KaTeX_AMS','16px KaTeX_Size1','16px KaTeX_Size2','16px KaTeX_Size3','16px KaTeX_Size4'].map(x=>document.fonts.load(x).catch(()=>{}))):0,new Promise(r=>setTimeout(r,3000))]);
-  return fontsP}
-function wideMath(el){mathFonts().then(()=>{if(el.isConnected)wideMath0(el)})}
+  return fontsP==='ok'?Promise.resolve():fontsP}
+function wideMath(el){if(fontsP==='ok')return wideMath0(el);mathFonts().then(()=>{fontsP='ok';if(el.isConnected)wideMath0(el)})}
 function wideMath0(el){
   const hit=[];
   el.querySelectorAll('.katex').forEach(k=>{
