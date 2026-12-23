@@ -185,7 +185,8 @@ function index(){
   for(const k in IX){const s=new Set();IX[k].fix=IX[k].fix.filter(m=>!s.has(m.q)&&s.add(m.q));}
   return IX;
 }
-const has=k=>!!index()[k];
+// 命題の束は「数学Ⅰ1.2.12,数学Ⅰ1.2.10」のように番号を並べて渡す（先頭が親）
+const has=k=>k.split(',').some(x=>index()[x]);
 const any=()=>rng(Math.floor(Math.random()*2e9)+1);
 function make(d,n){
   const r=any(),out=[],seen=new Set();
@@ -196,8 +197,9 @@ const drillItems=(k,i,n)=>{const d=D[k].drill[i];return make({n:d[0],f:d[2]},n)}
 // 短い問題。k は記録のための名前（数字が変わる問題は，種類と何問目かで記録する）
 const hash=t=>{let x=7;for(const c of t)x=(x*31+c.charCodeAt(0))%2147483647;return x.toString(36)};
 function items(key){
-  const t=index()[key];if(!t)return [];const q=t.dr.filter(d=>!d.w).length,per=q<2?10:q<4?8:5;
-  return [...t.fix.map(x=>({...x,k:'f'+hash(x.q)})),...t.dr.flatMap((d,j)=>make(d,d.w?3:per).map((x,c)=>({...x,k:'d'+j+'_'+c})))];
+  const ts=key.split(',').map((k,i)=>[index()[k],i?k.replace(/^数学./,'')+':':'']).filter(x=>x[0]);if(!ts.length)return [];
+  const q=ts.reduce((a,[t])=>a+t.dr.filter(d=>!d.w).length,0),per=q<2?10:q<4?8:q<7?5:3,s=new Set();
+  return [...ts.flatMap(([t])=>t.fix).filter(x=>!s.has(x.q)&&s.add(x.q)).map(x=>({...x,k:'f'+hash(x.q)})),...ts.flatMap(([t,h])=>t.dr.flatMap((d,j)=>make(d,d.w?(q<7?3:2):per).map((x,c)=>({...x,k:h+'d'+j+'_'+c}))))];
 }
 
 // ---- 結果 ----

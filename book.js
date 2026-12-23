@@ -83,18 +83,32 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
 function load(){
   if(!ready)ready=Promise.all([initKey().then(()=>getJSON('data/book/toc.json')),getJSON('data/props.json'),getJSON('data/book/ref.json').catch(()=>[])]).then(([t,p,r])=>{
     ref=r.map(s=>({id:s.id,title:'入試定石 '+s.title,ref:true,chapters:[{id:s.id,title:'入試定石の参考書 '+s.title,sections:s.chapters}]}));
-    toc=t;props=p;byId={};p.forEach(x=>{byId[x.id]=x;x.kids=[]});
-    p.forEach(x=>x.par.forEach(q=>{if(byId[q])byId[q].kids.push(x.id)}));
+    toc=t;byId={};p.forEach(x=>{byId[x.id]=x;x.kids=[]});
+    // 命題の束：子（g）は教科書の中だけに出し，地図・○△×・確認テストは親にまとめる
+    props=p.filter(x=>!x.g);
+    props.forEach(x=>{
+      const ms=mems(x.id).map(i=>byId[i]);
+      if(x.mem){x.ex=ms.reduce((a,m)=>a+(+m.ex||0),0);if(!marks[x.id]){const v=ms.map(m=>marks[m.id]).filter(Boolean),w=v.includes('x')?'x':v.includes('t')?'t':v.length&&v.length===ms.length-1?'o':'';if(w)marks[x.id]=w}}
+      x.par=[...new Set(ms.flatMap(m=>m.par).filter(q=>byId[q]).map(top))].filter(q=>q!==x.id&&!(x.k!=='入試定石'&&byId[q].subj===x.subj&&byId[q].k!=='入試定石'&&byNum(byId[q],x)>0));
+      x.nq0=x.nq||0;
+    });
+    p.filter(x=>x.g).forEach(x=>{x.nq0=x.nq||0});
+    props.forEach(x=>{x.nq=mems(x.id).reduce((a,i)=>a+byId[i].nq0,0)});
+    props.forEach(x=>x.par.forEach(q=>byId[q].kids.push(x.id)));
     order=[];secs={};
     [...t,...ref].forEach(s=>s.chapters.forEach(c=>c.sections.forEach(sec=>{secs[sec.id]={...sec,subj:s,chap:c};order.push(sec.id)})));
   }).catch(e=>{ready=null;throw e});
   return ready;
 }
 
+// 束の親と，束に入っている命題（教科書の順）
+const top=id=>byId[id]&&byId[id].g||id;
+const mems=id=>byId[id]&&byId[id].mem||[id];
+
 // ---- 表示名 ----
 function label(p){
   if(p.k==='入試定石'){const m=p.name.match(/^(入試定石[^\s（]+)(（[^）]*）)?\s*(.*)$/);return m?{b:m[1]+(m[2]||''),t:p.short||m[3]}:{b:'入試定石',t:p.name}}
-  return {b:p.k+p.n,t:p.name.replace(/^(定義|定理|系|定石)\s*[\d.]+[a-z]?\s*/,'')};
+  return {b:p.k+p.n,t:p.short||p.name.replace(/^(定義|定理|系|定石)\s*[\d.]+[a-z]?\s*/,'')};
 }
 const short=s=>s.replace('数学','');
 const chNum=t=>{const m=t.match(/第(\d+)章/);return m?+m[1]:(/序章/.test(t)?0:null)};
@@ -118,19 +132,21 @@ function shell(tab,html){
 function msg(t){shell('',`<p class="bk-msg">${t}</p>`)}
 
 // ---- 確認テスト ----
-const ktP=p=>({id:p.id,key:p.subj+p.n,na:p.nqa||0,j:p.k==='入試定石',...label(p)});
-const ktHas=p=>!!window.KTest&&(p.k==='入試定石'?!!(p.ex||p.nq||p.ref):KTest.has(p.subj+p.n));
+const ktKey=p=>[p.id,...mems(p.id).filter(i=>i!==p.id)].map(i=>byId[i].subj+byId[i].n).join();
+const ktP=p=>({id:p.id,key:ktKey(p),na:p.nqa||0,j:p.k==='入試定石',...label(p)});
+const ktHas=p=>!!window.KTest&&(p.k==='入試定石'?!!(p.ex||p.nq||p.ref):KTest.has(ktKey(p)));
 // テストの一覧を置くページ（教科書の節，入試定石は参考書の章）
 const ktAt=p=>p.at||(p.ref?p.ref[0]:null);
 // 節にある命題（教科書に出てくる順）
-const ktSec=id=>(secs[id]&&secs[id].subj&&secs[id].subj.ref?props.filter(p=>p.k==='入試定石'&&p.ref&&p.ref[0]===id):(secs[id]&&secs[id].props)||[]).map(x=>byId[x.id||x]).filter(p=>p&&ktHas(p));
-const ktDone=p=>ktHas(p)?KTest.done({id:p.id,key:p.subj+p.n}):null;
+const ktSec=id=>(secs[id]&&secs[id].subj&&secs[id].subj.ref?props.filter(p=>p.k==='入試定石'&&p.ref&&p.ref[0]===id):(secs[id]&&secs[id].props)||[]).map(x=>byId[x.id||x]).filter(p=>p&&!p.g&&ktHas(p));
+const ktDone=p=>ktHas(p)?KTest.done({id:p.id}):null;
 const ktLink=id=>{const ps=ktSec(id);if(!ps.length)return '';const o=ps.filter(p=>marks[p.id]==='o').length;return `<a class="kt-i" href="#/c/${id}">確認テスト${o?` ○${o}/${ps.length}`:''}</a>`};
 // 命題の例題と類題を，1問ずつの形にする（解答のないものは出さない）
 async function ktLoad(id){
-  const p=byId[id],out=[];let h='';try{h=await body(pcache[id]||(pcache[id]=await getJSON('data/p/'+id+'.json')))}catch(e){}
+  const p=byId[id],out=[];
+  for(const id of mems(p.id)){let h='';try{h=await body(pcache[id]||(pcache[id]=await getJSON('data/p/'+id+'.json')))}catch(e){}
   const t=document.createElement('div');t.innerHTML=h;
-  [...t.querySelectorAll('.ex')].forEach((x,i)=>{const d=x.querySelector('details');if(!d)return;d.remove();const s=d.querySelector('summary');if(s)s.remove();const b=x.querySelector('b');if(b&&/^例題\d*$/.test(b.textContent.trim())){const n=b.nextSibling;b.remove();if(n&&n.nodeType===3)n.data=n.data.replace(/^[\s　]+/,'')}out.push({key:(i?'e'+i+':':'e:')+id,name:'例題'+(i?i+1:''),q:x.innerHTML,a:d.innerHTML,html:true})});
+  [...t.querySelectorAll('.ex')].forEach((x,i)=>{const d=x.querySelector('details');if(!d)return;d.remove();const s=d.querySelector('summary');if(s)s.remove();const b=x.querySelector('b');if(b&&/^例題\d*$/.test(b.textContent.trim())){const n=b.nextSibling;b.remove();if(n&&n.nodeType===3)n.data=n.data.replace(/^[\s　]+/,'')}out.push({key:(i?'e'+i+':':'e:')+id,name:'例題'+(i?i+1:''),q:x.innerHTML,a:d.innerHTML,html:true})})}
   // 入試定石は，参考書の例題と類題を先に出す
   if(p.k==='入試定石'&&p.ref){try{
     const r=document.createElement('div');r.innerHTML=await body(await getJSON('data/book/s/'+p.ref[0]+'.json'));
@@ -156,7 +172,7 @@ async function ktLoad(id){
   return out;
 }
 function viewTest(id,adv){
-  map.on=false;cur='';
+  map.on=false;cur='';id=top(id);
   const p=byId[id],i=secs[p?ktAt(p):id],ctx={load:ktLoad,typeset,tidy:wideMath,get:x=>marks[x],mark(x,v){if(marks[x]!==v){marks[x]=v;saveMarks()}}};
   const page=(crumb,h)=>shell('t',`<div class="bk-one"><article class="sheet"><div class="crumb">${crumb}</div><h1>${h}</h1><div id="kt"></div></article></div>`);
   if(p){
@@ -180,7 +196,7 @@ function viewIndex(){
   map.on=false;
   shell('t',`<div class="bk-index"><div class="bk-subj">${toc.map(s=>`<section class="bk-sbox"><div><h2>${esc(s.title)}</h2>${
     s.chapters.map(c=>`<details><summary>${esc(c.title)}</summary><ol>${
-      c.sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title)}<span class="cnt">${(x.props||[]).length?(x.props.length+'命題'):''}</span></a>${ktLink(x.id)}</li>`).join('')
+      c.sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title)}<span class="cnt">${(n=>n?n+'命題':'')((x.props||[]).filter(q=>byId[q]&&!byId[q].g).length)}</span></a>${ktLink(x.id)}</li>`).join('')
     }</ol></details>`).join('')}</div></section>`).join('')}</div>
     ${ref.length?`<h2 class="bk-h">入試定石の参考書</h2><p class="bk-lead">教科書の章を学び終えたあとに読むものです。章の番号は教科書とそろえてあります。</p><div class="bk-subj">${ref.map(s=>`<section class="bk-sbox"><div><h2>${esc(s.title.replace('入試定石 ',''))}</h2><ol>${s.chapters[0].sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title.replace(/^数学\S+\s+/,''))}</a></li>`).join('')}</ol></div></section>`).join('')}</div>`:''}</div>`);
   window.scrollTo(0,0);
@@ -249,7 +265,7 @@ async function viewSection(id,focus){
       h.classList.add('jh');
       h.insertAdjacentHTML('beforeend',`<span class="jh-r">${ktHas(p)?`<a class="tomap" href="#/c/${p.id}">確認テスト</a>`:''}<a class="tomap" href="#/q/${p.id}">命題</a><a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}</span>`);
     };
-    Object.entries(d.refs||{}).forEach(([pid,anchor])=>markHead(document.getElementById(anchor),byId[pid]));
+    Object.entries(d.refs||{}).forEach(([pid,anchor])=>markHead(document.getElementById(anchor),byId[top(pid)]));
     // 章の初めの表（番号と命題DBの対応）から，残りの見出しにも付ける
     const tb=sheet.querySelector('table');
     if(tb&&info.subj.ref){
@@ -259,7 +275,7 @@ async function viewSection(id,focus){
         const c=[...r.cells].map(x=>x.textContent.trim());if(c.length<2)return;
         const num=c[0],db=c[c.length-1];
         const m=db.match(/^(定義|定理|系|定石)\s*([\d.]+[a-z]?)/);
-        const p=m?props.find(x=>x.subj===subj&&x.k!=='入試定石'&&x.n===m[2]):props.find(x=>x.subj===subj&&x.k==='入試定石'&&x.n===db);
+        const p=m?(x=>x&&byId[top(x.id)])(Object.values(byId).find(x=>x.subj===subj&&x.k!=='入試定石'&&x.n===m[2])):props.find(x=>x.subj===subj&&x.k==='入試定石'&&x.n===db);
         const h=heads.find(x=>x.textContent.replace(/\s+/g,' ').startsWith(num+' ')||x.textContent.startsWith(num+'　'));
         markHead(h,p);
       });
@@ -274,7 +290,8 @@ async function viewSection(id,focus){
 }
 // 類題（問題データベースで公開にしたもの）
 const qcache={};
-async function getQ(id){if(!byId[id]||!byId[id].nq)return [];if(!qcache[id]){try{qcache[id]=(await getJSON('data/q/'+id+'.json')).items||[]}catch(e){qcache[id]=[]}}return qcache[id]}
+async function getQ(id){const m=mems(id);if(m.length>1&&!byId[id].g)return (await Promise.all(m.map(getQ1))).flat();return getQ1(id)}
+async function getQ1(id){if(!byId[id]||!byId[id].nq0)return [];if(!qcache[id]){try{qcache[id]=(await getJSON('data/q/'+id+'.json')).items||[]}catch(e){qcache[id]=[]}}return qcache[id]}
 function qCount(items){
   const c={o:0,t:0,x:0};items.forEach(it=>{const m=marks['q:'+it.id];if(m)c[m]++});
   return `○${c.o}　△${c.t}　×${c.x}`;
@@ -306,11 +323,15 @@ function decorate(el,onPropPage){
     const p=byId[box.dataset.p];if(!p)return;
     box.id='p-'+p.id;box.dataset.k=p.k;
     const ph=box.querySelector('.ph');
+    // 束の子：番号と文は残し，まとめ先への案内だけを付ける
+    if(p.g){box.classList.add('sub');const l=label(byId[p.g]);if(ph&&!onPropPage)ph.insertAdjacentHTML('beforeend',`<a class="tosum" href="#/q/${p.g}">まとめ：${esc(l.t)}</a>`);return}
     if(ph)ph.insertAdjacentHTML('beforeend',`${!onPropPage&&p.ex?`<a class="tomap" href="#/q/${p.id}">例題</a>`:''}${!onPropPage&&p.nq?`<a class="tomap" href="#/q/${p.id}/r">類題${p.nq}</a>`:''}${ktHas(p)?`<a class="tomap" href="#/c/${p.id}">確認テスト</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}`);
   });
 }
+// 束の全部の命題の解説を，教科書の順につなぐ
+async function memHTML(p){return (await Promise.all(p.mem.map(async i=>{try{return await body(pcache[i]||(pcache[i]=await getJSON('data/p/'+i+'.json')))}catch(e){return ''}}))).join('')}
 async function viewProp(id,openQ){
-  map.on=false;cur='';
+  const sub0=byId[id]&&byId[id].g?id:'';id=top(id);map.on=false;cur='';
   const p=byId[id];if(!p)return msg('この命題は見つかりませんでした。');
   const l=label(p);
   shell('m',`<div class="bk-one"><article class="sheet"><p class="bk-msg" style="color:var(--ink2)">読み込み中…</p></article></div>`);
@@ -318,7 +339,7 @@ async function viewProp(id,openQ){
   if(cur!==''||!document.querySelector('#book .bk-one'))return;
   const li=q=>byId[q]?`<li><a href="#/q/${q}">${byId[q].subj!==p.subj?esc(short(byId[q].subj))+' ':''}${esc(label(byId[q]).b)} ${esc(label(byId[q]).t)}</a>${marks[q]?' '+SYM[marks[q]]:''}</li>`:'';
   const sheet=document.querySelector('#book .sheet');
-  let html=await body(d);
+  let html=p.mem?`<h1 class="mt">${esc(l.t)}</h1><p class="mtb">${ktHas(p)?`<a href="#/c/${p.id}">確認テスト</a>`:""}${mkBtns(p.id)}</p>`+await memHTML(p):await body(d);
   if(p.k==='入試定石'&&p.ref){
     try{
       const rd=await getJSON('data/book/s/'+p.ref[0]+'.json');const t=document.createElement('div');t.innerHTML=await body(rd);
@@ -343,6 +364,7 @@ async function viewProp(id,openQ){
   if(window.KyozaiFigs)window.KyozaiFigs(sheet,{});
   if(!sheet.querySelector('.prop .mk'))sheet.querySelector('.crumb').insertAdjacentHTML('afterend',`<p>${mkBtns(p.id)}</p>`);
   typeset(sheet);window.scrollTo(0,0);
+  const f=sub0&&!openQ&&document.getElementById('p-'+sub0);if(f)setTimeout(()=>{f.scrollIntoView({block:'start'});f.classList.add('flash')},60);
 }
 function viewChapter(s,c){
   cur=c.id;
@@ -370,6 +392,7 @@ function scopes(){
 function scopeOf(p){const n=p.k==='入試定石'?p.subj+'|f|'+(p.field||'その他'):p.subj+'|c|'+p.ch;return n}
 function ancestors(id,acc=new Set()){(byId[id]?byId[id].par:[]).forEach(q=>{if(byId[q]&&!acc.has(q)){acc.add(q);ancestors(q,acc)}});return acc}
 function viewMap(sel){
+  if(sel)sel=top(sel);
   const all=scopes();
   if(sel&&byId[sel])map.scope=scopeOf(byId[sel]);
   if(!all.some(x=>x.key===map.scope))map.scope=all[0]?all[0].key:'';
@@ -469,9 +492,9 @@ async function showEx(id){
   let d=pcache[id];
   if(!d){try{d=pcache[id]=await getJSON('data/p/'+id+'.json')}catch(e){d=null}}
   if(map.sel!==id||!box.isConnected)return;
-  let html=await body(d);
-  // 入試定石は，参考書の例題・類題を正とする（直す場所を参考書の1か所にするため）
   const p=byId[id];
+  let html=p&&p.mem?await memHTML(p):await body(d);
+  // 入試定石は，参考書の例題・類題を正とする（直す場所を参考書の1か所にするため）
   if(p&&p.k==='入試定石'&&p.ref){
     try{
       const rk='ref:'+p.ref[0];let rd=pcache[rk];if(!rd)rd=pcache[rk]=await getJSON('data/book/s/'+p.ref[0]+'.json');
@@ -487,8 +510,8 @@ async function showEx(id){
   }
   if(map.sel!==id||!box.isConnected)return;
   const tmp=document.createElement('div');tmp.innerHTML=html;
-  const st=tmp.querySelector('.prop'),ex=[...tmp.querySelectorAll('.ex')];
-  if(st){const b=st.querySelector('.ph');if(b)b.remove()}
+  const sts=[...tmp.querySelectorAll('.prop')],ex=[...tmp.querySelectorAll('.ex')],st=p&&p.mem&&sts.length?{innerHTML:sts.map(s=>s.innerHTML).join('')}:sts[0];
+  if(st&&st===sts[0]){const b=st.querySelector('.ph');if(b)b.remove()}
   const qs=await getQ(id);
   if(map.sel!==id||!box.isConnected)return;
   box.innerHTML=lockBar(d)+(st?`<div class="mp-st">${st.innerHTML}</div>`:'')+(ex.length?ex.map(e=>e.outerHTML).join(''):(st||qs.length?'':'<p class="hint">この命題の例題はまだありません。</p>'))+qHTML(qs);

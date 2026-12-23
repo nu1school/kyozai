@@ -745,6 +745,33 @@ def joseki_polish(props):
     for rid, d in page.items():
         json.dump(d, open(os.path.join(OUT, "book", "s", rid + ".json"), "w"), ensure_ascii=False)
 
+def group_props(props):
+    """命題の束（tools/meidai.txt）：親に short（短い名前）と mem（含む命題），子に g（親）を付ける"""
+    try:
+        lines = open(os.path.join(os.path.dirname(FIGMAP_PATH), "meidai.txt"), encoding="utf-8").read().split("\n")
+    except Exception:
+        return
+    by = {(p["subj"], p["n"]): p for p in props if p["k"] != "入試定石"}
+    subj = None
+    for l in lines:
+        l = l.strip()
+        if l.startswith("## "):
+            subj = l[3:].strip()
+        if not l or l.startswith("#"):
+            continue
+        a, _, m = l.partition(" | ")
+        n, _, t = a.strip().partition(" ")
+        p = by.get((subj, n))
+        if not p:
+            print("命題の束：番号なし", subj, n)
+            continue
+        p["short"] = t.strip()
+        kids = [by[(subj, k)] for k in m.split() if (subj, k) in by]
+        for q in kids:
+            q["g"] = p["id"]
+        if kids:
+            p["mem"] = [q["id"] for q in props if q is p or q in kids]
+
 def main():
     if not TOKEN:
         sys.exit("NOTION_TOKEN がありません")
@@ -913,6 +940,7 @@ def main():
         p.pop("_ch", None)
         p.pop("edited", None)
     joseki_polish(props)
+    group_props(props)
     json.dump(props, open(os.path.join(OUT, "props.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(toc, open(os.path.join(OUT, "book", "toc.json"), "w"), ensure_ascii=False, indent=1)
     miss = [p for p in props if p["k"] != "入試定石" and not p["at"]]
