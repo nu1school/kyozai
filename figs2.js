@@ -115,11 +115,10 @@ const F={
 };
 const go=(sheet,id)=>{(F[id]||[]).forEach(f=>{
   const h=[...sheet.querySelectorAll('h2,h3')].find(h=>h.textContent.trim().startsWith(f.h));if(!h)return console.warn('図の見出しがない',f.h);
-  // 例題の枠があればその後ろ，なければ最初の文が終わった所に置く
-  let e=h,x=h.nextElementSibling;
-  if(x&&x.classList.contains('ex'))e=x;
-  else for(;x&&(x.tagName==='P'||x.classList.contains('eq'));x=x.nextElementSibling){const s=x.textContent.trim();if(!s)break;if(x.tagName==='P'&&/[。．）]$/.test(s)){e=x;break}}
-  if(e===h&&h.nextElementSibling&&h.nextElementSibling.tagName==='P'&&h.nextElementSibling.textContent.trim())e=h.nextElementSibling;
+  // 何の話か分かってから図を見せる。先に定義があれば定義の後ろ，なければ最初の例題の後ろ，例題もなければ最初の枠，枠もなければ最初の文の後ろに置く
+  const part=[];for(let x=h.nextElementSibling;x;x=x.nextElementSibling){if(/^H[1-3]$/.test(x.tagName)){if(part.length)break;continue}part.push(x)}
+  const box=part.find(x=>x.classList.contains('prop')),q=part.find(x=>x.classList.contains('ex')),ph=box&&box.querySelector('.ph');
+  let e=(ph&&/^定義/.test(ph.textContent.trim())&&!(q&&part.indexOf(q)<part.indexOf(box))?box:0)||q||box||part.find(x=>x.tagName==='P'&&/[。．）]$/.test(x.textContent.trim()))||h;
   while(e.nextElementSibling&&e.nextElementSibling.classList.contains('mv'))e=e.nextElementSibling;
   e.after(make(f));
 })};
