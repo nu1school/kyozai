@@ -278,5 +278,5 @@ function section(el,ps,ctx){
   ${A.length?`<h2>発展</h2><ul class="kt-p">${A.map(p=>{const d=done(p,true);return `<li><a href="#/c/${p.id}/a"><span><b>${esc(p.b)}</b>${esc(p.t)}</span><em>${d?`○${d[0]}/${d[1]}`:p.na+'問'}</em></a></li>`}).join('')}</ul><div class="kt-g"><button type="button" class="kt-b" data-w="adv"><b>発展をまぜて</b><span>20問まで</span></button></div>`:''}`;
   ctx.typeset(el);el.onclick=e=>{const b=e.target.closest('button[data-w]');if(b)b.dataset.w==='adv'?mix(A,'発展をまぜて',true):b.dataset.w==='all'?mix(ps,'まぜて20問'):mix(weak,'△×から20問')};
 }
-return {add,more,has,items,done,prop,section,index,h,D,drillItems,mac};
+return {add,more,has,items,done,prop,section,index,h,D,W,drillItems,mac};
 })();
