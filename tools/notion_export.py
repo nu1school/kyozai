@@ -175,6 +175,7 @@ def export_props():
             "adv": sel("出どころ") == "発展",
             "field": sel("分野"),
             "scene": plain(pr.get("使う場面", {}).get("rich_text")),
+            **({"imp": 1} if pr.get("重要", {}).get("checkbox") else {}),
             "order": pr.get("並び順", {}).get("number"),
             "par": rel_all(p["id"], pr["親命題"]) if "親命題" in pr else [],
             "edited": p["last_edited_time"],
@@ -207,6 +208,8 @@ def rich(rt, ctx):
             pid = nid(m["page"]["id"]) if m.get("type") == "page" else None
             txt = html.escape(x.get("plain_text", ""))
             if pid and pid in ctx.by_id:
+                if txt.strip() in ("", "Untitled"):
+                    txt = html.escape(ctx.by_id[pid]["name"])
                 before = "".join(out)
                 if ctx.by_id[pid]["k"] == "入試定石":
                     if "命題DB" in before:
