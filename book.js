@@ -381,7 +381,8 @@ function decorate(el,onPropPage){
     const ph=box.querySelector('.ph');
     // 束の子：番号と文は残し，まとめ先への案内だけを付ける
     if(p.g){box.classList.add('sub');const l=label(byId[p.g]);if(ph&&!onPropPage)ph.insertAdjacentHTML('beforeend',`<a class="tosum" href="#/q/${p.g}">まとめ：${esc(l.t)}</a>`);return}
-    if(ph)ph.insertAdjacentHTML('beforeend',`${impT(p)}${!onPropPage&&p.ex?`<a class="tomap" href="#/q/${p.id}">例題</a>`:''}${!onPropPage&&p.nq?`<a class="tomap" href="#/q/${p.id}/r">類題${p.nq}</a>`:''}${ktHas(p)?`<a class="tomap" href="#/c/${p.id}">確認テスト</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}`);
+    if(ph&&p.imp){const b=ph.querySelector('b');(b||ph).insertAdjacentHTML(b?'afterend':'afterbegin',' '+impT(p))}
+    if(ph)ph.insertAdjacentHTML('beforeend',`${!onPropPage&&p.ex?`<a class="tomap" href="#/q/${p.id}">例題</a>`:''}${!onPropPage&&p.nq?`<a class="tomap" href="#/q/${p.id}/r">類題${p.nq}</a>`:''}${ktHas(p)?`<a class="tomap" href="#/c/${p.id}">確認テスト</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}`);
   });
 }
 // 束の全部の命題の解説を，教科書の順につなぐ
