@@ -199,8 +199,24 @@ function viewIndex(){
     s.chapters.map(c=>`<details><summary>${esc(c.title)}</summary><ol>${
       c.sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title)}<span class="cnt">${(n=>n?n+'命題':'')((x.props||[]).filter(q=>byId[q]&&!byId[q].g).length)}</span></a>${ktLink(x.id)}</li>`).join('')
     }</ol></details>`).join('')}</div></section>`).join('')}</div>
-    ${ref.length?`<h2 class="bk-h">入試定石の参考書</h2><p class="bk-lead">教科書の章を学び終えたあとに読むものです。章の番号は教科書とそろえてあります。</p><div class="bk-subj">${ref.map(s=>`<section class="bk-sbox"><div><h2>${esc(s.title.replace('入試定石 ',''))}</h2><ol>${s.chapters[0].sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title.replace(/^数学\S+\s+/,''))}</a></li>`).join('')}</ol></div></section>`).join('')}</div>`:''}</div>`);
+    ${ref.length?`<h2 class="bk-h">入試定石の参考書</h2><p class="bk-lead">教科書の章を学び終えたあとに読むものです。章の番号は教科書とそろえてあります。</p><p class="bk-lead"><a class="bk-g" href="#/g">考え方でまとめた入試定石を見る</a></p><div class="bk-subj">${ref.map(s=>`<section class="bk-sbox"><div><h2>${esc(s.title.replace('入試定石 ',''))}</h2><ol>${s.chapters[0].sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title.replace(/^数学\S+\s+/,''))}</a></li>`).join('')}</ol></div></section>`).join('')}</div>`:''}</div>`);
   window.scrollTo(0,0);
+}
+
+// ---- 考え方でまとめた入試定石 ----
+const GROUPS=[
+['つねに成り立つ不等式は，最小値の符号を見る','式が2次でも三角でも指数でも，最小値が 0 以上かどうかを調べる点は同じ。変わるのは，おき換えた文字が動く範囲だけである。',['Ⅰ-9','Ⅱ-64','Ⅱ-67','Ⅱ-71']],
+['軸と区間の位置で場合を分ける','2次関数の最大・最小で文字が入ったら，軸が区間のどこにあるかを図で動かして境目を決める。',['Ⅰ-33','Ⅰ-29','Ⅰ-30','Ⅰ-31','Ⅱ-63']],
+['おき換えたら，先に範囲を出す','新しい文字には，もとの式からくる範囲がある。範囲を出す道具が，平方完成，三角関数の合成，相加・相乗平均，増減表と変わっていく。',['Ⅰ-35','Ⅱ-65','Ⅱ-66','Ⅱ-69','Ⅱ-70','Ⅲ-46']],
+['解の配置に直す','どこに解があるかという条件は，端の値の符号，軸，判別式で書く。問題の見た目が図形や指数でも，2次方程式に直せばここへ来る。',['Ⅰ-10','Ⅱ-62','Ⅱ-68','Ⅱ-74','Ⅱ-8']],
+['実数が存在する条件に読みかえる','とりうる範囲を聞かれたら，その値をとる実数があるかを聞かれていると考え，実数解をもつ条件にする。',['Ⅰ-11','Ⅰ-13','Ⅱ-14','Ⅱ-61','Ⅱ-13']],
+['1つを固定して残りを動かす','動くものが2つ以上あるときは，一度に動かさない。1つを止めて残りを調べ，最後に止めたものを動かす。',['Ⅰ-24','C-47']],
+['計算できる式で上下からおさえる','そのままでは和や積分が計算できないとき，計算できる式に取りかえてはさむ。',['Ⅱ-46','B-14','Ⅲ-2','Ⅲ-23']],
+['回転と縮小のくり返しは等比数列','1回分の移動を1つの複素数で表すと，移動の合計が等比数列の和になる。',['C-23','Ⅲ-48']]];
+function viewGroups(){
+  map.on=false;cur='';const J={};props.forEach(p=>{if(p.k==='入試定石')J[p.n]=p});
+  shell('t',`<div class="bk-one"><article class="sheet"><div class="crumb"><a href="#/t">教科書</a> › 入試定石の参考書</div><h1>考え方でまとめた入試定石</h1><p>分野が違っても，考え方が同じ定石を集めました。1つ解けるようになったら，同じ組の別の分野も続けて解いてみてください。</p>${GROUPS.map(g=>`<h2>${g[0]}</h2><p>${g[1]}</p><ul>${g[2].map(n=>J[n]).filter(Boolean).map(p=>`<li><a href="#/r/${p.id}">${esc(p.n)}　${esc(label(p).t)}</a></li>`).join('')}</ul>`).join('')}</article></div>`);
+  typeset($('bkMain').querySelector('.sheet'));window.scrollTo(0,0);
 }
 
 // ---- コラム ----
@@ -593,12 +609,13 @@ let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>
 
 // ---- 入口 ----
 document.addEventListener('click',e=>{const b=e.target.closest('#book .mk button');if(b){e.preventDefault();setMark(b.closest('.mk').dataset.id,b.dataset.v)}});
-const handles=h=>/^#\/(t|m|p|r|q|c|b)(\/|$)/.test(h);
+const handles=h=>/^#\/(t|m|p|r|q|c|b|g)(\/|$)/.test(h);
 async function route(h){
   $('book').hidden=false;
   if(!toc){msg('読み込み中…');try{await load()}catch(e){msg('教科書のデータを読み込めませんでした。通信できる場所で開き直してください。');return}}
-  const [,kind,id,sub]=h.match(/^#\/(t|m|p|r|q|c|b)\/?([^/]*)\/?([^/]*)/)||[];
+  const [,kind,id,sub]=h.match(/^#\/(t|m|p|r|q|c|b|g)\/?([^/]*)\/?([^/]*)/)||[];
   if(kind==='b')return viewColumn(id);
+  if(kind==='g')return viewGroups();
   if(kind==='q')return viewProp(id,sub==='r');
   if(kind==='c')return viewTest(id,sub==='a');
   if(kind==='r'){const p=byId[id];if(p&&p.ref)return viewSection(p.ref[0],p.ref[1]);return msg('参考書にまだ載っていません。')}
