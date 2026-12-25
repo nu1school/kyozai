@@ -928,6 +928,19 @@ def joseki_polish(props):
             k = s.find("<b>使う場面</b>")
             k = s.rfind("<div", 0, k) if k > 0 else -1
             s = s[:k] + fg + s[k:] if k > 0 else s + fg
+        # 「図示せよ」「グラフをかけ」の答えの図。exf は例題の解答の終わり，ruf は類題の解答の終わりに入れる
+        for key in ("exf", "ruf"):
+            if not c.get(key):
+                continue
+            fg = '<figure class="jf"><img src="figs/ref/%s.svg" alt="" loading="lazy"><figcaption>%s</figcaption></figure>\n' % (c[key][0], html.escape(c[key][1]))
+            if key == "exf":
+                k = s.find('<div class="ex">')
+                k = close_div(s, k) if k >= 0 else -1
+            else:
+                k = s.find("<b>類題")
+                k = s.find("</details>", k) if k >= 0 else -1
+            if k > 0:
+                s = s[:k] + fg + s[k:]
         d["html"] = h[:e] + s + h[j:]
     for rid, d in page.items():
         json.dump(d, open(os.path.join(OUT, "book", "s", rid + ".json"), "w"), ensure_ascii=False)
