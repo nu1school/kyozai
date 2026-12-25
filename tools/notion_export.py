@@ -802,7 +802,7 @@ def export_problems(props, by_key, pages):
             json.dump({"v": VERSION + QV, "edited": row["last_edited_time"], "items": items}, open(path, "w"), ensure_ascii=False)
             print("  類題:", plain(pr["問題"]["title"]), "%d問" % len(items))
         for it in items:
-            for key in mp.get(it["n"]) or [(m.group(1), m.group(3)) for m in PROB_TOKEN.finditer(it.get("to", ""))]:
+            for key in mp.get(it["n"]) or [(m.group(1) or JOSEKI_SUBJ.get(m.group(3).split("-")[0] if m.group(2) == "入試定石" else "", subj), m.group(3)) for m in PROB_TOKEN.finditer(it.get("to", ""))]:
                 p = by_key.get(key)
                 if not p:
                     miss.append("%s %s" % (it["n"], "".join(key)))
