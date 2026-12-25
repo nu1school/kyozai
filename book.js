@@ -203,6 +203,21 @@ function viewIndex(){
   window.scrollTo(0,0);
 }
 
+// ---- コラム ----
+function viewColumn(id){
+  map.on=false;cur='';
+  const L=window.KyozaiColumns||[],i=L.findIndex(c=>c.id===id),c=L[i];
+  if(!c){
+    shell('b',`<div class="bk-one"><article class="sheet"><h1>コラム</h1><p>共通テストとセンター試験の問題から，その背景にある数学を読みます。</p><ul class="co-l">${L.map(c=>`<li><a href="#/b/${c.id}"><small>${esc(c.y)}　${esc(c.ex)}</small><b>${c.t}</b><span>${c.s}</span></a></li>`).join('')}</ul></article></div>`);
+  }else{
+    const ps=c.p.map(x=>byId[x]).filter(Boolean),pv=L[i-1],nx=L[i+1];
+    shell('b',`<div class="bk-one"><article class="sheet"><div class="crumb"><a href="#/b">コラム</a> › ${esc(c.y)}　${esc(c.ex)}</div><h1>${c.t}</h1>${c.h}${ps.length?`<h2>教科書で確かめる</h2><ul>${ps.map(p=>`<li><a href="#/p/${p.id}">${esc(p.subj)}　${esc(label(p).b)}　${esc(label(p).t)}</a></li>`).join('')}</ul>`:''}<div class="bk-links">${nx?`<a href="#/b/${nx.id}">次のコラム</a>`:''}<a href="#/b">コラムの一覧</a></div></article></div>`);
+    $('bkMain').querySelectorAll('i[data-f]').forEach(e=>e.replaceWith(KyozaiMoves.make(c.f[+e.dataset.f])));
+  }
+  typeset($('bkMain').querySelector('.sheet'));
+  window.scrollTo(0,0);
+}
+
 // ---- 本文 ----
 function tocSide(subj,activeId){
   return `<nav class="bk-toc">${subj.chapters.map(c=>`<b>${esc(c.title)}</b>${c.sections.map(x=>`<a href="#/t/${x.id}" class="${x.id===activeId?'on':''}">${esc(x.title)}</a>`).join('')}`).join('')}</nav>`;
@@ -578,11 +593,12 @@ let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>
 
 // ---- 入口 ----
 document.addEventListener('click',e=>{const b=e.target.closest('#book .mk button');if(b){e.preventDefault();setMark(b.closest('.mk').dataset.id,b.dataset.v)}});
-const handles=h=>/^#\/(t|m|p|r|q|c)(\/|$)/.test(h);
+const handles=h=>/^#\/(t|m|p|r|q|c|b)(\/|$)/.test(h);
 async function route(h){
   $('book').hidden=false;
   if(!toc){msg('読み込み中…');try{await load()}catch(e){msg('教科書のデータを読み込めませんでした。通信できる場所で開き直してください。');return}}
-  const [,kind,id,sub]=h.match(/^#\/(t|m|p|r|q|c)\/?([^/]*)\/?([^/]*)/)||[];
+  const [,kind,id,sub]=h.match(/^#\/(t|m|p|r|q|c|b)\/?([^/]*)\/?([^/]*)/)||[];
+  if(kind==='b')return viewColumn(id);
   if(kind==='q')return viewProp(id,sub==='r');
   if(kind==='c')return viewTest(id,sub==='a');
   if(kind==='r'){const p=byId[id];if(p&&p.ref)return viewSection(p.ref[0],p.ref[1]);return msg('参考書にまだ載っていません。')}

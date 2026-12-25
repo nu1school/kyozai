@@ -122,7 +122,7 @@ const go=(sheet,id)=>{(F[id]||[]).forEach(f=>{
   while(e.nextElementSibling&&e.nextElementSibling.classList.contains('mv'))e=e.nextElementSibling;
   e.after(make(f));
 })};
-go.F=F;const ex=(x,p)=>Math.abs(x*p-Math.round(x*p))<1e-7,ap=x=>(ex(x,100)?'=':'\\fallingdotseq')+n1(x),yk=x=>(ex(x,100)?'':'約 ')+`$${n1(x)}$`,cf=a=>near(a,1)?'':near(a,-1)?'-':n1(a);
+go.F=F;go.make=make;const ex=(x,p)=>Math.abs(x*p-Math.round(x*p))<1e-7,ap=x=>(ex(x,100)?'=':'\\fallingdotseq')+n1(x),yk=x=>(ex(x,100)?'':'約 ')+`$${n1(x)}$`,cf=a=>near(a,1)?'':near(a,-1)?'-':n1(a);
 go.k={ap,yk,cf,S,DEG,R,near,n1,sg,cnt,RED,BLUE,INK,SUB,PALE};
 go.add=(id,a)=>{F[id]=(F[id]||[]).concat(a)};return go;
 })();
