@@ -1031,6 +1031,23 @@ def book_figs(props):
         else:
             h = h[:j] + g + "\n" + h[j:m.start()] + h[m.end():]
         d["html"] = h
+    # 命題のページで，図をかく例題の答えの図（pans：命題の id → [図, 説明]）を，その例題の解答の終わりに入れる
+    for pid, (src, cap) in conf.get("pans", {}).items():
+        path = os.path.join(OUT, "p", pid + ".json")
+        if path not in page:
+            try:
+                page[path] = json.load(open(path))
+            except Exception:
+                continue
+            page[path]["_h"] = page[path].get("html", "")
+            page[path]["html"] = old.sub("", page[path]["_h"])
+        h = page[path]["html"]
+        i = h.find("<b>例題")
+        j = h.find("</details>", i) if i >= 0 else -1
+        if j < 0:
+            print("例題の解答が見つからない", pid)
+            continue
+        page[path]["html"] = h[:j] + '<figure class="jf bk"><img src="%s" alt="" loading="lazy"><figcaption>%s</figcaption></figure>\n' % (src, html.escape(cap)) + h[j:]
     for path, d in page.items():
         if d.pop("_h") != d.get("html", ""):
             json.dump(d, open(path, "w"), ensure_ascii=False)
