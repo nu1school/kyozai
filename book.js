@@ -224,10 +224,10 @@ function viewColumn(id){
   map.on=false;cur='';
   const L=window.KyozaiColumns||[],i=L.findIndex(c=>c.id===id),c=L[i];
   if(!c){
-    shell('b',`<div class="bk-one"><article class="sheet"><h1>コラム</h1><p>共通テストとセンター試験の問題から，その背景にある数学を読みます。</p><ul class="co-l">${L.map(c=>`<li><a href="#/b/${c.id}"><small>${esc(c.y)}　${esc(c.ex)}</small><b>${c.t}</b><span>${c.s}</span></a></li>`).join('')}</ul></article></div>`);
+    shell('b',`<div class="bk-one"><article class="sheet"><h1>コラム</h1><p>全部で${L.length}本あります。気になったものから読んでください。どれも5分ほどで読めます。</p>${[...new Set(L.map(c=>c.g))].map(g=>`<h2>${esc(g)}</h2><ul class="co-l">${L.filter(c=>c.g===g).map(c=>`<li><a href="#/b/${c.id}">${c.y?`<small>${esc(c.y)}　${esc(c.ex)}</small>`:''}<b>${c.t}</b><span>${c.s}</span></a></li>`).join('')}</ul>`).join('')}</article></div>`);
   }else{
     const ps=c.p.map(x=>byId[x]).filter(Boolean),pv=L[i-1],nx=L[i+1];
-    shell('b',`<div class="bk-one"><article class="sheet"><div class="crumb"><a href="#/b">コラム</a> › ${esc(c.y)}　${esc(c.ex)}</div><h1>${c.t}</h1>${c.h}${ps.length?`<h2>教科書で確かめる</h2><ul>${ps.map(p=>`<li><a href="#/p/${p.id}">${esc(p.subj)}　${esc(label(p).b)}　${esc(label(p).t)}</a></li>`).join('')}</ul>`:''}<div class="bk-links">${nx?`<a href="#/b/${nx.id}">次のコラム</a>`:''}<a href="#/b">コラムの一覧</a></div></article></div>`);
+    shell('b',`<div class="bk-one"><article class="sheet"><div class="crumb"><a href="#/b">コラム</a> › ${c.y?esc(c.y+'　'+c.ex):esc(c.g)}</div><h1>${c.t}</h1>${c.h}${ps.length?`<h2>教科書で確かめる</h2><ul>${ps.map(p=>`<li><a href="#/p/${p.id}">${esc(p.subj)}　${esc(label(p).b)}　${esc(label(p).t)}</a></li>`).join('')}</ul>`:''}<div class="bk-links">${nx?`<a href="#/b/${nx.id}">次のコラム</a>`:''}<a href="#/b">コラムの一覧</a></div></article></div>`);
     $('bkMain').querySelectorAll('i[data-f]').forEach(e=>e.replaceWith(KyozaiMoves.make(c.f[+e.dataset.f])));
   }
   typeset($('bkMain').querySelector('.sheet'));

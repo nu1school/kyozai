@@ -28,7 +28,7 @@ SKIP_TOGGLE = re.compile(r"この節の問題|章末問題と使う命題|教科
 # 問題集から引いた問題に合言葉をかけるか。False なら問題集名だけ消して誰でも読める形で出す
 LOCK = False
 VERSION = "7" if not LOCK else ("5p" if os.environ.get("CLASS_PASSWORD") else 5)
-REFV = "r2"   # 参考書のページだけを読み直すときに変える
+REFV = "r3"   # 参考書のページだけを読み直すときに変える
 # 市販の問題集から引いた問題：誰でも見られる版からは外し、合言葉つきの版にだけ入れる
 COPIED = re.compile(r"Focus\s*Gold|フォーカスゴールド|ＦＧ")
 # 出典のかっこ。「（Focus Gold … Step Up16（3））」のように，中にもう1つかっこがあるものも丸ごと取る
@@ -82,6 +82,12 @@ def encrypt(text):
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     iv = os.urandom(12)
     return base64.b64encode(iv + AESGCM(key()).encrypt(iv, text.encode(), None)).decode()
+
+def drop_kihon(h):
+    """参考書から教科書レベルの「基本」の定石を外す。同じ内容の定石が教科書にある（Notion の原稿には残してある）"""
+    h = re.sub(r"<tr><td>基本\d.*?</tr>", "", h, flags=re.S)
+    h = h.replace("<th>種類</th>", "").replace("<td>入試</td>", "")
+    return "".join(q for q in re.split(r"(?=<h[23][ >])", h) if not re.match(r"<h3[^>]*>\s*基本\d", q))
 
 def pack(obj, html_):
     """本文を公開版と合言葉版に分けて obj に入れる"""
@@ -1197,7 +1203,7 @@ def main():
             for k, a in ctx.refs.items():
                 ref_of.setdefault(k, [c["id"], a])
             json.dump(pack({"v": VERSION + REFV, "id": c["id"], "title": c["title"], "subj": s["title"], "chapter": "入試定石の参考書",
-                       "edited": c["edited"], "props": [], "refs": ctx.refs}, body),
+                       "edited": c["edited"], "props": [], "refs": ctx.refs}, drop_kihon(body)),
                       open(path, "w"), ensure_ascii=False)
             n_new += 1
             print("  参考書:", c["title"], "入試定石%d" % len(ctx.refs))
