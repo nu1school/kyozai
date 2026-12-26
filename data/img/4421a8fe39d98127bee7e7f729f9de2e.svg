@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 310" width="660" height="310" font-family="'Times New Roman',serif" font-size="18">
+<rect width="660" height="310" fill="#fff"/>
+<g fill="none" stroke="#222" stroke-width="1.5">
+<circle cx="170" cy="180" r="80"/><path d="M90 180H250M90 180L210 30L250 180"/>
+<circle cx="490" cy="180" r="80"/><path d="M410 180H570M410 180L547.93 124.83M510 140L570 180"/></g>
+<g fill="none" stroke="#c0392b" stroke-width="1.5"><path stroke-dasharray="5 4" d="M250 180L152.44 101.95M570 180L547.93 124.83"/>
+<path d="M159.47 107.57L153.85 114.6L146.82 108.98M551.27 133.18L542.91 136.52L539.57 128.17"/></g>
+<g fill="#222"><circle cx="90" cy="180" r="3"/><circle cx="250" cy="180" r="3"/><circle cx="170" cy="180" r="3"/><circle cx="210" cy="30" r="3"/><circle cx="410" cy="180" r="3"/><circle cx="570" cy="180" r="3"/><circle cx="490" cy="180" r="3"/><circle cx="510" cy="140" r="3"/>
+<text x="68" y="190">A</text><text x="258" y="190">B</text><text x="162" y="200">M</text><text x="218" y="28">P</text>
+<text x="388" y="190">A</text><text x="578" y="190">B</text><text x="482" y="200">M</text><text x="502" y="131">P</text></g>
+<g fill="#c0392b"><circle cx="152.44" cy="101.95" r="3.5"/><circle cx="547.93" cy="124.83" r="3.5"/><text x="132" y="96">H</text><text x="555" y="118">H</text></g>
+<g fill="#222" font-size="16" text-anchor="middle" font-family="'Hiragino Sans','Noto Sans CJK JP','Yu Gothic',sans-serif"><text x="170" y="292">P が円の外：内積は正</text><text x="490" y="292">P が円の内：内積は負</text></g>
+</svg>
