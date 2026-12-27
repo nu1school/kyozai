@@ -1150,7 +1150,9 @@ def main():
                     old = json.load(open(path))
                 except Exception:
                     old = None
-                if old and old.get("edited") == sec["edited"] and old.get("v") == VERSION and not FULL:
+                # 命題ページの側で文を直しても節の更新日時は変わらないので，命題の更新日時も見る
+                newest = max([by_id[i]["edited"] for i in (old or {}).get("props", []) if i in by_id], default="")
+                if old and old.get("edited") == sec["edited"] and old.get("v") == VERSION and newest <= old.get("pe", old["edited"]) and not FULL:
                     sec["props"] = old.get("props", [])
                     continue
                 ctx = Ctx(s["title"], by_id, by_key, pages)
@@ -1159,7 +1161,8 @@ def main():
                     download(name, url)
                 sec["props"] = ctx.found
                 json.dump(pack({"v": VERSION, "id": sec["id"], "title": sec["title"], "subj": s["title"], "chapter": c["title"],
-                           "edited": sec["edited"], "props": ctx.found}, body),
+                           "edited": sec["edited"], "pe": max([by_id[i]["edited"] for i in ctx.found if i in by_id], default=""),
+                           "props": ctx.found}, body),
                           open(path, "w"), ensure_ascii=False)
                 n_new += 1
                 print("  書き出し:", s["title"], c["title"], sec["title"], "命題%d 図%d" % (len(ctx.found), len(ctx.imgs)))
