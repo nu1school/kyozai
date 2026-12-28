@@ -21,6 +21,8 @@ def parse(t):
         if m: cur["s"].append([m[2] or HEAD[m[1]], []]); continue
         if l.startswith("解>"):
             a, b = l[2:].strip().split("|||"); cur["k"].append((a.strip(), b.strip())); continue
+        if l.startswith("段>"):   # 段落まるごとの置きかえ
+            a, b = l[2:].strip().split("|||"); cur["k"].append((a.strip(), "=" + b.strip())); continue
         cur["s"][-1][1].append(l)
     return out
 
@@ -51,6 +53,8 @@ def para(t, subj, bold=False):
 def txt(b):
     t = b["type"]
     return "".join("$" + x["equation"]["expression"] + "$" if x["type"] == "equation" else x.get("plain_text", "") for x in b[t].get("rich_text", [])) if t != "equation" else "$$" + b[t]["expression"]
+
+def norm(t): return t.replace(" ", "").replace("\\dfrac", "\\frac").replace("\\displaystyle", "")
 
 def blocks(d, subj):
     out = []
@@ -90,8 +94,10 @@ def main(names):
                         def ins(par, cs):
                             for w, s in list(d["k"]):
                                 for q, c in enumerate(cs):
-                                    if q and txt(c).replace(" ", "").startswith(w.replace(" ", "")):
-                                        if txt(cs[q - 1]) != s:
+                                    if (q or s[0] == "=") and norm(txt(c)).startswith(norm(w)):
+                                        if s[0] == "=":
+                                            N.api("PATCH", "blocks/" + c["id"], {c["type"]: {"rich_text": rich(s[1:], subj)}})
+                                        elif norm(txt(cs[q - 1])) != norm(s):
                                             N.api("PATCH", "blocks/%s/children" % par, {"children": [para(s, subj)], "after": cs[q - 1]["id"]})
                                         d["k"].remove((w, s)); break
                             for c in cs:
