@@ -138,6 +138,24 @@ def children(block_id):
             return out
         cur = r["next_cursor"]
 
+# ---- まとめた入試定石 ----
+# tools/merged.json：なくなった番号 -> {id（元のページ）, to（まとめ先）, q（類題を置く命題）, ref（参考書の節）}
+try:
+    MERGED = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "merged.json")))
+except Exception:
+    MERGED = {}
+ALIAS = {}   # 元のページid -> まとめ先の命題
+
+def set_merged(by_key):
+    for m in MERGED.values():
+        t = by_key.get(tuple(m["to"]))
+        if t:
+            ALIAS[m["id"]] = t
+
+def has_merged(old):
+    """なくなった定石へのリンクが残っている書き出しは，読み直す"""
+    return any(i in old.get("html", "") or i in old.get("refs", {}) for i in ALIAS)
+
 # ---- 命題DB ----
 def plain(rt):
     return "".join(x.get("plain_text", "") for x in rt or [])
@@ -213,13 +231,17 @@ def rich(rt, ctx):
             m = x["mention"]
             pid = nid(m["page"]["id"]) if m.get("type") == "page" else None
             txt = html.escape(x.get("plain_text", ""))
+            merged = pid in ALIAS
+            if merged:
+                pid = ALIAS[pid]["id"]
+                txt = html.escape(next(t["name"] for t in ALIAS.values() if t["id"] == pid))
             if pid and pid in ctx.by_id:
                 if txt.strip() in ("", "Untitled"):
                     txt = html.escape(ctx.by_id[pid]["name"])
                 before = "".join(out)
                 if ctx.by_id[pid]["k"] == "入試定石":
                     if "命題DB" in before:
-                        if ctx.anchor:
+                        if ctx.anchor and not merged:
                             ctx.refs.setdefault(pid, ctx.anchor)
                     elif len(rt) > 1 and not before.startswith("土台"):
                         txt = "入試定石" + html.escape(ctx.by_id[pid]["n"])   # 文の途中では番号だけにする
@@ -809,7 +831,7 @@ def export_problems(props, by_key, pages):
             print("  類題:", plain(pr["問題"]["title"]), "%d問" % len(items))
         for it in items:
             for key in mp.get(it["n"]) or [(m.group(1) or JOSEKI_SUBJ.get(m.group(3).split("-")[0] if m.group(2) == "入試定石" else "", subj), m.group(3)) for m in PROB_TOKEN.finditer(it.get("to", ""))]:
-                p = by_key.get(key)
+                p = by_key.get(tuple(MERGED[key[1]]["q"]) if key[1] in MERGED else key)
                 if not p:
                     miss.append("%s %s" % (it["n"], "".join(key)))
                     continue
@@ -898,7 +920,7 @@ def joseki_polish(props):
     except Exception:
         conf = {}
     page = {}
-    for p in props:
+    for p in props + [{"id": m["id"], "n": n, "k": "入試定石", "ref": m["ref"]} for n, m in MERGED.items()]:
         if p["k"] != "入試定石":
             continue
         c = conf.get(p["n"], {})
@@ -1105,6 +1127,10 @@ def main():
     props = export_props()
     by_id = {p["id"]: p for p in props}
     by_key = {(p["subj"], p["n"]): p for p in props if p["n"]}
+    props = [p for p in props if p["n"] not in MERGED or p["k"] != "入試定石"]
+    by_id = {p["id"]: p for p in props}
+    by_key = {(p["subj"], p["n"]): p for p in props if p["n"]}
+    set_merged(by_key)
     print("命題DB: %d件" % len(props))
 
     root_kids = child_pages(ROOT)
@@ -1195,12 +1221,14 @@ def main():
                 old = json.load(open(path))
             except Exception:
                 old = None
-            if old and old.get("edited") == c["edited"] and old.get("v") == VERSION + REFV and not FULL:
+            if old and old.get("edited") == c["edited"] and old.get("v") == VERSION + REFV and not FULL and not has_merged(old):
                 for k, a in old.get("refs", {}).items():
                     ref_of.setdefault(k, [c["id"], a])
                 continue
             ctx = Ctx(s["title"], by_id, by_key, pages)
             body = blocks_html(children(c["id"]), ctx)
+            for a, m in MERGED.items():   # 章の一覧の番号をまとめ先にそろえる
+                body = body.replace("<td>%s</td>" % a, "<td>%s</td>" % m["to"][1])
             for name, url in ctx.imgs:
                 download(name, url)
             for k, a in ctx.refs.items():
@@ -1222,7 +1250,7 @@ def main():
             old = json.load(open(path))
         except Exception:
             old = None
-        if old and old.get("edited") == p["edited"] and old.get("v") == VERSION and not FULL:
+        if old and old.get("edited") == p["edited"] and old.get("v") == VERSION and not FULL and not has_merged(old):
             p["ex"] = old.get("ex", 0)
             continue
         ctx = Ctx(p["subj"], by_id, by_key, pages)
