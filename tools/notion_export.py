@@ -960,6 +960,7 @@ def joseki_polish(props):
         if c.get("fig"):
             fg = '<figure class="jf"><img src="figs/ref/%s.svg" alt="" loading="lazy"><figcaption>%s</figcaption></figure>\n' % (c["fig"], html.escape(c["cap"]))
             k = s.find("<b>使う場面</b>")
+            k = k if k > 0 else s.find("<b>まず書いてみる</b>")
             k = s.rfind("<div", 0, k) if k > 0 else -1
             s = s[:k] + fg + s[k:] if k > 0 else s + fg
         # 「図示せよ」「グラフをかけ」の答えの図。exf は例題の解答の終わり，ruf は類題の解答の終わりに入れる
@@ -1209,6 +1210,11 @@ def main():
     ref_toc = []
     ref_pages = {}
     for sp in child_pages(REF_ROOT):
+        if sp["child_page"]["title"].startswith("はじめに"):   # 参考書のはじめに（問題の解き方）
+            ctx = Ctx("数学Ⅰ", by_id, by_key, pages)
+            json.dump(pack({"title": sp["child_page"]["title"]}, blocks_html(children(sp["id"]), ctx)),
+                      open(os.path.join(OUT, "book", "intro.json"), "w"), ensure_ascii=False)
+            continue
         if sp["child_page"]["title"] not in SUBJECTS:
             continue   # 旧版などは出さない
         chs = [{"id": nid(c["id"]), "title": c["child_page"]["title"], "edited": c["last_edited_time"]} for c in child_pages(sp["id"])]
