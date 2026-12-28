@@ -1,0 +1,22 @@
+name: 入試定石の文章をNotionに書き込む
+on:
+  workflow_dispatch:
+    inputs:
+      files:
+        description: tools/flow/ のファイル名（コンマ区切り）
+        required: true
+permissions:
+  contents: read
+concurrency: apply-flow
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q cryptography
+      - name: 書き込み
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          FLOW: ${{ inputs.files }}
+        run: python3 tools/apply_flow.py
