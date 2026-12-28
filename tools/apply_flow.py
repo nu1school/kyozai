@@ -85,8 +85,26 @@ def sweep(rid):
         N.api("PATCH", "blocks/" + c["id"], {t: {"rich_text": [{k: v for k, v in x.items() if k in ("type", "text", "equation", "mention", "annotations")} for x in rt]}})
         print("外した", old[:60], flush=True)
 
+def restore():
+    """基本の項目への「の手順n」を戻す（sweep で外しすぎた分）"""
+    M = json.load(open(os.path.join(HERE, "flow", "restore.json"))); left = {(m[0], m[1]): m[2] for m in M}
+    sq = lambda t: re.sub(r"\s", "", t)
+    for rid in dict.fromkeys(m[0] for m in M):
+        for c in walk(N.children(rid)):
+            t = c["type"]; rt = c.get(t, {}).get("rich_text") if isinstance(c.get(t), dict) else None
+            if not rt: continue
+            v = left.get((rid, sq(txt(c))))
+            if not v: continue
+            it = iter(v)
+            for x in rt:
+                if x["type"] == "text": x["text"]["content"] = re.sub(r"基本\d[\d.a-z]*", lambda m: next(it, m[0]), x["text"]["content"])
+            N.api("PATCH", "blocks/" + c["id"], {t: {"rich_text": [{k: v for k, v in x.items() if k in ("type", "text", "equation", "mention", "annotations")} for x in rt]}})
+            left.pop((rid, sq(txt(c))) if (rid, sq(txt(c))) in left else next(k for k in left if left[k] is v)); print("戻した", flush=True)
+    for k in left: print("×残り", k[1][:80])
+
 def main(names):
     bad = []
+    if names == ["RESTORE"]: return restore()
     for name in names:
         if name.startswith("SWEEP"): sweep(name[5:]); continue
         D = parse(open(os.path.join(HERE, "flow", name)).read()); page = {}
