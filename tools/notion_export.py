@@ -154,7 +154,7 @@ def set_merged(by_key):
 
 def has_merged(old):
     """なくなった定石へのリンクが残っている書き出しは，読み直す"""
-    return any(i in old.get("html", "") or i in old.get("refs", {}) for i in ALIAS)
+    return any(i in old.get("html", "") or i in old.get("refs", {}) for i in ALIAS) or any(re.search("入試定石%s(?!\\d)" % n, old.get("html", "")) for n in MERGED)
 
 # ---- 命題DB ----
 def plain(rt):
@@ -1229,6 +1229,8 @@ def main():
             body = blocks_html(children(c["id"]), ctx)
             for a, m in MERGED.items():   # 章の一覧の番号をまとめ先にそろえる
                 body = body.replace("<td>%s</td>" % a, "<td>%s</td>" % m["to"][1])
+                if "-" in m["to"][1]:
+                    body = re.sub(r"(?:数学[ⅠⅡⅢABC] )?入試定石%s(?!\d)" % a, "%s 入試定石%s" % tuple(m["to"]), body)
             for name, url in ctx.imgs:
                 download(name, url)
             for k, a in ctx.refs.items():
