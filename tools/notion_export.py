@@ -768,6 +768,14 @@ def level_fix(per, props):
             per[k] = [i for i in per[k] if not (i["adv"] and i["id"] in inj)]
             if not per[k]:
                 del per[k]
+    # まとめた定石に付いていた問題を，まとめ先の定石にも置く（先の科目の問題には断りを付ける）
+    for num, qs in conf.get("link", {}).items():
+        k = next((p["id"] for p in props if p["k"] == "入試定石" and p["n"] == num), None)
+        for q, need in qs.items():
+            if k and q in src and all(i["id"] != q for i in per.get(k, [])):
+                it = src[q]
+                note = "<p>（%sを学んでから解く問題）</p>\n" % need if need else ""
+                per.setdefault(k, []).append({**it, "adv": False, "q": note + it["q"]})
     for p in props:                                        # 数学Bの前に Σ が出てくる解答には意味を添える
         if p["subj"] in ("数学Ⅰ", "数学A", "数学Ⅱ"):
             per_p = per.get(p["id"], [])
