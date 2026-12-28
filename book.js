@@ -562,12 +562,12 @@ function mapSide(){
   const l=label(p),weak=[...ancestors(p.id)].filter(a=>marks[a]!=='o');
   const li=id=>{const q=byId[id];if(!q)return '';const L=label(q);return `<li><a data-go="${q.id}">${q.subj!==p.subj?esc(short(q.subj))+' ':''}${esc(L.b)} ${esc(L.t)}</a>${marks[q.id]?' '+SYM[marks[q.id]]:''}</li>`};
   el.innerHTML=`<div class="kind">${esc(p.subj)}${p.adv?'・発展':''}</div><h3>${esc(l.b)}<br>${esc(l.t)}</h3>${ktHas(p)?(k=>`<a class="go kt" href="#/c/${p.id}">確認テスト${k?`<span>○${k[0]}/${k[1]}</span>`:''}</a>`)(ktDone(p)):''}${ktHas(p)&&p.nqa?(k=>`<a class="go kt" href="#/c/${p.id}/a">発展の確認テスト<span>${k?`○${k[0]}/${k[1]}`:p.nqa+'問'}</span></a>`)(KTest.done({id:p.id},true)):''}${mkBtns(p.id)}
-   ${p.cue?`<div class="kind">こんなとき</div><div class="scene">${esc(p.cue)}</div>`:p.scene?`<div class="kind">使う場面</div><div class="scene">${esc(p.scene)}</div>`:''}
+   ${p.scene?`<div class="kind">使う場面</div><div class="scene">${esc(p.scene)}</div>`:''}
    <a class="go" href="#/q/${p.id}">${p.ex||p.nq?'解説と例題を見る':'解説を見る'}</a>${p.at?`<a class="go" href="#/p/${p.id}">教科書で読む</a>`:''}${p.ref?`<a class="go" href="#/r/${p.id}">参考書で読む</a>`:''}
    <div class="kind">この命題が使っているもの</div><ul>${p.par.length?p.par.map(li).join(''):'<li>なし（土台）</li>'}</ul>
    <div class="kind">この命題を使うもの</div><ul>${p.kids.length?p.kids.map(li).join(''):'<li>なし</li>'}</ul>
    ${(marks[p.id]==='x'||marks[p.id]==='t')&&weak.length?`<p class="hint">まだ○でない前提が ${weak.length} 件あります（マップ上で黄色い枠）。前提から見直すとつまずきが取れやすくなります。</p>`:''}`;
-  if(p.scene||p.cue)typeset(el.querySelector('.scene'));
+  if(p.scene)typeset(el.querySelector('.scene'));
   showEx(p.id);
 }
 const pcache={};

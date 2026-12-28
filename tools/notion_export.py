@@ -949,8 +949,6 @@ def joseki_polish(props):
         p["short"] = c.get("short") or plain_math(re.sub(r"^入試定石[\d.a-z]+[\s　]*", "", re.sub(r"<[^>]+>", "", h[h.find(">", i) + 1:e - 5])))
         j = min([k for k in (h.find("<h3", e), h.find("<h2", e), len(h)) if k > 0])
         s = re.sub(r'<p class="cue">.*?</p>\n?|<figure class="jf">.*?</figure>\n?', "", h[e:j], flags=re.S)
-        if c.get("cue"):
-            s = '\n<p class="cue"><b>こんなとき</b>%s</p>\n' % html.escape(c["cue"]) + s.lstrip("\n")
         if c.get("fig"):
             fg = '<figure class="jf"><img src="figs/ref/%s.svg" alt="" loading="lazy"><figcaption>%s</figcaption></figure>\n' % (c["fig"], html.escape(c["cap"]))
             k = s.find("<b>使う場面</b>")
