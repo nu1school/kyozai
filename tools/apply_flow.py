@@ -79,7 +79,8 @@ def main(names):
     for name in names:
         D = parse(open(os.path.join(HERE, "flow", name)).read()); page = {}
         for n, d in D.items():
-            p = J[n]; rid, a = p["ref"]; subj = p["subj"]
+            p = J.get(n) or dict(zip(("ref1", "subj", "ref0"), n.split()))   # 台帳に番号のない定石は「@見出しID 科目 ページID」
+            rid, a = p.get("ref") or (p["ref0"], "h-" + p["ref1"]); subj = p["subj"]
             try:
                 L = page.get(rid) or page.setdefault(rid, N.children(rid))
                 i = next(i for i, b in enumerate(L) if N.nid(b["id"]) == a[2:])
