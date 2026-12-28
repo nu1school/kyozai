@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(HERE, "..", "data", "props.json")))
 J = {p["n"]: p for p in P if p["k"] == "入試定石"}
 K = {(p["subj"], p["k"] + p["n"]): p for p in P}
+NAME = {p["id"]: p["name"] for p in P}
 HEAD = {"1": "まず書いてみる", "2": "出てきた形と，残った条件", "3": "ここで打つ一手", "4": "ほかの問題でも使える形にする"}
 
 def parse(t):
@@ -56,6 +57,11 @@ def txt(b):
 
 def norm(t): return t.replace(" ", "").replace("\\dfrac", "\\frac").replace("\\displaystyle", "")
 
+def plain(x):
+    """書きこむ段落を txt と同じ形の文字にする（リンクは題名になるので，番号の部分だけで比べない）"""
+    if x["type"] == "equation": return "$$" + x["equation"]["expression"]
+    return "".join("$" + r["equation"]["expression"] + "$" if r["type"] == "equation" else NAME.get(r["mention"]["page"]["id"], "") if r["type"] == "mention" else r["text"]["content"] for r in x[x["type"]]["rich_text"])
+
 def blocks(d, subj):
     out = []
     for h, L in d["s"]:
@@ -87,6 +93,10 @@ def main(names):
                         if txt(b).strip():
                             N.api("PATCH", "blocks/" + b["id"], {"callout": {"rich_text": []}})
                         new = blocks(d, subj)
+                        if len(new) == len(ch) and all(x["type"] == c["type"] for x, c in zip(new, ch)) and HEAD["1"] in head:   # 前に書いた文章の直しは，変わった段落だけ
+                            for x, c in zip(new, ch):
+                                if norm(plain(x)) != norm(txt(c)): N.api("PATCH", "blocks/" + c["id"], {x["type"]: x[x["type"]]})
+                            done = True; continue
                         N.api("PATCH", "blocks/%s/children" % b["id"], {"children": new})
                         for c in ch: N.api("DELETE", "blocks/" + c["id"])
                         done = True; continue

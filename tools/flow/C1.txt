@@ -52,7 +52,7 @@ $|\vec a|=|\vec b|=1$，$\vec a\cdot\vec b=-\dfrac12$ から，なす角は $\df
 #1
 大きさなので2乗して，内積で展開する（[[定石1.1.29]]）。$|\vec a+t\vec b|^2=t^2+2pt+4$ となる。
 #2
-$t$ の2次関数なので，平方完成すると軸は $t=-p$ である。使っていないのは $t\geqq0$ で，軸がこの範囲に入るかどうかは，$p$ の符号で決まる。
+$t$ の2次関数なので，平方完成すると軸は $t=-p$ である。残る手がかりは $t\geqq0$ で，軸がこの範囲に入るかどうかは，$p$ の符号で決まる。
 #3
 $p<0$ なら軸で，$p\geqq0$ なら端の $t=0$ で最小になる。$p=2\cos\theta$ なので，$p<0$ はなす角が鈍角のとき，$p\geqq0$ は直角か鋭角のときである。
 #4
@@ -72,7 +72,7 @@ D が，A，B，C のどの点と向かい合うかで3通りに分ける。そ�
 #1
 等式には4つのベクトルがあり，P がどこにあるかで値が変わる。展開しても，四角形の形はすぐには見えない。
 #2
-使っていないのは，どの点 P でも成り立つことである。P は自由に選んでよいので，式が簡単になる所に置ける。
+ここで使えるのは，どの点 P でも成り立つことである。P は自由に選んでよいので，式が簡単になる所に置ける。
 #3
 P を A に重ねると $\overrightarrow{\mathrm{AP}}=\vec0$ となり，$\overrightarrow{\mathrm{BA}}\cdot\overrightarrow{\mathrm{DA}}=0$ から角 A が直角だと分かる（[[定理1.1.24]]）。B，C，D に重ねれば，ほかの角も直角になり，長方形に決まる。
 #4
@@ -102,7 +102,7 @@ $a\overrightarrow{\mathrm{PA}}+b\overrightarrow{\mathrm{PB}}+c\overrightarrow{\m
 #1
 重心なので $\overrightarrow{\mathrm{AG}}=\dfrac13\overrightarrow{\mathrm{AB}}+\dfrac13\overrightarrow{\mathrm{AC}}$ である。示したい式には AD と AE の長さがあるので，$\overrightarrow{\mathrm{AD}}=p\overrightarrow{\mathrm{AB}}$，$\overrightarrow{\mathrm{AE}}=q\overrightarrow{\mathrm{AC}}$ とおく。
 #2
-直線の向きが決まっていないので，$p$ も $q$ も1つに決まらない。使っていないのは，G が直線 DE の上にあることである。
+直線の向きが決まっていないので，$p$ も $q$ も1つに決まらない。残っている条件は，G が直線 DE の上にあることである。
 #3
 $\overrightarrow{\mathrm{AG}}$ を $\overrightarrow{\mathrm{AD}}$ と $\overrightarrow{\mathrm{AE}}$ で書き直すと，$\dfrac1{3p}\overrightarrow{\mathrm{AD}}+\dfrac1{3q}\overrightarrow{\mathrm{AE}}$ となる。直線 DE の上にあるので係数の和は1で（[[定理1.2.7]]），$\dfrac1p+\dfrac1q=3$ という関係が出る。
 #4
@@ -122,7 +122,7 @@ $s$ の付いた所と $t$ の付いた所でまとめ直す。$s(\vec a+\vec b)
 #1
 示すのは，AH と BC，BH と CA が垂直なことである。$\overrightarrow{\mathrm{AH}}=\vec h-\vec a=\vec b+\vec c$，$\overrightarrow{\mathrm{BC}}=\vec c-\vec b$ と書ける。
 #2
-内積をとると $|\vec c|^2-|\vec b|^2$ になる。使っていないのは，O が外接円の中心であることで，$|\vec a|=|\vec b|=|\vec c|$ がここで効く。
+内積をとると $|\vec c|^2-|\vec b|^2$ になる。まだ使っていないのは，O が外接円の中心であることで，$|\vec a|=|\vec b|=|\vec c|$ がここで効く。
 #3
 2乗の差が $0$ になるので，AH と BC は垂直である（[[定理1.1.24]]）。BH と CA も同じように計算できる。重心は $\overrightarrow{\mathrm{OG}}=\dfrac13(\vec a+\vec b+\vec c)$ なので，$\overrightarrow{\mathrm{OH}}=3\overrightarrow{\mathrm{OG}}$ も分かる。
 #4
@@ -132,7 +132,7 @@ $s$ の付いた所と $t$ の付いた所でまとめ直す。$s(\vec a+\vec b)
 #1
 図をかき，A と Q を結ぶ。対称なので，直線 OP は線分 AQ を垂直に2等分する。その交点を M とおく。
 #2
-Q を直接おくと未知数が2つになる。M なら，直線 OP の上にあることから $\overrightarrow{\mathrm{OM}}=k\overrightarrow{\mathrm{OP}}$ と，1文字で書ける。使っていないのは，AM と OP が垂直なことである。
+Q を直接おくと未知数が2つになる。M なら，直線 OP の上にあることから $\overrightarrow{\mathrm{OM}}=k\overrightarrow{\mathrm{OP}}$ と，1文字で書ける。残る手がかりは，AM と OP が垂直なことである。
 #3
 $\overrightarrow{\mathrm{AM}}\cdot\overrightarrow{\mathrm{OP}}=0$ から $k=\dfrac{15}{16}$ と決まる（[[定理1.1.24]]）。M は AQ の中点なので，$\overrightarrow{\mathrm{OQ}}=\overrightarrow{\mathrm{OA}}+2\overrightarrow{\mathrm{AM}}$ で Q が出る。
 #4
@@ -142,7 +142,7 @@ $\overrightarrow{\mathrm{AM}}\cdot\overrightarrow{\mathrm{OP}}=0$ から $k=\dfr
 #1
 H の座標を $(p,\ q)$ とおくと，$2p+3q-3=0$ が1本できる。未知数は2つなので，もう1本要る。
 #2
-使っていないのは，AH が直線に垂直なことである。直線 $2x+3y-3=0$ の係数からできる $(2,\ 3)$ は，この直線に垂直なベクトルになっている（[[定理1.2.20]]）。
+ここで使えるのは，AH が直線に垂直なことである。直線 $2x+3y-3=0$ の係数からできる $(2,\ 3)$ は，この直線に垂直なベクトルになっている（[[定理1.2.20]]）。
 #3
 $\overrightarrow{\mathrm{AH}}=k(2,\ 3)$ とおけば，H は $(4+2k,\ 7+3k)$ と1文字で書ける。直線の式に代入して $k=-2$ となる。
 #4
@@ -202,7 +202,7 @@ $\overrightarrow{\mathrm{ED}}=k(1,\ 2,\ 2)$ とおき，平面の式に代入し
 #1
 A，B，C はどれも $z=1$ なので，三角形は平面 $z=1$ の上にある。平面全体なら，O に最も近い点は，垂線の足 $\mathrm{H}(0,\ 0,\ 1)$ である。
 #2
-使っていない条件は，P が三角形の周と内部しか動けないことである。平面の上で位置を調べると，H は直線 AB の外側にあり，三角形に入っていない。
+残っている条件は，P が三角形の周と内部しか動けないことである。平面の上で位置を調べると，H は直線 AB の外側にあり，三角形に入っていない。
 #3
 $\mathrm{OP}^2=\mathrm{OH}^2+\mathrm{HP}^2$ なので，H に最も近い三角形の点を探せばよい。平面の上の問題になり，H から AB に下ろした垂線の足が線分 AB に入ることを確かめて，そこで最小とする。
 #4
@@ -232,7 +232,7 @@ A，B，C の3点が動くので，1点ずつ角でおくと文字が多い。�
 #1
 $\overrightarrow{\mathrm{AC}}=\overrightarrow{\mathrm{AB}}+\overrightarrow{\mathrm{BC}}$ としても，$\overrightarrow{\mathrm{BC}}$ が $\vec a$，$\vec b$ で書けない。別の道で C まで行けないかを探す。
 #2
-使っていないのは，対角線の長さが与えられていることである。正五角形をかくと，対角線 EC は辺 AB と平行になっている。平行なら，$\overrightarrow{\mathrm{EC}}$ は $\vec a$ の実数倍で書ける。
+まだ使っていないのは，対角線の長さが与えられていることである。正五角形をかくと，対角線 EC は辺 AB と平行になっている。平行なら，$\overrightarrow{\mathrm{EC}}$ は $\vec a$ の実数倍で書ける。
 #3
 $\overrightarrow{\mathrm{EC}}=\dfrac{1+\sqrt5}2\vec a$ なので，A から E を通って C へ行けばよい。$\overrightarrow{\mathrm{AC}}=\vec b+\dfrac{1+\sqrt5}2\vec a$ となる。
 #4
@@ -262,7 +262,7 @@ $t$ が決まらない点や，もとの点がとれない所があれば除く�
 #1
 実数であることを示すので，$w=\overline w$ を目標にする（[[系2.1.4]]）。$\overline w=\dfrac{(1+\overline\alpha)(1+\overline\beta)}{1+\overline\alpha\,\overline\beta}$ となる。
 #2
-$\overline\alpha$，$\overline\beta$ が残っていて，$w$ と比べられない。使っていない条件は，$|\alpha|=|\beta|=1$ である。
+$\overline\alpha$，$\overline\beta$ が残っていて，$w$ と比べられない。残る手がかりは，$|\alpha|=|\beta|=1$ である。
 #3
 $|\alpha|^2=\alpha\overline\alpha=1$ なので，$\overline\alpha=\dfrac1\alpha$ と書ける（[[定理2.1.6]]）。$\overline\beta$ も同じように置きかえ，分母と分子に $\alpha\beta$ を掛けると，$w$ にもどる。
 #4
@@ -282,7 +282,7 @@ $\overline w$ の係数をそろえて引き，$\overline w$ を消す。残っ�
 #1
 $z+z^2=w+w^2$ を移項して因数分解すると，$(z-w)(z+w+1)=0$ となる。$z\neq w$ なので $z+w+1=0$ である。
 #2
-和が $0$ という式だけでは，$z$ も $w$ も決まらない。使っていないのは $|z|=|w|=1$ で，$1$ も合わせると，絶対値が1の3つの数の和が $0$ になっている。
+和が $0$ という式だけでは，$z$ も $w$ も決まらない。ここで使えるのは $|z|=|w|=1$ で，$1$ も合わせると，絶対値が1の3つの数の和が $0$ になっている。
 #3
 絶対値が等しいので，3点は原点を中心とする円の上にあり，原点が外心になる。和が $0$ なので，重心も原点である（[[系2.2.2]]）。外心と重心が同じになるのは正三角形なので，$z$，$w$ は，$1$ を $\pm\dfrac23\pi$ 回した点に決まる。
 #4
@@ -342,7 +342,7 @@ $P(x)$ は $x^2$ の3次式なので，$x_k$ は $Q(x)=0$ の解になる。3つ
 #1
 $\alpha=\dfrac{1+\sqrt3i}2$ を代入して5つの因数を掛けることもできるが，$n$ 乗根になると手に負えない。
 #2
-使っていないのは，$1,\ \alpha,\ \cdots,\ \alpha^5$ が $z^6=1$ の6つの解であることである（[[定理2.1.19]]）。$z^6-1=(z-1)(z-\alpha)\cdots(z-\alpha^5)$ と書けて，$z=1$ とすれば求める積が見えるが，左辺も $z-1$ も $0$ になってしまう。
+残っている条件は，$1,\ \alpha,\ \cdots,\ \alpha^5$ が $z^6=1$ の6つの解であることである（[[定理2.1.19]]）。$z^6-1=(z-1)(z-\alpha)\cdots(z-\alpha^5)$ と書けて，$z=1$ とすれば求める積が見えるが，左辺も $z-1$ も $0$ になってしまう。
 #3
 先に両辺を $z-1$ で割る。左辺は $z^5+z^4+z^3+z^2+z+1$ になるので，$z=1$ を代入すると6になる。
 #4
@@ -442,7 +442,7 @@ $\dfrac1{\overline z}=\dfrac z{|z|^2}$ は，$z$ と同じ向きで，絶対値�
 #1
 $\mathrm{P}(p,\ q)$ とおくと，$\mathrm{AP}^2=(p-m)^2+q^2$ となる。楕円の式で $q^2$ を消すと，$p$ の2次式になる。
 #2
-平方完成すると，軸は $p=\dfrac95m$ である。使っていないのは，P が楕円の上にあるので $-3\leqq p\leqq3$ しか動けないことである。
+平方完成すると，軸は $p=\dfrac95m$ である。まだ使っていないのは，P が楕円の上にあるので $-3\leqq p\leqq3$ しか動けないことである。
 #3
 軸がこの範囲の左の外，中，右の外のどこにあるかで分ける（[[数学Ⅰ 定理2.2.2]]）。中なら軸で，外なら軸に近い端で最小になる。
 #4
@@ -492,7 +492,7 @@ $y$ 軸に平行な接線を忘れない。双曲線では，漸近線と平行�
 #1
 円 C が少し転がった図をかく。P の動きを直接追うと，進む動きと回る動きが混ざって分からない。
 #2
-2つの動きに分ける。中心 C は，半径 $\dfrac34a$ の円の上を回るだけなので，$\theta$ で書ける。残りは C から見た P の向きで，使っていないのは，滑らずに転がるという条件である。
+2つの動きに分ける。中心 C は，半径 $\dfrac34a$ の円の上を回るだけなので，$\theta$ で書ける。残りは C から見た P の向きで，残る手がかりは，滑らずに転がるという条件である。
 #3
 滑らないので，触れた弧の長さは等しい。$a\theta=\dfrac a4\alpha$ から，回った角は $\alpha=4\theta$ である。内側を転がる円は逆向きに回るので，$\overrightarrow{\mathrm{CP}}$ の向きは $\theta-4\theta=-3\theta$ となる。$\overrightarrow{\mathrm{OP}}=\overrightarrow{\mathrm{OC}}+\overrightarrow{\mathrm{CP}}$ で足す。
 #4
@@ -502,7 +502,7 @@ $y$ 軸に平行な接線を忘れない。双曲線では，漸近線と平行�
 #1
 PF の長さを座標で書くと，$\sqrt{(x_1-1)^2+y_1{}^2}$ と根号が付く。接線までの距離にも根号が出るので，このまま比べるのは大変である。
 #2
-使っていないのは，P が楕円の上にあることである。$y_1{}^2=3-\dfrac34x_1{}^2$ を代入すると，根号の中が $\left(2-\dfrac{x_1}2\right)^2$ と，ちょうど平方になる。
+ここで使えるのは，P が楕円の上にあることである。$y_1{}^2=3-\dfrac34x_1{}^2$ を代入すると，根号の中が $\left(2-\dfrac{x_1}2\right)^2$ と，ちょうど平方になる。
 #3
 根号が外れて $\mathrm{PF}=2-\dfrac{x_1}2$，$\mathrm{PF}+\mathrm{PF'}=4$ から $\mathrm{PF'}=2+\dfrac{x_1}2$ となる。垂線の長さも $x_1$ の1次式で書けるので，比がすぐに比べられる。
 #4
