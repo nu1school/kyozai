@@ -74,9 +74,21 @@ def walk(bs):
         if b.get("has_children") and b["type"] not in ("child_page", "synced_block"):
             yield from walk(N.children(b["id"]))
 
+def sweep(rid):
+    """ページ全体から「入試定石x.y の手順n」の「の手順n」を外す"""
+    for c in walk(N.children(rid)):
+        t = c["type"]; rt = c.get(t, {}).get("rich_text") if isinstance(c.get(t), dict) else None
+        if not rt or "の手順" not in txt(c): continue
+        old = txt(c)
+        for x in rt:
+            if x["type"] == "text": x["text"]["content"] = re.sub(r"((?:入試定石|基本)[\d.a-z]+)\s*の手順[\d，・と〜～]+", r"\1", x["text"]["content"])
+        N.api("PATCH", "blocks/" + c["id"], {t: {"rich_text": [{k: v for k, v in x.items() if k in ("type", "text", "equation", "mention", "annotations")} for x in rt]}})
+        print("外した", old[:60], flush=True)
+
 def main(names):
     bad = []
     for name in names:
+        if name.startswith("SWEEP"): sweep(name[5:]); continue
         D = parse(open(os.path.join(HERE, "flow", name)).read()); page = {}
         for n, d in D.items():
             p = J.get(n) or dict(zip(("ref1", "subj", "ref0"), n.split()))   # 台帳に番号のない定石は「@見出しID 科目 ページID」
