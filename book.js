@@ -199,8 +199,15 @@ function viewIndex(){
     s.chapters.map(c=>`<details><summary>${esc(c.title)}</summary><ol>${
       c.sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title)}<span class="cnt">${(n=>n?n+'命題':'')((x.props||[]).filter(q=>byId[q]&&!byId[q].g).length)}</span></a>${ktLink(x.id)}</li>`).join('')
     }</ol></details>`).join('')}</div></section>`).join('')}</div>
-    ${ref.length?`<h2 class="bk-h">入試定石の参考書</h2><p class="bk-lead">教科書の章を学び終えたあとに読むものです。章の番号は教科書とそろえてあります。</p><p class="bk-lead"><a class="bk-g" href="#/g">考え方でまとめた入試定石を見る</a></p><div class="bk-subj">${ref.map(s=>`<section class="bk-sbox"><div><h2>${esc(s.title.replace('入試定石 ',''))}</h2><ol>${s.chapters[0].sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title.replace(/^数学\S+\s+/,''))}</a></li>`).join('')}</ol></div></section>`).join('')}</div>`:''}</div>`);
+    ${ref.length?`<h2 class="bk-h">入試定石の参考書</h2><p class="bk-lead">教科書の章を学び終えたあとに読むものです。章の番号は教科書とそろえてあります。</p><p class="bk-lead"><a class="bk-g" href="#/h">はじめに　問題の解き方</a></p><p class="bk-lead"><a class="bk-g" href="#/g">考え方でまとめた入試定石を見る</a></p><div class="bk-subj">${ref.map(s=>`<section class="bk-sbox"><div><h2>${esc(s.title.replace('入試定石 ',''))}</h2><ol>${s.chapters[0].sections.map(x=>`<li><a href="#/t/${x.id}">${esc(x.title.replace(/^数学\S+\s+/,''))}</a></li>`).join('')}</ol></div></section>`).join('')}</div>`:''}</div>`);
   window.scrollTo(0,0);
+}
+
+// ---- 参考書のはじめに ----
+async function viewIntro(){
+  let d;try{d=await getJSON('data/book/intro.json')}catch(e){return msg('はじめにを読み込めませんでした。')}
+  shell('t',`<div class="bk-one"><article class="sheet"><div class="crumb"><a href="#/t">教科書</a> › 入試定石の参考書</div><h1>問題の解き方</h1>${await body(d)}</article></div>`);
+  typeset($('book'));window.scrollTo(0,0);
 }
 
 // ---- 考え方でまとめた入試定石 ----
@@ -609,13 +616,14 @@ let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>
 
 // ---- 入口 ----
 document.addEventListener('click',e=>{const b=e.target.closest('#book .mk button');if(b){e.preventDefault();setMark(b.closest('.mk').dataset.id,b.dataset.v)}});
-const handles=h=>/^#\/(t|m|p|r|q|c|b|g)(\/|$)/.test(h);
+const handles=h=>/^#\/(t|m|p|r|q|c|b|g|h)(\/|$)/.test(h);
 async function route(h){
   $('book').hidden=false;
   if(!toc){msg('読み込み中…');try{await load()}catch(e){msg('教科書のデータを読み込めませんでした。通信できる場所で開き直してください。');return}}
-  const [,kind,id,sub]=h.match(/^#\/(t|m|p|r|q|c|b|g)\/?([^/]*)\/?([^/]*)/)||[];
+  const [,kind,id,sub]=h.match(/^#\/(t|m|p|r|q|c|b|g|h)\/?([^/]*)\/?([^/]*)/)||[];
   if(kind==='b')return viewColumn(id);
   if(kind==='g')return viewGroups();
+  if(kind==='h')return viewIntro();
   if(kind==='q')return viewProp(id,sub==='r');
   if(kind==='c')return viewTest(id,sub==='a');
   if(kind==='r'){const p=byId[id];if(p&&p.ref)return viewSection(p.ref[0],p.ref[1]);return msg('参考書にまだ載っていません。')}
