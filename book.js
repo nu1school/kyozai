@@ -375,6 +375,11 @@ async function viewSection(id,focus){
       });
       // 最後の列（命題DBの番号）は，最初の列の番号と同じなので出さない
       [...tb.rows].forEach(r=>r.cells.length>2&&r.lastElementChild.remove());
+      [...tb.rows].forEach(r=>{
+        const c=r.cells[0],n=c.textContent.trim(),z=r.cells[r.cells.length-1];if(!/^(数学. ?)?(入試定石|定石)/.test(n))return;
+        c.textContent=n.replace('入試定石','');c.style.whiteSpace='nowrap';
+        if(z!==c&&z.childElementCount===0)z.textContent=z.textContent.split('，').filter(x=>x.trim()!==n).join('，');
+      });
     }
     if(window.KyozaiFigs)window.KyozaiFigs(sheet,d);
     typeset(sheet);
