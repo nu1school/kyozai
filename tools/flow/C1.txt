@@ -1,6 +1,6 @@
 @C-1
 #1
-(1)は，なす角を $\theta$ とすると $\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta$ なので，$-1\leqq\cos\theta\leqq1$ からすぐに出る。(2)も同じように始めたいが，$|\vec a+\vec b|$ は，そのままでは計算できない。
+(1)は，なす角を $\theta$ とすると $\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta$ なので，$-1\leqq\cos\theta\leqq1$ からすぐに出る。(2)も同じように始めたいが，$|\vec a+\vec b|$ は，そのままでは計算できない。$\vec a=(1,\ 0)$，$\vec b=(0,\ 1)$ なら，$0\leqq\sqrt2\leqq2$ で成り立っている。
 #2
 ベクトルの大きさは，2乗すると内積で書ける（[[系1.1.28]]）。$(|\vec a|+|\vec b|)^2-|\vec a+\vec b|^2=2(|\vec a||\vec b|-\vec a\cdot\vec b)$ となり，残ったのは内積だけである。まだ使っていないのは，(1)の結果である。
 #3
@@ -100,7 +100,7 @@ $a\overrightarrow{\mathrm{PA}}+b\overrightarrow{\mathrm{PB}}+c\overrightarrow{\m
 面積比は $\triangle\mathrm{PBC}:\triangle\mathrm{PCA}:\triangle\mathrm{PAB}=a:b:c$ となる。頂点の係数が，その向かい側の三角形に対応する。記述では内分点から順に書き，この比は答え合わせに使う。点Pが三角形の外にあるときは，$\overrightarrow{\mathrm{AP}}=x\overrightarrow{\mathrm{AB}}+y\overrightarrow{\mathrm{AC}}$ とおく。面積比は $|1-x-y|:|x|:|y|$ となり，内部の比を絶対値で広げた形になる。
 @C-34
 #1
-重心なので $\overrightarrow{\mathrm{AG}}=\dfrac13\overrightarrow{\mathrm{AB}}+\dfrac13\overrightarrow{\mathrm{AC}}$ である。示したい式には AD と AE の長さがあるので，$\overrightarrow{\mathrm{AD}}=p\overrightarrow{\mathrm{AB}}$，$\overrightarrow{\mathrm{AE}}=q\overrightarrow{\mathrm{AC}}$ とおく。
+DE が BC と平行な場合で試すと，G は中線を $2:1$ に分けるので，$\dfrac12+\dfrac12=1$ となって成り立つ。重心なので $\overrightarrow{\mathrm{AG}}=\dfrac13\overrightarrow{\mathrm{AB}}+\dfrac13\overrightarrow{\mathrm{AC}}$ である。示したい式には AD と AE の長さがあるので，$\overrightarrow{\mathrm{AD}}=p\overrightarrow{\mathrm{AB}}$，$\overrightarrow{\mathrm{AE}}=q\overrightarrow{\mathrm{AC}}$ とおく。
 #2
 直線の向きが決まっていないので，$p$ も $q$ も1つに決まらない。残っている条件は，G が直線 DE の上にあることである。
 #3
@@ -220,7 +220,7 @@ $\mathrm{OA}\perp\mathrm{BC}$ は $\vec a\cdot\vec c=\vec a\cdot\vec b$，$\math
 示すことも同じ文字で先に書いておくと，条件のどれを使えばよいかが見える。
 @C-44
 #1
-A，B，C の3点が動くので，1点ずつ角でおくと文字が多い。中心 O を始点にすると，$|\vec a|=|\vec b|=|\vec c|=1$ となり，$\mathrm{AB}^2=2-2\vec a\cdot\vec b$ と書ける。
+正三角形なら，どの辺も $\sqrt3$ で和は $9$ になる。AB が直径で C が弧の真ん中なら，$4+2+2=8$ である。正三角形のときが最大になりそうである。A，B，C の3点が動くので，1点ずつ角でおくと文字が多い。中心 O を始点にすると，$|\vec a|=|\vec b|=|\vec c|=1$ となり，$\mathrm{AB}^2=2-2\vec a\cdot\vec b$ と書ける。
 #2=出てきた形
 3つを足すと，$6-2(\vec a\cdot\vec b+\vec b\cdot\vec c+\vec c\cdot\vec a)$ となる。3つの内積の和は，$|\vec a+\vec b+\vec c|^2$ を展開したときに出てくる形である。
 #3
@@ -250,7 +250,7 @@ P は直線 LQ の上にあるので $\overrightarrow{\mathrm{OP}}=\overrightarr
 $t$ が決まらない点や，もとの点がとれない所があれば除く。
 @C-47
 #1
-中点なので $\overrightarrow{\mathrm{OM}}=\dfrac12\overrightarrow{\mathrm{OP}}+\dfrac12\overrightarrow{\mathrm{OQ}}$ と書ける。P と Q が別々に動くので，M の動きが一度には見えない。
+中点なので $\overrightarrow{\mathrm{OM}}=\dfrac12\overrightarrow{\mathrm{OP}}+\dfrac12\overrightarrow{\mathrm{OQ}}$ と書ける。P と Q が別々に動くので，M の動きが一度には見えない。端の位置で試すと，$\mathrm{P}(-1,\ 0)$，$\mathrm{Q}(1,\ 0)$ なら M は原点，$\mathrm{P}(1,\ 0)$，$\mathrm{Q}(7,\ 0)$ なら M は $(4,\ 0)$ である。
 #2
 2点は独立に動くので，1つずつ動かしてもよい。Q を止めておけば，動くのは $\dfrac12\overrightarrow{\mathrm{OP}}$ だけになり，M は半径 $\dfrac12$ の円をかく。
 #3
@@ -260,7 +260,7 @@ $t$ が決まらない点や，もとの点がとれない所があれば除く�
 円どうしなら，答えは2つの円にはさまれた部分か円の内部になる。どちらの半径も等しいときは，真ん中の穴がなくなる。線分どうしなら平行四辺形になる。内分点や差 $\overrightarrow{\mathrm{OP}}-\overrightarrow{\mathrm{OQ}}$ でも同じように動かす。動くものが3つなら，2つでできた図形を3つ目でさらに動かす。
 @C-12
 #1
-実数であることを示すので，$w=\overline w$ を目標にする（[[系2.1.4]]）。$\overline w=\dfrac{(1+\overline\alpha)(1+\overline\beta)}{1+\overline\alpha\,\overline\beta}$ となる。
+$\alpha=1$，$\beta=i$ を入れると $\dfrac{2(1+i)}{1+i}=2$ で，たしかに実数になる。実数であることを示すので，$w=\overline w$ を目標にする（[[系2.1.4]]）。$\overline w=\dfrac{(1+\overline\alpha)(1+\overline\beta)}{1+\overline\alpha\,\overline\beta}$ となる。
 #2
 $\overline\alpha$，$\overline\beta$ が残っていて，$w$ と比べられない。残る手がかりは，$|\alpha|=|\beta|=1$ である。
 #3
@@ -320,7 +320,7 @@ $\beta-1$ のかく円を，原点のまわりに1周回す。円の上の点の
 原点が円の外にあることを先に確かめる。中にあれば，偏角はすべての値をとる。
 @C-15
 #1
-ふつうの不等式のように分母を払いたくなる。しかし，$z$ は複素数なので，正か負かを言えず，不等号の両辺に掛けることができない。
+$z=1,\ 2$ を入れると $z+\dfrac4z=5,\ 4$ で，条件に合う。$z=i$ なら $-3i$ となり，大小を比べられない。ふつうの不等式のように分母を払いたくなる。しかし，$z$ は複素数なので，正か負かを言えず，不等号の両辺に掛けることができない。
 #2
 大小を比べられるのは実数だけである。$2\leqq z+\dfrac4z\leqq5$ と書かれていることから，$z+\dfrac4z$ は実数だと分かる。これが隠れた条件になる。
 #3
@@ -340,7 +340,7 @@ $P(x)$ は $x^2$ の3次式なので，$x_k$ は $Q(x)=0$ の解になる。3つ
 解がすべて異なり，個数が次数と同じであることを必ず確かめる。
 @C-22
 #1
-$\alpha=\dfrac{1+\sqrt3i}2$ を代入して5つの因数を掛けることもできるが，$n$ 乗根になると手に負えない。
+(2)のような積を，角の数が少ない場合で試す。正方形なら $(1-i)\{1-(-1)\}\{1-(-i)\}=4$ で，角の数と同じになる。$\alpha=\dfrac{1+\sqrt3i}2$ を代入して5つの因数を掛けることもできるが，$n$ 乗根になると手に負えない。
 #2
 残っている条件は，$1,\ \alpha,\ \cdots,\ \alpha^5$ が $z^6=1$ の6つの解であることである（[[定理2.1.19]]）。$z^6-1=(z-1)(z-\alpha)\cdots(z-\alpha^5)$ と書けて，$z=1$ とすれば求める積が見えるが，左辺も $z-1$ も $0$ になってしまう。
 #3
@@ -440,7 +440,7 @@ $\dfrac1{\overline z}=\dfrac z{|z|^2}$ は，$z$ と同じ向きで，絶対値�
 正三角形なら高さが底辺の半分の $\sqrt3$ 倍，直角三角形なら高さが底辺の半分に等しい。虚数解をもつ条件に合うかを，最後に確かめる。
 @C-17
 #1
-$\mathrm{P}(p,\ q)$ とおくと，$\mathrm{AP}^2=(p-m)^2+q^2$ となる。楕円の式で $q^2$ を消すと，$p$ の2次式になる。
+A の位置を変えてみる。$m=0$ なら最も近いのは短軸の端 $(0,\ \pm2)$，$m=3$ なら $(3,\ 0)$ そのもので，近い点は $m$ によって変わる。$\mathrm{P}(p,\ q)$ とおくと，$\mathrm{AP}^2=(p-m)^2+q^2$ となる。楕円の式で $q^2$ を消すと，$p$ の2次式になる。
 #2
 平方完成すると，軸は $p=\dfrac95m$ である。まだ使っていないのは，P が楕円の上にあるので $-3\leqq p\leqq3$ しか動けないことである。
 #3
@@ -500,7 +500,7 @@ $y$ 軸に平行な接線を忘れない。双曲線では，漸近線と平行�
 向きは，中心から接点へ向かう方向を基準にする。円の内側を転がるなら $\theta-\alpha$，外側なら $\pi+\theta+\alpha$ になる。
 @C-49
 #1
-PF の長さを座標で書くと，$\sqrt{(x_1-1)^2+y_1{}^2}$ と根号が付く。接線までの距離にも根号が出るので，このまま比べるのは大変である。
+P が $(2,\ 0)$ なら，PF は $1$，$\mathrm{PF}^\prime$ は $3$ と簡単な数になる。ほかの点では，PF の長さを座標で書くと，$\sqrt{(x_1-1)^2+y_1{}^2}$ と根号が付く。接線までの距離にも根号が出るので，このまま比べるのは大変である。
 #2
 ここで使えるのは，P が楕円の上にあることである。$y_1{}^2=3-\dfrac34x_1{}^2$ を代入すると，根号の中が $\left(2-\dfrac{x_1}2\right)^2$ と，ちょうど平方になる。
 #3
@@ -520,7 +520,7 @@ $\tan$ の加法定理で差をとると，$\tan\theta=\dfrac t{t^2+2}=\dfrac1{t
 $\dfrac t{t^2+k}$ の形は，$t$ で割って $t+\dfrac kt$ を作る（[[数学Ⅱ 入試定石Ⅱ-57]]）。等号が成り立つ $t$ も書く。
 @C-51
 #1
-P と Q を $(x_1,\ y_1)$，$(x_2,\ y_2)$ とおくと，文字が4つになる。条件は，楕円の上にあることが2つと，垂直なことが1つである。
+P を $(3,\ 0)$，Q を $(0,\ 2)$ にとると，(1)の値は $\dfrac19+\dfrac14=\dfrac{13}{36}$ になる。ほかの位置でも同じ値になるかを調べる。P と Q を $(x_1,\ y_1)$，$(x_2,\ y_2)$ とおくと，文字が4つになる。条件は，楕円の上にあることが2つと，垂直なことが1つである。
 #2
 求めるものは OP と OQ，つまり原点からの長さである。垂直という条件も，原点のまわりの角が $\dfrac\pi2$ 違うというだけである。長さと角で表すなら，極座標が合っている。
 #3
