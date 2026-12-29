@@ -48,3 +48,34 @@ def run(N, dry):
             if not dry: N.api("PATCH", "blocks/" + c["id"], body)
         n += k; print(subj, rid[-6:], k, flush=True)
     print("合計", n)
+
+def ticks(N, rid):
+    """$`x`$ と書いた数式の ` を外す"""
+    from apply_flow import walk
+    n = 0
+    def f(rt):
+        ch = False; out = []
+        for x in rt:
+            if x["type"] == "equation" and "`" in x["equation"]["expression"]:
+                x["equation"]["expression"] = x["equation"]["expression"].strip("`"); ch = True
+            if x["type"] == "text" and "$`" in x["text"]["content"]:
+                ch = True
+                for p in re.split(r"(\$`.*?`\$)", x["text"]["content"]):
+                    if p.startswith("$`"): out.append({"type": "equation", "equation": {"expression": p[2:-2]}})
+                    elif p: out.append({"type": "text", "text": {"content": p}, "annotations": x.get("annotations", {})})
+                continue
+            out.append({k: v for k, v in x.items() if k in ("type", "text", "equation", "mention", "annotations")})
+        return out if ch else None
+    for c in walk(N.children(rid)):
+        t = c["type"]; o = c.get(t)
+        if not isinstance(o, dict): continue
+        if t == "table_row":
+            cells = [(f(x), x) for x in o["cells"]]
+            if not any(a for a, _ in cells): continue
+            body = {t: {"cells": [a or [{k: v for k, v in z.items() if k in ("type", "text", "equation", "mention", "annotations")} for z in b] for a, b in cells]}}
+        else:
+            r = f(o.get("rich_text") or [])
+            if not r: continue
+            body = {t: {"rich_text": r}}
+        N.api("PATCH", "blocks/" + c["id"], body); n += 1
+    print("合計", n)

@@ -115,6 +115,7 @@ def main(names):
     if names == ["RESTORE"]: return restore()
     if names[0].startswith("RENUMBER"):
         import renumber
+        if names[0].startswith("RENUMBER-TICKS:"): return renumber.ticks(N, names[0].split(":")[1])
         return renumber.run(N, names[0].endswith("DRY"))
     for name in names:
         if name.startswith("SWEEP"): sweep(name[5:]); continue
