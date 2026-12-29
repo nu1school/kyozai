@@ -97,7 +97,7 @@ $\dfrac{3\overrightarrow{\mathrm{AB}}+4\overrightarrow{\mathrm{AC}}}8$ は，内
 $\dfrac78\times\dfrac{3\overrightarrow{\mathrm{AB}}+4\overrightarrow{\mathrm{AC}}}7$ と，係数の和でくくる。後ろの部分は BC を $4:3$ に内分する点 D になり（[[定理1.2.3]]），P は AD を $7:1$ に内分する。面積は，底辺の比で順にたどる（[[数学A 定理2.1.12]]）。
 #4
 $a\overrightarrow{\mathrm{PA}}+b\overrightarrow{\mathrm{PB}}+c\overrightarrow{\mathrm{PC}}=\vec0$（$a$，$b$，$c$ は正）で決まる点は，始点をそろえ，係数の和でくくって位置を読む。
-面積比は $\triangle\mathrm{PBC}:\triangle\mathrm{PCA}:\triangle\mathrm{PAB}=a:b:c$ となる。頂点の係数が，その向かい側の三角形に対応する。記述では内分点から順に書き，この比は答え合わせに使う。
+面積比は $\triangle\mathrm{PBC}:\triangle\mathrm{PCA}:\triangle\mathrm{PAB}=a:b:c$ となる。頂点の係数が，その向かい側の三角形に対応する。記述では内分点から順に書き，この比は答え合わせに使う。点Pが三角形の外にあるときは，$\overrightarrow{\mathrm{AP}}=x\overrightarrow{\mathrm{AB}}+y\overrightarrow{\mathrm{AC}}$ とおく。面積比は $|1-x-y|:|x|:|y|$ となり，内部の比を絶対値で広げた形になる。
 @C-34
 #1
 重心なので $\overrightarrow{\mathrm{AG}}=\dfrac13\overrightarrow{\mathrm{AB}}+\dfrac13\overrightarrow{\mathrm{AC}}$ である。示したい式には AD と AE の長さがあるので，$\overrightarrow{\mathrm{AD}}=p\overrightarrow{\mathrm{AB}}$，$\overrightarrow{\mathrm{AE}}=q\overrightarrow{\mathrm{AC}}$ とおく。
@@ -257,7 +257,7 @@ $t$ が決まらない点や，もとの点がとれない所があれば除く�
 次に Q を動かすと，この円の中心が，点 $(2,\ 0)$ を中心とする半径 $\dfrac32$ の円の上を動く。半径 $\dfrac12$ の円が動いて通る所は，点 $(2,\ 0)$ からの距離が $1$ 以上 $2$ 以下の部分である。
 #4
 独立に動く2点から決まる点の範囲は，一方を止めて残りを動かし，できた図形を動かす。中点なら，半径は半分になる。
-円どうしなら，答えは2つの円にはさまれた部分か円の内部になる。どちらの半径も等しいときは，真ん中の穴がなくなる。線分どうしなら平行四辺形になる。
+円どうしなら，答えは2つの円にはさまれた部分か円の内部になる。どちらの半径も等しいときは，真ん中の穴がなくなる。線分どうしなら平行四辺形になる。内分点や差 $\overrightarrow{\mathrm{OP}}-\overrightarrow{\mathrm{OQ}}$ でも同じように動かす。動くものが3つなら，2つでできた図形を3つ目でさらに動かす。
 @C-12
 #1
 実数であることを示すので，$w=\overline w$ を目標にする（[[系2.1.4]]）。$\overline w=\dfrac{(1+\overline\alpha)(1+\overline\beta)}{1+\overline\alpha\,\overline\beta}$ となる。
@@ -427,7 +427,7 @@ P が点 $2$ にあれば $\mathrm{OP}=2$ なので Q は点 $\dfrac12$，P が 
 $\dfrac1{\overline z}=\dfrac z{|z|^2}$ は，$z$ と同じ向きで，絶対値が $\dfrac1{|z|}$ になる。よって $w=\dfrac1{\overline z}$ である。$z=\dfrac1{\overline w}$ と解いて $|z-1|=1$ に代入すると，$|w-1|=|w|$ となり，直線が出る（[[定石2.2.17]]）。
 #4
 同じ半直線の上で $\mathrm{OP}\cdot\mathrm{OQ}=k$ となる移動は，$w=\dfrac k{\overline z}$ と1本の式で表し，$z$ について解いて条件に代入する。
-原点を通る円は直線に，原点を通らない直線は原点を通る円に移る。$z=0$ は除かれているので，$w$ の図形に抜ける点がないかを確かめる。
+原点を通る円は直線に，原点を通らない直線は原点を通る円に移る。$z=0$ は除かれているので，$w$ の図形に抜ける点がないかを確かめる。$\mathrm{OP}\cdot\mathrm{OQ}$ が一定だと書かれていなくても，Qの座標をPの座標で表すと分かることがある。
 @C-27
 #1
 3次方程式なので，$a$ が何でも $0$ になる値を探すと，$z=-2$ が見つかる。残りは $z^2-2z+(4-a)=0$ の2つの解である。
@@ -477,7 +477,7 @@ $m$ の2次方程式になり，2つの解が2本の接線の傾きである。�
 解と係数の関係で $m_1m_2=\dfrac{q^2-8}{p^2-17}=-1$ とすれば，接線を求めなくても $p^2+q^2=25$ が出る（[[数学Ⅱ 定理1.3.12]]）。$p^2=17$ のときは，傾きのない接線があるので，別に調べる。
 #4
 2本の接線の関係を問われたら，傾き $m$ の2次方程式を作り，2つの解の和と積で条件を書く。なす角なら，$\tan$ の加法定理を使う（[[数学Ⅱ 定石3.2.3]]）。
-$y$ 軸に平行な接線を忘れない。双曲線では，漸近線と平行な直線は接線にならないので除く。
+$y$ 軸に平行な接線を忘れない。双曲線では，漸近線と平行な直線は接線にならないので除く。放物線 $y=x^2+ax+b$ に1点から2本の接線を引く問題でも，接点を求めずに傾きだけで進められる。
 @C-20
 #1
 楕円の上の点を $(s,\ t)$ とおいて距離を書くと，$\dfrac{|2s+t-10|}{\sqrt5}$ となる。$s$ と $t$ は楕円の式でしかつながっていない。

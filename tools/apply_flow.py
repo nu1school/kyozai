@@ -102,11 +102,20 @@ def restore():
             left.pop((rid, sq(txt(c))) if (rid, sq(txt(c))) in left else next(k for k in left if left[k] is v)); print("戻した", flush=True)
     for k in left: print("×残り", k[1][:80])
 
+def scenes(name):
+    """場> 番号|||文　で「使う場面」を書きかえる"""
+    for l in open(os.path.join(HERE, "flow", name)):
+        if not l.startswith("場>"): continue
+        n, t = l[2:].strip().split("|||")
+        N.api("PATCH", "pages/" + J[n]["id"], {"properties": {"使う場面": {"rich_text": [{"type": "text", "text": {"content": t[i:i + 1900]}} for i in range(0, len(t), 1900)]}}})
+        print("場面", n, flush=True)
+
 def main(names):
     bad = []
     if names == ["RESTORE"]: return restore()
     for name in names:
         if name.startswith("SWEEP"): sweep(name[5:]); continue
+        if re.match(r"S\d", name): scenes(name); continue
         D = parse(open(os.path.join(HERE, "flow", name)).read()); page = {}
         for n, d in D.items():
             p = J.get(n) or dict(zip(("ref1", "subj", "ref0"), n.split()))   # 台帳に番号のない定石は「@見出しID 科目 ページID」
