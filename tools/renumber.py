@@ -16,8 +16,12 @@ def conv(t, subj):
     t = PAT.sub(f, t)
     return re.sub(r"数学([ⅠⅡⅢABC])[ 　]*入試定石(?=\1-)", "入試定石", t)
 
+HEADS = {"出てきた形": "出てきた式や図", "出てきた形と，残った条件": "出てきた式や図と，残った条件", "ここで打つ一手": "ここで使う考え方"}
+
 def fix(rt, subj):
     ch = False
+    if len(rt) == 1 and rt[0]["type"] == "text" and rt[0]["text"]["content"].strip() in HEADS:
+        rt[0]["text"]["content"] = HEADS[rt[0]["text"]["content"].strip()]; ch = True
     for x in rt:
         if x["type"] == "text":
             a = x["text"]["content"]; b = conv(a, subj)
