@@ -152,7 +152,7 @@ async function ktLoad(id){
   if(p.k==='入試定石'&&p.ref){try{
     const r=document.createElement('div');r.innerHTML=await body(await getJSON('data/book/s/'+p.ref[0]+'.json'));
     const tx=e=>e.textContent.replace(/[\s　]/g,''),was=out.splice(0),h=r.querySelector('#'+CSS.escape(p.ref[1]));
-    const cut=x=>{const b=x.querySelector('b');if(b&&/^(例題|類題)[\d.]*$/.test(b.textContent.trim())){const n=b.nextSibling;b.remove();if(n&&n.nodeType===3)n.data=n.data.replace(/^[\s　]+/,'')}return x.innerHTML};
+    const cut=x=>{const b=x.querySelector('b');if(b&&/^(例題|類題)[ⅠⅡⅢABC\d.\-]*$/.test(b.textContent.trim())){const n=b.nextSibling;b.remove();if(n&&n.nodeType===3)n.data=n.data.replace(/^[\s　]+/,'')}return x.innerHTML};
     for(let n=h&&h.nextElementSibling;n&&!/^H[23]$/.test(n.tagName);n=n.nextElementSibling){
       const b=n.querySelector('b'),t=b?b.textContent.trim():'';
       if(/^例題/.test(t)){
@@ -373,6 +373,8 @@ async function viewSection(id,focus){
         const h=heads.find(x=>x.textContent.replace(/\s+/g,' ').startsWith(num+' ')||x.textContent.startsWith(num+'　'));
         markHead(h,p);
       });
+      // 最後の列（命題DBの番号）は，最初の列の番号と同じなので出さない
+      [...tb.rows].forEach(r=>r.cells.length>2&&r.lastElementChild.remove());
     }
     if(window.KyozaiFigs)window.KyozaiFigs(sheet,d);
     typeset(sheet);
@@ -443,7 +445,7 @@ async function viewProp(id,openQ){
         const st=document.createElement('div');st.innerHTML=statement(html);const ph=st.querySelector('p');if(ph)ph.remove();
         const more=st.textContent.trim()?`<details class="more"><summary>考え方をくわしく</summary>${st.innerHTML.replace('class="prop"','class="moreb"')}</details>`:'';
         const hd=h.cloneNode(true);hd.querySelectorAll('.jh-r').forEach(x=>x.remove());
-        html=`<div class="prop" data-p="${p.id}"><p class="ph"><b>${esc(l.b)}</b><br><b class="jt">${hd.innerHTML.replace(/^\s*入試定石[\d.a-z]+[\s　]*/,'')}</b></p></div>`+parts.join('')+more;if(rd.enc&&!ckey)d={...d,enc:rd.enc}}
+        html=`<div class="prop" data-p="${p.id}"><p class="ph"><b>${esc(l.b)}</b><br><b class="jt">${hd.innerHTML.replace(/^\s*(?:数学[ⅠⅡⅢABC]\s*)?(?:入試定石|定石)[ⅠⅡⅢABC\d.\-]+[a-z]?[\s　]*/,'')}</b></p></div>`+parts.join('')+more;if(rd.enc&&!ckey)d={...d,enc:rd.enc}}
     }catch(e){}
   }
   sheet.innerHTML=lockBar(d)+`<div class="crumb"><a href="#/m/${p.id}">命題マップ</a> › ${esc(p.subj)}${p.adv?'・発展':''}</div>

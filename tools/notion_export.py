@@ -954,7 +954,7 @@ def joseki_polish(props):
         if i < 0:
             continue
         e = h.find("</h3>", i) + 5
-        p["short"] = c.get("short") or plain_math(re.sub(r"^入試定石[\d.a-z]+[\s　]*", "", re.sub(r"<[^>]+>", "", h[h.find(">", i) + 1:e - 5])))
+        p["short"] = c.get("short") or plain_math(re.sub(r"^(?:数学[ⅠⅡⅢABC]\s*)?(?:入試定石|定石)[ⅠⅡⅢABC\d.\-]+[a-z]?[\s　]*", "", re.sub(r"<[^>]+>", "", h[h.find(">", i) + 1:e - 5])))
         j = min([k for k in (h.find("<h3", e), h.find("<h2", e), len(h)) if k > 0])
         s = re.sub(r'<p class="cue">.*?</p>\n?|<figure class="jf">.*?</figure>\n?', "", h[e:j], flags=re.S)
         if c.get("fig"):

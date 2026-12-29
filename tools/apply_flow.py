@@ -113,6 +113,9 @@ def scenes(name):
 def main(names):
     bad = []
     if names == ["RESTORE"]: return restore()
+    if names[0].startswith("RENUMBER"):
+        import renumber
+        return renumber.run(N, names[0].endswith("DRY"))
     for name in names:
         if name.startswith("SWEEP"): sweep(name[5:]); continue
         if re.match(r"S\d", name): scenes(name); continue
