@@ -152,7 +152,7 @@ async function ktLoad(id){
   if(p.k==='入試定石'&&p.ref){try{
     const r=document.createElement('div');r.innerHTML=await body(await getJSON('data/book/s/'+p.ref[0]+'.json'));
     const tx=e=>e.textContent.replace(/[\s　]/g,''),was=out.splice(0),h=r.querySelector('#'+CSS.escape(p.ref[1]));
-    const cut=x=>{const b=x.querySelector('b');if(b&&/^(例題|類題)[ⅠⅡⅢABC\d.\-]*$/.test(b.textContent.trim())){const n=b.nextSibling;b.remove();if(n&&n.nodeType===3)n.data=n.data.replace(/^[\s　]+/,'')}return x.innerHTML};
+    const cut=x=>{const b=x.querySelector('b');if(b&&/^(例題|類題)[ⅠⅡⅢABC\d.\-]*b?$/.test(b.textContent.trim())){const n=b.nextSibling;b.remove();if(n&&n.nodeType===3)n.data=n.data.replace(/^[\s　]+/,'')}return x.innerHTML};
     for(let n=h&&h.nextElementSibling;n&&!/^H[23]$/.test(n.tagName);n=n.nextElementSibling){
       const b=n.querySelector('b'),t=b?b.textContent.trim():'';
       if(/^例題/.test(t)){
