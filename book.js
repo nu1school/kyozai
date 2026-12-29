@@ -357,7 +357,7 @@ async function viewSection(id,focus){
       if(!h||!p||h.querySelector('.mk'))return;
       h.classList.add('jh');
       const jt=document.createElement('span');jt.className='jh-t';jt.append(...h.childNodes);h.append(jt);
-      h.insertAdjacentHTML('beforeend',`<span class="jh-r">${impT(p)}${ktHas(p)?`<a class="tomap" href="#/c/${p.id}">確認テスト</a>`:''}<a class="tomap" href="#/q/${p.id}">命題</a><a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}</span>`);
+      h.insertAdjacentHTML('beforeend',`<span class="jh-r">${impT(p)}${ktHas(p)?`<a class="tomap" href="#/c/${p.id}">確認テスト</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}</span>`);
     };
     Object.entries(d.refs||{}).forEach(([pid,anchor])=>markHead(document.getElementById(anchor),byId[top(pid)]));
     // 章の初めの表（番号と命題DBの対応）から，残りの見出しにも付ける
