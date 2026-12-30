@@ -1,11 +1,16 @@
 /home/runner/work/kyozai/kyozai/tools/notion_export.py:434: DeprecationWarning: 'maxsplit' is passed as positional argument
   num, rest = re.split(r"[ 　]+", line, 1)
+/home/runner/work/kyozai/kyozai/tools/notion_export.py:441: DeprecationWarning: 'maxsplit' is passed as positional argument
+  return re.split(r"[（【(\s]", t, 1)[0], "発展" in t or "＊" in t
 命題DB: 1299件
+  書き出し: 数学Ⅱ 第1章 式と証明・方程式 第4節 高次方程式 命題13 図2
 命題ページ: 0件を書き出し
+  類題: AD Ⅱ 1章 §12 剰余の定理と因数定理（A91〜B104） 16問
+  類題: 練磨 ⅠⅡABC 第2章 §7 高次方程式と複素数（67〜76） 10問
 先の科目を使うので外した類題: 261
-類題: 297件の問題ページから 1295命題に書き出し
+類題: 297件の問題ページから 1294命題に書き出し
 制作用のメモを消したページ: 0件
-完了: 節0件を書き出し（全84節）、命題1299件、本文に見つからない命題41件、40秒
+完了: 節1件を書き出し（全84節）、命題1299件、本文に見つからない命題41件、58秒
   本文になし: 数学A 定石 1.2.12a 定石1.2.12a 並ぶ順序が決まっているものは，同じ文字に置きかえて同じものを含む順列として数える
   本文になし: 数学A 定理 2.1.1a 定理2.1.1a 三角形の合同条件
   本文になし: 数学A 定理 2.1.1b 定理2.1.1b 三角形の相似条件
