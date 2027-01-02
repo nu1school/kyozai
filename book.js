@@ -111,7 +111,7 @@ function label(p){
   return {b:p.k+p.n,t:p.short||p.name.replace(/^(定義|定理|系|定石)\s*[\d.]+[a-z]?\s*/,'')};
 }
 const short=s=>s.replace('数学','');
-const impT=p=>p&&p.imp?'<span class="imp">重要</span>':'';
+const impT=(p,s)=>p?(p.imp?'<span class="imp">重要</span>':'')+(p.yu?`<span class="imp yu">${s?'誘導':'誘導つきで出やすい'}</span>`:''):'';
 const chNum=t=>{const m=t.match(/第(\d+)章/);return m?+m[1]:(/序章/.test(t)?0:null)};
 
 // ---- ○△× ----
@@ -426,7 +426,7 @@ function decorate(el,onPropPage){
     const ph=box.querySelector('.ph');
     // 束の子：番号と文は残し，まとめ先への案内だけを付ける
     if(p.g){box.classList.add('sub');const l=label(byId[p.g]);if(ph&&!onPropPage)ph.insertAdjacentHTML('beforeend',`<a class="tosum" href="#/q/${p.g}">まとめ：${esc(l.t)}</a>`);return}
-    if(ph&&p.imp){const b=ph.querySelector('b');(b||ph).insertAdjacentHTML(b?'afterend':'afterbegin',' '+impT(p))}
+    if(ph&&(p.imp||p.yu)){const b=ph.querySelector('b');(b||ph).insertAdjacentHTML(b?'afterend':'afterbegin',' '+impT(p))}
     if(ph)ph.insertAdjacentHTML('beforeend',`${!onPropPage&&p.ex?`<a class="tomap" href="#/q/${p.id}">例題</a>`:''}${!onPropPage&&p.nq?`<a class="tomap" href="#/q/${p.id}/r">類題${p.nq}</a>`:''}${ktHas(p)?`<a class="tomap" href="#/c/${p.id}">確認テスト</a>`:''}<a class="tomap" href="#/m/${p.id}">マップ</a>${mkBtns(p.id)}`);
   });
 }
@@ -520,7 +520,7 @@ function viewMap(sel){
   const depth={};const dep=id=>{if(id in depth)return depth[id];depth[id]=0;const ps=byId[id].par.filter(q=>inSet.has(q));return depth[id]=ps.length?1+Math.max(...ps.map(dep)):0};
   inS.forEach(p=>dep(p.id));
   const off=ext.length?1:0,maxD=Math.max(0,...Object.values(depth));
-  const node=(p,out)=>{const l=label(p);return `<button type="button" class="nd${out?' out':''}" data-id="${p.id}" data-k="${esc(p.k)}"><b>${out&&p.subj!==sc.subj?esc(short(p.subj))+' ':''}${esc(l.b)}${impT(p)}</b>${esc(l.t)}<span class="m"></span>${ktHas(p)?'<span class="q"></span>':''}</button>`};
+  const node=(p,out)=>{const l=label(p);return `<button type="button" class="nd${out?' out':''}" data-id="${p.id}" data-k="${esc(p.k)}"><b>${out&&p.subj!==sc.subj?esc(short(p.subj))+' ':''}${esc(l.b)}${impT(p,1)}</b>${esc(l.t)}<span class="m"></span>${ktHas(p)?'<span class="q"></span>':''}</button>`};
   let cols='';const col=(t,ps,out)=>`<div class="mp-col"><h4>${esc(t)}</h4>${ps.map(p=>node(p,out)).join('')}</div>`;
   if(map.by==='book'){
     const L=[...inS].sort(byNum),g=[];

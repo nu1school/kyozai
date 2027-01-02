@@ -200,6 +200,7 @@ def export_props():
             "field": sel("分野"),
             "scene": plain(pr.get("使う場面", {}).get("rich_text")),
             **({"imp": 1} if pr.get("重要", {}).get("checkbox") else {}),
+            **({"yu": 1} if pr.get("誘導つきで出やすい", {}).get("checkbox") else {}),
             "order": pr.get("並び順", {}).get("number"),
             "par": rel_all(p["id"], pr["親命題"]) if "親命題" in pr else [],
             "edited": p["last_edited_time"],
