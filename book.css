@@ -296,3 +296,6 @@ h1.mt{font-size:24px;margin-top:6px}
 .co-l span{font-size:16px;line-height:1.7}
 @media (max-width:600px){.tabs{gap:0}.tabs a{padding:0 11px;font-size:14px}}
 .bk-g{color:var(--chalk);display:inline-flex;align-items:center;min-height:40px}
+.intro-toc ul{list-style:none;padding:0;margin:8px 0}.intro-toc li.h3{padding-left:1.2em}
+.intro-toc button{background:none;border:0;padding:5px 0;font:inherit;color:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sheet h2[id],.sheet h3[id]{scroll-margin-top:72px}

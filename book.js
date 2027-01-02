@@ -206,7 +206,10 @@ function viewIndex(){
 // ---- 参考書のはじめに ----
 async function viewIntro(){
   let d;try{d=await getJSON('data/book/intro.json')}catch(e){return msg('はじめにを読み込めませんでした。')}
-  shell('t',`<div class="bk-one"><article class="sheet"><div class="crumb"><a href="#/t">教科書</a> › 入試定石の参考書</div><h1>問題の解き方</h1>${await body(d)}</article></div>`);
+  shell('t',`<div class="bk-one"><article class="sheet"><div class="crumb"><a href="#/t">教科書</a> › 入試定石の参考書</div><h1>問題の解き方</h1><details class="intro-toc"><summary>目次</summary><ul></ul></details>${await body(d)}</article></div>`);
+  // 長いので，見出しへ飛べる目次を付ける（# は画面の切りかえに使っているので，リンクにせずボタンで動かす）
+  const tu=$('book').querySelector('.intro-toc ul');
+  $('book').querySelectorAll('article h2[id],article h3[id]').forEach(h=>{const li=document.createElement('li');li.className=h.tagName.toLowerCase();const b=document.createElement('button');b.type='button';b.textContent=h.textContent;b.onclick=()=>h.scrollIntoView({behavior:'smooth'});li.append(b);tu.append(li)});
   typeset($('book'));window.scrollTo(0,0);
 }
 
